@@ -1,0 +1,8 @@
+{
+  "name": "MediaShrink Studio",
+  "description": "High-fidelity Windows Desktop visual prototype for MediaShrink Studio — local-first smart image and ZIP archive optimization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

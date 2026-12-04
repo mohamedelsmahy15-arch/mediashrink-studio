@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaShrink Studio — الضغط الذكي للصور والفيديو | تطوير محمد السماحي</title>
+  <meta name="description" content="MediaShrink Studio — تطبيق ويندوز لضغط وتحسين الصور والفيديوهات محليًا بنسبة توفير تصل إلى 90% وبخصوصية كاملة 100% دون رفع ملفاتك." />
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: #0e1526;
+      --card: #111827;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #3b82f6;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, rgba(37, 99, 235, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 19, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid; place-items: center; color: white; font-weight: 800; font-size: 16px;
+    }
+    .brand span.sub { color: var(--accent); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.7); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .hero { padding: 68px 0 44px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(28px, 4.5vw, 46px); line-height: 1.25; margin-bottom: 16px; font-weight: 800; }
+    .hero p.lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .cta-row .btn-primary { padding: 14px 28px; font-size: 16px; }
+    .cta-row .btn-ghost { padding: 14px 22px; font-size: 15px; }
+    .meta-line { font-size: 13px; color: var(--muted); }
+    .meta-line strong { color: var(--emerald); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin: 36px 0;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #f8fafc; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .steps-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 28px 0 44px;
+    }
+    .steps-box h2 { font-size: 20px; margin-bottom: 14px; }
+    .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .step-item {
+      background: rgba(6, 9, 19, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #cbd5e1;
+    }
+    .step-num { color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .smartscreen-note {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 13px; color: #fde68a;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 36px;
+      text-align: center; color: var(--muted); font-size: 13.5px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>MediaShrink <span class="sub">Studio</span></div>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" type="button" class="btn btn-ghost">English</button>
+        <a id="navGithub" href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div id="heroBadge" class="badge">تطوير محمد السماحي · ويندوز 10 و 11 (64-bit)</div>
+      <h1 id="heroTitle">الضغط الذكي للصور والفيديوهات..<br/>أقل مساحة بأعلى جودة على جهازك</h1>
+      <p id="heroLead" class="lead">
+        أداة سطح مكتب مجانية وسريعة لتقليص حجم الصور (WebP / AVIF / JPEG / PNG) والفيديوهات (MP4 / WebM / 720p) محليًا بنسبة توفير تصل إلى 90%، مع معاينة مباشرة قبل وبعد وحماية 100% لخصوصيتك وملفاتك الأصلية.
+      </p>
+      <div class="cta-row">
+        <a id="downloadSetupBtn" href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/latest" class="btn btn-primary">
+          حمّل الآن لويندوز (Setup EXE)
+        </a>
+        <a id="downloadZipBtn" href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/latest" class="btn btn-ghost">
+          نسخة محمولة (Portable ZIP)
+        </a>
+      </div>
+      <div id="versionMeta" class="meta-line">
+        الإصدار الحالي: <strong id="versionTag">v1.0.0</strong> · يعمل دون إنترنت · يدعم التحديثات التلقائية مستقبلًا
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3 id="f1Title">ضغط فيديو فائق حتى 90%</h3>
+        <p id="f1Desc">محرك FFmpeg مدمج مع أوضاع Smart Auto وSmallest Size وتقليص تلقائي لـ 720p مع مشغّل فيديو مدمج للمعاينة قبل الحفظ.</p>
+      </article>
+      <article class="card">
+        <h3 id="f2Title">ذكاء اصطناعي لاختيار الصيغة</h3>
+        <p id="f2Desc">يفحص كل صورة ويحولها تلقائيًا إلى WebP أو AVIF، وإذا كان الأصل أصغر يبقي عليه تلقائيًا دون زيادة الحجم.</p>
+      </article>
+      <article class="card">
+        <h3 id="f3Title">خصوصية محلية 100%</h3>
+        <p id="f3Desc">لا يتم رفع أي صورة أو فيديو لأي سحابة أو سيرفر خارجي؛ كل المعالجة تتم داخل جهازك مع إزالة إحداثيات GPS.</p>
+      </article>
+      <article class="card">
+        <h3 id="f4Title">تحديثات تلقائية داخل التطبيق</h3>
+        <p id="f4Desc">بمجرد تثبيت النسخة من الموقع، يصلك إشعار داخل البرنامج فور صدور أي تحديث جديد لتنزيله وتثبيته بضغطة واحدة.</p>
+      </article>
+    </section>
+
+    <section class="steps-box">
+      <h2 id="stepsHeading">طريقة التحميل والتشغيل في 3 خطوات</h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num" id="s1Num">1. التحميل</div>
+          <div id="s1Text">اضغط «حمّل الآن لويندوز» لتنزيل ملف التثبيت Setup EXE مباشرةً على جهازك.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" id="s2Num">2. التثبيت</div>
+          <div id="s2Text">افتح الملف واضغط Next ثم Install؛ ستظهر أيقونة MediaShrink Studio على سطح المكتب فورًا.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" id="s3Num">3. الاستخدام والتحديث</div>
+          <div id="s3Text">اسحب صورك أو فيديوهاتك وابدأ الضغط، وأي تحديثات قادمة ستصلك تلقائيًا داخل البرنامج.</div>
+        </div>
+      </div>
+      <div id="smartNote" class="smartscreen-note">
+        ملاحظة عند التشغيل الأول: إذا ظهر تنبيه Windows SmartScreen المعتاد لأن النسخة مجانية ومستقلة، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> مرة واحدة فقط.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="footerText">
+      تطوير وإعداد: <strong>محمد السماحي (Mohamed El-Samahy)</strong> · <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases" target="_blank" rel="noopener">سجل الإصدارات</a>
+    </div>
+  </footer>
+
+  <script>
+    const REPO = 'mohamedelsmahy15-arch/mediashrink-studio';
+    const COPY = {
+      ar: {
+        dir: 'rtl', lang: 'ar', toggle: 'English',
+        heroBadge: 'تطوير محمد السماحي · ويندوز 10 و 11 (64-bit)',
+        heroTitle: 'الضغط الذكي للصور والفيديوهات..<br/>أقل مساحة بأعلى جودة على جهازك',
+        heroLead: 'أداة سطح مكتب مجانية وسريعة لتقليص حجم الصور (WebP / AVIF / JPEG / PNG) والفيديوهات (MP4 / WebM / 720p) محليًا بنسبة توفير تصل إلى 90%، مع معاينة مباشرة قبل وبعد وحماية 100% لخصوصيتك وملفاتك الأصلية.',
+        setupBtn: 'حمّل الآن لويندوز (Setup EXE)',
+        zipBtn: 'نسخة محمولة (Portable ZIP)',
+        f1Title: 'ضغط فيديو فائق حتى 90%',
+        f1Desc: 'محرك FFmpeg مدمج مع أوضاع Smart Auto وSmallest Size وتقليص تلقائي لـ 720p مع مشغّل فيديو مدمج للمعاينة قبل الحفظ.',
+        f2Title: 'ذكاء لاختيار أفضل صيغة',
+        f2Desc: 'يفحص كل صورة ويحولها تلقائيًا إلى WebP أو AVIF، وإذا كان الأصل أصغر يبقي عليه تلقائيًا دون زيادة الحجم.',
+        f3Title: 'خصوصية محلية 100%',
+        f3Desc: 'لا يتم رفع أي صورة أو فيديو لأي سحابة أو سيرفر خارجي؛ كل المعالجة تتم داخل جهازك مع إزالة إحداثيات GPS.',
+        f4Title: 'تحديثات تلقائية داخل التطبيق',
+        f4Desc: 'بمجرد تثبيت النسخة من الموقع، يصلك إشعار داخل البرنامج فور صدور أي تحديث جديد لتنزيله وتثبيته بضغطة واحدة.',
+        stepsHeading: 'طريقة التحميل والتشغيل في 3 خطوات',
+        s1Num: '1. التحميل', s1Text: 'اضغط «حمّل الآن لويندوز» لتنزيل ملف التثبيت Setup EXE مباشرةً على جهازك.',
+        s2Num: '2. التثبيت', s2Text: 'افتح الملف واضغط Next ثم Install؛ ستظهر أيقونة MediaShrink Studio على سطح المكتب فورًا.',
+        s3Num: '3. الاستخدام والتحديث', s3Text: 'اسحب صورك أو فيديوهاتك وابدأ الضغط، وأي تحديثات قادمة ستصلك تلقائيًا داخل البرنامج.',
+        smartNote: 'ملاحظة عند التشغيل الأول: إذا ظهر تنبيه Windows SmartScreen المعتاد لأن النسخة مجانية ومستقلة، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> مرة واحدة فقط.',
+        footer: 'تطوير وإعداد: <strong>محمد السماحي (Mohamed El-Samahy)</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">سجل الإصدارات</a>',
+      },
+      en: {
+        dir: 'ltr', lang: 'en', toggle: 'العربية',
+        heroBadge: 'By Mohamed El-Samahy · Windows 10 & 11 (64-bit)',
+        heroTitle: 'Smart Local Compression..<br/>Smaller Photos & Videos, Zero Cloud',
+        heroLead: 'Free high-efficiency desktop studio to shrink photos (WebP / AVIF / JPEG / PNG) and videos (MP4 / WebM / 720p) up to 90% smaller right on your PC — with live before/after preview and 100% privacy.',
+        setupBtn: 'Download for Windows (Setup EXE)',
+        zipBtn: 'Portable Archive (ZIP)',
+        f1Title: 'Up to 90% Video Reduction',
+        f1Desc: 'Bundled FFmpeg engine with Smart Auto, Smallest Size, 720p resize preset, and inline video comparison player.',
+        f2Title: 'Smart Format Selection',
+        f2Desc: 'Automatically selects WebP or AVIF per photo and keeps originals untouched whenever output would not save space.',
+        f3Title: '100% Offline Privacy',
+        f3Desc: 'Your photos and videos never leave your computer. Strips sensitive GPS metadata while preserving color profiles.',
+        f4Title: 'Built-in Auto-Updates',
+        f4Desc: 'Once installed, MediaShrink Studio notifies you automatically whenever a new version is published on GitHub.',
+        stepsHeading: 'Install & Start in 3 Easy Steps',
+        s1Num: '1. Download', s1Text: 'Click Download for Windows to get the latest MediaShrink Setup installer.',
+        s2Num: '2. Install', s2Text: 'Run the installer and click Next then Install — a MediaShrink Studio shortcut appears on your Desktop.',
+        s3Num: '3. Compress & Stay Updated', s3Text: 'Drop photos or videos to compress locally, and future updates arrive automatically in-app.',
+        smartNote: 'First-run Windows note: Because this independent free release is unsigned, Windows SmartScreen may ask once — click <strong>More info</strong> then <strong>Run anyway</strong>.',
+        footer: 'Developed by <strong>Mohamed El-Samahy</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">All Releases</a>',
+      }
+    };
+
+    let activeLang = 'ar';
+    function renderLang(lang) {
+      activeLang = lang;
+      const c = COPY[lang];
+      document.documentElement.dir = c.dir;
+      document.documentElement.lang = c.lang;
+      document.getElementById('langToggle').textContent = c.toggle;
+      document.getElementById('heroBadge').textContent = c.heroBadge;
+      document.getElementById('heroTitle').innerHTML = c.heroTitle;
+      document.getElementById('heroLead').textContent = c.heroLead;
+      document.getElementById('downloadSetupBtn').textContent = c.setupBtn;
+      document.getElementById('downloadZipBtn').textContent = c.zipBtn;
+      document.getElementById('f1Title').textContent = c.f1Title;
+      document.getElementById('f1Desc').textContent = c.f1Desc;
+      document.getElementById('f2Title').textContent = c.f2Title;
+      document.getElementById('f2Desc').textContent = c.f2Desc;
+      document.getElementById('f3Title').textContent = c.f3Title;
+      document.getElementById('f3Desc').textContent = c.f3Desc;
+      document.getElementById('f4Title').textContent = c.f4Title;
+      document.getElementById('f4Desc').textContent = c.f4Desc;
+      document.getElementById('stepsHeading').textContent = c.stepsHeading;
+      document.getElementById('s1Num').textContent = c.s1Num;
+      document.getElementById('s1Text').textContent = c.s1Text;
+      document.getElementById('s2Num').textContent = c.s2Num;
+      document.getElementById('s2Text').textContent = c.s2Text;
+      document.getElementById('s3Num').textContent = c.s3Num;
+      document.getElementById('s3Text').textContent = c.s3Text;
+      document.getElementById('smartNote').innerHTML = c.smartNote;
+      document.getElementById('footerText').innerHTML = c.footer;
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      renderLang(activeLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Resolve latest GitHub Release download URLs automatically
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !Array.isArray(rel.assets)) return;
+        if (rel.tag_name) {
+          document.getElementById('versionTag').textContent = rel.tag_name;
+        }
+        const setupAsset = rel.assets.find((a) => /MediaShrink-Setup-.*\.exe$/i.test(a.name));
+        const zipAsset = rel.assets.find((a) => /MediaShrink-Portable-.*\.zip$/i.test(a.name));
+        if (setupAsset && setupAsset.browser_download_url) {
+          document.getElementById('downloadSetupBtn').href = setupAsset.browser_download_url;
+        }
+        if (zipAsset && zipAsset.browser_download_url) {
+          document.getElementById('downloadZipBtn').href = zipAsset.browser_download_url;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

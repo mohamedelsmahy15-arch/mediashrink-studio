@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaShrink Studio — Phase 2.5 Visual &amp; UX Forensic Reference Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-frame: #060913;
+      --bg-canvas: #0B1120;
+      --bg-sidebar: #0E1526;
+      --surface: #111827;
+      --surface-subtle: #162033;
+      --surface-elevated: #1E293B;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --blue: #2563EB;
+      --cyan: #38BDF8;
+      --violet: #7C3AED;
+      --green: #22C55E;
+      --amber: #F59E0B;
+      --red: #EF4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-frame);
+      color: var(--text-primary);
+      font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-inline-end: 1px solid var(--border-subtle);
+      padding: 22px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; }
+    .brand-title span { color: var(--cyan); }
+    .toc-group {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 16px 8px 6px;
+      letter-spacing: 0.02em;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover {
+      background: var(--surface-subtle);
+      color: #fff;
+    }
+    .toc .score-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      color: var(--cyan);
+    }
+    main.content {
+      background: var(--bg-canvas);
+      padding: 32px 40px 72px;
+      max-width: 1240px;
+      width: 100%;
+    }
+    .cover {
+      position: relative;
+      background: radial-gradient(700px circle at 20% 20%, rgba(37, 99, 235, 0.16), rgba(124, 58, 237, 0.09) 45%, transparent 75%), var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 36px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; }
+    h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p.lead { margin: 0; color: var(--text-secondary); font-size: 15px; max-width: 820px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi {
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    section.block {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 28px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .verdict-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #FCD34D; }
+    .verdict-good { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #86EFAC; }
+    .verdict-crit { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; }
+    .scores-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .score-box {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .score-box .lbl { font-size: 11px; color: var(--text-muted); }
+    .score-box .num { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; color: var(--cyan); }
+    .shot-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #04060D;
+      margin-bottom: 16px;
+    }
+    .shot-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .shot-tab {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .shot-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Interactive Numbered Pins Overlaid on Screenshots */
+    .pin {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      transition: transform 0.15s;
+      z-index: 5;
+    }
+    .pin.good { background: var(--green); }
+    .pin.warn { background: var(--amber); color: #0B1120; }
+    .pin:hover, .pin.active { transform: translate(-50%, -50%) scale(1.18); z-index: 8; }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .note-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .note-card.highlight {
+      border-color: var(--cyan);
+      background: var(--surface-subtle);
+    }
+    .note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .note-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+    .note-num.good { background: var(--green); }
+    .note-num.warn { background: var(--amber); color: #0B1120; }
+    .sev {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .sev.crit { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; }
+    .sev.high { background: rgba(245, 158, 11, 0.14); color: #FCD34D; }
+    .sev.med { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; }
+    .sev.keep { background: rgba(34, 197, 94, 0.14); color: #86EFAC; }
+    .compare-concept {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(9, 14, 26, 0.85);
+      border: 1px dashed rgba(124, 58, 237, 0.45);
+    }
+    .concept-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #C4B5FD;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .compare-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .wire {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+    table.audit-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.audit-tbl th, table.audit-tbl td {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      text-align: start;
+      vertical-align: top;
+    }
+    table.audit-tbl th {
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; height: auto; border-inline-end: none; border-bottom: 1px solid var(--border-subtle); }
+      main.content { padding: 20px; }
+      .kpi-grid, .scores-row, .notes-grid, .compare-two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid, .scores-row, .notes-grid, .compare-two { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- Navigation TOC -->
+  <aside class="toc">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8"/><stop offset="50%" stop-color="#2563EB"/><stop offset="100%" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+        <path d="M15.2 10.4C15.2 7.2 18.7 5.2 21.5 6.8L51.8 24.4C54.3 25.9 54.4 29.5 51.9 31.1L40.4 38.4C38.4 39.7 36.1 38.9 34.4 37.3C30.4 33.4 27.6 31.2 22.8 31.2C18.5 31.2 15.2 28.1 15.2 23.8V10.4Z" fill="url(#g1)"/>
+        <path d="M15.2 39.2C15.2 35.8 18.6 34.1 21.5 35.7C25.5 38.0 29.4 40.3 33.8 42.1C37.4 43.6 41.2 42.6 44.3 40.7L51.9 36.0C54.2 34.6 56.2 37.6 54.0 39.7L22.3 56.9C19.4 58.5 15.2 56.4 15.2 53.0V39.2Z" fill="url(#g1)" fill-opacity="0.92"/>
+      </svg>
+      <div>
+        <div class="brand-title">MediaShrink <span>Studio</span></div>
+        <div style="font-size:11px; color:var(--text-muted)">Phase 2.5 Visual Reference</div>
+      </div>
+    </div>
+
+    <div class="toc-group">الملخص التنفيذي</div>
+    <a href="#exec-summary">القرار والتقييم العام <span class="score-chip">7.4/10</span></a>
+    <a href="#viewport-audit">فحص المقاسات والاستجابة <span class="score-chip">4 VPs</span></a>
+
+    <div class="toc-group">الشاشات السبع (Screenshots)</div>
+    <a href="#s1-dashboard">1. لوحة التحكم Dashboard <span class="score-chip">7.7</span></a>
+    <a href="#s2-optimizer">2. محسّن الصور Optimizer <span class="score-chip">7.3</span></a>
+    <a href="#s3-zip">3. معالج ZIP Processor <span class="score-chip">7.3</span></a>
+    <a href="#s4-queue">4. طابور المعالجة Queue <span class="score-chip">7.8</span></a>
+    <a href="#s5-results">5. النتائج والمقارنة Results <span class="score-chip">7.2</span></a>
+    <a href="#s6-downloads">6. مركز التنزيل Downloads <span class="score-chip">7.1</span></a>
+    <a href="#s7-settings">7. الإعدادات و Pro Modal <span class="score-chip">7.8</span></a>
+
+    <div class="toc-group">الأولويات والقرار</div>
+    <a href="#backlog">قائمة التحسينات المرتبة</a>
+    <a href="#final-verdict">التوصية قبل Electron / S-01</a>
+  </aside>
+
+  <main class="content">
+    <!-- Cover -->
+    <header class="cover" id="exec-summary">
+      <div class="eyebrow">PHASE 2.5 · VISUAL &amp; UX FORENSIC REVIEW · READ-ONLY AUDIT</div>
+      <h1>المرجع البصري وتدقيق تجربة المستخدم — MediaShrink Studio</h1>
+      <p class="lead">
+        فحص بصري وتجريبي مستقل للنموذج التفاعلي الفعلي في Chromium عبر الدقات
+        <span class="mono">1440×900</span> و <span class="mono">1366×768</span> و <span class="mono">1024×768</span> و <span class="mono">390×844</span>
+        باللغتين العربية (RTL) والإنجليزية (LTR)، لتثبيت نقاط القوة ومعالجة القصور قبل الانتقال إلى Electron (S-01).
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">المتوسط العام للشاشات السبع</div>
+          <div class="kpi-val" style="color:var(--cyan)"><span class="mono">7.4 / 10</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">اللقطات الفعلية الملتقطة</div>
+          <div class="kpi-val"><span class="mono">18</span> لقطة</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">إصلاحات إلزامية (Required)</div>
+          <div class="kpi-val" style="color:var(--red)"><span class="mono">7</span> بنود</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">قرار الانتقال إلى S-01</div>
+          <div class="kpi-val" style="color:var(--amber); font-size:16px">مشروط بالإصلاحات 1–7</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Viewport & Responsive Matrix -->
+    <section class="block" id="viewport-audit">
+      <div class="section-head">
+        <div>
+          <h2>فحص مقاسات Windows Desktop والاستجابة الفعلية</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">
+            قياسات حقيقية من Chromium تبين سلوك الشريط الجانبي وجدول الصور وارتفاع النافذة عبر المقاسات الأربعة.
+          </p>
+        </div>
+        <span class="verdict-pill verdict-crit">كسر تخطيط في &le; 1366px</span>
+      </div>
+
+      <div class="shot-tabs" data-group="vp">
+        <button class="shot-tab active" onclick="switchShot('vp', './assets/15-dashboard-ar-1366x768.png', this)">1366×768 Dashboard</button>
+        <button class="shot-tab" onclick="switchShot('vp', './assets/16-optimizer-ar-1024x768.png', this)">1024×768 Optimizer (جدول مقصوص)</button>
+        <button class="shot-tab" onclick="switchShot('vp', './assets/17-results-ar-1024x768.png', this)">1024×768 Results</button>
+        <button class="shot-tab" onclick="switchShot('vp', './assets/18-dashboard-ar-390x844.png', this)">390×844 ضيق (انهيار)</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-vp" src="./assets/15-dashboard-ar-1366x768.png" alt="Viewport Audit Screenshot" />
+      </div>
+
+      <table class="audit-tbl">
+        <thead>
+          <tr>
+            <th>المقاس</th>
+            <th>عرض Sidebar</th>
+            <th>عرض Main</th>
+            <th>قص جدول Optimizer</th>
+            <th>الملاحظة الهندسية المرصودة [Observed]</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">1440 × 900</td>
+            <td class="mono">240px</td>
+            <td class="mono">1158px</td>
+            <td>لا يوجد</td>
+            <td>الإطار الخارجي يستخدم <span class="mono">min-h-screen</span> فينمو إلى <span class="mono">1026px</span> في Dashboard و <span class="mono">1215px</span> في Results، مما يقص بطاقة Pro أسفل الشريط الجانبي.</td>
+          </tr>
+          <tr>
+            <td class="mono">1366 × 768</td>
+            <td class="mono">240px</td>
+            <td class="mono">1084px</td>
+            <td style="color:#FCA5A5"><strong>703px &gt; 682px</strong></td>
+            <td>في شاشات اللابتوب الأكثر انتشارًا يفيض الجدول بـ 21px أفقيًا وتخرج الدفعات الحديثة أسفل الطيّة.</td>
+          </tr>
+          <tr>
+            <td class="mono">1024 × 768</td>
+            <td class="mono" style="color:#FCD34D">240px (ثابت!)</td>
+            <td class="mono">742px</td>
+            <td style="color:#FCA5A5"><strong>703px &gt; 395px</strong></td>
+            <td>لم ينطوِ الشريط الجانبي إلى <span class="mono">72px</span> تحت <span class="mono">1140px</span> كما نصت المواصفات، فانقص الجدول بمقدار <span class="mono">308px</span>!</td>
+          </tr>
+          <tr>
+            <td class="mono">390 × 844</td>
+            <td class="mono" style="color:#FCA5A5">240px</td>
+            <td class="mono">148px</td>
+            <td style="color:#FCA5A5"><strong>703px &gt; 106px</strong></td>
+            <td>تنضغط المساحة إلى شريط عرض 148px وتتداخل أزرار شريط العنوان. (توصية: فرض حد أدنى <span class="mono">1080×680</span> في Electron مع طيّ Sidebar تحت <span class="mono">1140px</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Screen 1: Dashboard -->
+    <section class="block" id="s1-dashboard">
+      <div class="section-head">
+        <div>
+          <h2>1. لوحة التحكم — Dashboard</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">بوابة الاستيراد المحورية، قوالب البدء السريع الثلاثة، وسجل الدفعات الأخيرة.</p>
+        </div>
+        <span class="verdict-pill verdict-good">التقييم: 7.7 / 10</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">8.5</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">6.5</div></div>
+      </div>
+
+      <div class="shot-tabs">
+        <button class="shot-tab active" onclick="switchShot('s1', './assets/01-dashboard-ar-1440.png', this)">العربية RTL (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s1', './assets/09-dashboard-en-1440.png', this)">English LTR (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s1', './assets/12-dashboard-empty-ar-1440.png', this)">حالة فارغ (Empty)</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-s1" src="./assets/01-dashboard-ar-1440.png" alt="Dashboard Screenshot" />
+        <button class="pin good" style="top:35%; left:55%" onclick="focusNote('s1-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin warn" style="top:92%; left:87%" onclick="focusNote('s1-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin warn" style="top:93%; left:35%" onclick="focusNote('s1-n3', this)" title="ملاحظة 3">3</button>
+        <button class="pin" style="top:3%; left:62%" onclick="focusNote('s1-n4', this)" title="ملاحظة 4">4</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s1-n1">
+          <div class="note-head"><strong><span class="note-num good">1</span> بؤرة السحب والإفلات (نقطة قوة)</strong><span class="sev keep">Preserve</span></div>
+          توزيع 60-30-10 منضبط؛ التوهج الإشعاعي محصور فقط خلف منطقة Dropzone، والأزرار الثلاثة واضحة. (ملاحظة تنفيذية: <span class="mono">onDrop</span> حاليًا يتجاهل الملفات الفعلية ويجب ربطه بـ <span class="mono">webUtils.getPathForFile</span>).
+        </div>
+        <div class="note-card" id="s1-n2">
+          <div class="note-head"><strong><span class="note-num warn">2</span> انقصاص بطاقة Pro وتداخل BiDi</strong><span class="sev high">High · UX-04/10</span></div>
+          النافذة تستخدم <span class="mono">min-h-screen</span> بدل <span class="mono">h-screen</span> مما يدفع بطاقة <span class="mono">Pro</span> للقطع في أسفل الـ Sidebar، وعبارة <span class="mono">وWebsite Ready</span> ملتصقة في العربية.
+        </div>
+        <div class="note-card" id="s1-n3">
+          <div class="note-head"><strong><span class="note-num warn">3</span> تجاوز الطيّة الرأسية (1026px)</strong><span class="sev med">Medium · UX-13</span></div>
+          الصف الثاني من أحدث الدفعات وتذييل الخصوصية يخرجان أسفل شاشة <span class="mono">900px</span>؛ تقليل حشو Dropzone إلى <span class="mono">py-7</span> يُظهر الشاشة كاملة دون تمرير.
+        </div>
+        <div class="note-card" id="s1-n4">
+          <div class="note-head"><strong><span class="note-num">4</span> شريط View State يضيق منطقة سحب Windows</strong><span class="sev med">Medium · UX-11</span></div>
+          في <span class="mono">WindowsTitlebar</span>، وجود أزرار محاكاة الحالات يقلّص مساحة سحب النافذة؛ يجب إزالته في نسخة Electron الإنتاجية.
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Image Optimizer -->
+    <section class="block" id="s2-optimizer">
+      <div class="section-head">
+        <div>
+          <h2>2. محسّن الصور — Image Optimizer</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">فحص Magic Bytes، عرض الجدول، ولوحة الإعدادات التدريجية ذات الـ 3 محاور.</p>
+        </div>
+        <span class="verdict-pill verdict-warn">التقييم: 7.3 / 10</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">6.0</div></div>
+      </div>
+
+      <div class="shot-tabs">
+        <button class="shot-tab active" onclick="switchShot('s2', './assets/02-optimizer-ar-1440.png', this)">الوضع الافتراضي (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s2', './assets/14-optimizer-advanced-ar-1440.png', this)">فتح Advanced + Custom Target</button>
+        <button class="shot-tab" onclick="switchShot('s2', './assets/13-optimizer-loading-ar-1440.png', this)">حالة Loading</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-s2" src="./assets/02-optimizer-ar-1440.png" alt="Image Optimizer Screenshot" />
+        <button class="pin" style="top:34%; left:62%" onclick="focusNote('s2-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin warn" style="top:58%; left:38%" onclick="focusNote('s2-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin good" style="top:54%; left:15%" onclick="focusNote('s2-n3', this)" title="ملاحظة 3">3</button>
+        <button class="pin warn" style="top:86%; left:15%" onclick="focusNote('s2-n4', this)" title="ملاحظة 4">4</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s2-n1">
+          <div class="note-head"><strong><span class="note-num">1</span> كسر محاذاة أسماء الملفات في RTL</strong><span class="sev crit">Critical · UX-01</span></div>
+          الوسم <span class="mono">&lt;div dir="ltr" class="text-start"&gt;</span> يرمي اسم الملف إلى أقصى اليسار بينما تبقى الصورة والوصف والتنبيه يمينًا! يجب فصل اتجاه النص (<span class="mono">&lt;span dir="ltr"&gt;</span>) عن محاذاة السطر (<span class="mono">text-right</span> في RTL).
+        </div>
+        <div class="note-card" id="s2-n2">
+          <div class="note-head"><strong><span class="note-num warn">2</span> عرض "أُبقي الأصل" قبل التشغيل</strong><span class="sev high">High · UX-06</span></div>
+          يظهر <span class="mono">minimal-badge-already-tight.png</span> بحالة <span class="mono">أُبقي الأصل</span> داخل قائمة الإدخال قبل الضغط على بدء التحسين! مرحلة التحضير يجب أن تقتصر على <span class="mono">جارٍ الفحص / جاهز / تنبيه / تالف</span>.
+        </div>
+        <div class="note-card" id="s2-n3">
+          <div class="note-head"><strong><span class="note-num good">3</span> لوحة الإعدادات التدريجية (نقطة قوة)</strong><span class="sev keep">Preserve</span></div>
+          تقسيم 3 خيارات واضحة مع إخفاء <span class="mono">Advanced</span> يحمي المستخدم غير التقني من التشتت.
+        </div>
+        <div class="note-card" id="s2-n4">
+          <div class="note-head"><strong><span class="note-num warn">4</span> اختفاء زر البدء عند فتح Advanced</strong><span class="sev med">Medium · UX-12</span></div>
+          عند فتح <span class="mono">Advanced</span> مع <span class="mono">Custom Target</span> (لقطة 14)، ينزل زر التنفيذ تحت الطية؛ يُنصح بتثبيته في تذييل اللوحة (<span class="mono">sticky bottom</span>).
+        </div>
+      </div>
+
+      <div class="compare-concept">
+        <span class="concept-badge">تصور مقترح غير منفّذ (Conceptual Fix Preview) — لا يمثل لقطة فعلية</span>
+        <div class="compare-two">
+          <div class="wire">
+            <div style="color:#FCA5A5; font-weight:600; margin-bottom:6px">الوضع الحالي في RTL (خلل مرصود)</div>
+            <div style="display:flex; gap:10px; align-items:flex-start; background:#0E1526; padding:10px; border-radius:8px;">
+              <div style="width:36px; height:36px; background:#334155; border-radius:6px; flex-shrink:0"></div>
+              <div style="flex:1">
+                <div dir="ltr" style="text-align:left; font-weight:600; color:#fff">walnut-armchair-living.jpg</div>
+                <div style="text-align:right; font-size:11px; color:#94A3B8">PNG · صورة منتج</div>
+                <div style="text-align:right; font-size:11px; color:#FCD34D">تنبيه امتداد: النوع الحقيقي PNG</div>
+              </div>
+            </div>
+          </div>
+          <div class="wire">
+            <div style="color:#86EFAC; font-weight:600; margin-bottom:6px">الوضع المقترح بعد إصلاح UX-01</div>
+            <div style="display:flex; gap:10px; align-items:flex-start; background:#0E1526; padding:10px; border-radius:8px;">
+              <div style="width:36px; height:36px; background:#334155; border-radius:6px; flex-shrink:0"></div>
+              <div style="flex:1; text-align:right">
+                <div><span dir="ltr" style="unicode-bidi:isolate; font-weight:600; color:#fff">walnut-armchair-living.jpg</span></div>
+                <div style="font-size:11px; color:#94A3B8">PNG · صورة منتج</div>
+                <div style="font-size:11px; color:#FCD34D">تنبيه امتداد: النوع الحقيقي PNG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: ZIP Processor -->
+    <section class="block" id="s3-zip">
+      <div class="section-head">
+        <div>
+          <h2>3. معالج أرشيفات ZIP — ZIP Processor</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">معاينة الشجرة دون استخراج، حظر Zip Slip، والتعامل مع الأرشيف المشفّر والفيديو المؤجّل.</p>
+        </div>
+        <span class="verdict-pill verdict-warn">التقييم: 7.3 / 10</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">6.5</div></div>
+      </div>
+
+      <div class="shot-tabs">
+        <button class="shot-tab active" onclick="switchShot('s3', './assets/03-zip-ar-1440.png', this)">شجرة الأرشيف (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s3', './assets/11-zip-encrypted-ar-1440.png', this)">حالة أرشيف محمي بكلمة مرور</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-s3" src="./assets/03-zip-ar-1440.png" alt="ZIP Processor Screenshot" />
+        <button class="pin" style="top:38%; left:62%" onclick="focusNote('s3-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin good" style="top:73%; left:62%" onclick="focusNote('s3-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin warn" style="top:54%; left:15%" onclick="focusNote('s3-n3', this)" title="ملاحظة 3">3</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s3-n1">
+          <div class="note-head"><strong><span class="note-num">1</span> ابتعاد أسماء الملفات والمجلدات لليسار في RTL</strong><span class="sev crit">Critical · UX-01</span></div>
+          في الشجرة، <span class="mono">living-room</span> و <span class="mono">product-clip-demo.mp4</span> و <span class="mono">..\..\system-override.png</span> تُدفع لليسار بعيدًا عن الأيقونات ومربعات الاختيار يمينًا.
+        </div>
+        <div class="note-card" id="s3-n2">
+          <div class="note-head"><strong><span class="note-num good">2</span> وضوح الحماية الأمنية وMVP-2</strong><span class="sev keep">Preserve</span></div>
+          إبراز رفض <span class="mono">Zip Slip</span> باللون الأحمر المشطوب، وتوضيح تأجيل <span class="mono">.mp4</span> لـ MVP-2 مع إبقاء غير الوسائطي عند التغليف، وكذلك شاشة القفل المشفر (`11`) ممتازه.
+        </div>
+        <div class="note-card" id="s3-n3">
+          <div class="note-head"><strong><span class="note-num warn">3</span> غياب عداد المختار ومنع التشغيل الفارغ</strong><span class="sev med">Medium · UX-15</span></div>
+          يجب إظهار عدد الصور المختارة حاليًا على زر التنفيذ وتعطيل الزر عند إلغاء تحديد كافة الصور.
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Processing Queue -->
+    <section class="block" id="s4-queue">
+      <div class="section-head">
+        <div>
+          <h2>4. طابور المعالجة — Processing Queue</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">متابعة حية لكل ملف مع شريط تقدم، إيقاف مؤقت، إلغاء آمن، واسترداد.</p>
+        </div>
+        <span class="verdict-pill verdict-good">التقييم: 7.8 / 10 (الأعلى توازنًا)</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">7.0</div></div>
+      </div>
+
+      <div class="shot-stage">
+        <img src="./assets/04-queue-ar-1440.png" alt="Processing Queue Screenshot" />
+        <button class="pin warn" style="top:25%; left:50%" onclick="focusNote('s4-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin good" style="top:48%; left:50%" onclick="focusNote('s4-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin warn" style="top:52%; left:55%" onclick="focusNote('s4-n3', this)" title="ملاحظة 3">3</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s4-n1">
+          <div class="note-head"><strong><span class="note-num warn">1</span> ظهور بانر الاسترداد عند أول فتح</strong><span class="sev high">High · UX-07</span></div>
+          يظهر دائمًا عند تشغيل التطبيق وكأن جلسة سابقة قد انهارت! في المنتج الحقيقي يظهر حصرًا عند وجود سجل <span class="mono">interrupted</span> في SQLite.
+        </div>
+        <div class="note-card" id="s4-n2">
+          <div class="note-head"><strong><span class="note-num good">2</span> محاذاة أسماء الملفات ووضوح الحالات</strong><span class="sev keep">Preserve</span></div>
+          هنا استُخدم <span class="mono">&lt;span dir="ltr"&gt;</span> داخل صف مرن فالتزم اسم الملف باليمين بشكل صحيح؛ كما أن بطاقات الإحصاء الأربع وزر إعادة المحاولة ممتازة.
+        </div>
+        <div class="note-card" id="s4-n3">
+          <div class="note-head"><strong><span class="note-num warn">3</span> استئناف المحاكاة يعيد النسبة لـ 18%</strong><span class="sev med">Low · Simulated</span></div>
+          عند الإيقاف المؤقت ثم الاستئناف تعود نسبة التقدم إلى <span class="mono">18%</span>؛ في التنفيذ الفعلي يكمل الطابور من نقطة التوقف.
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Results & Comparison -->
+    <section class="block" id="s5-results">
+      <div class="section-head">
+        <div>
+          <h2>5. النتائج والمقارنة البصرية — Results &amp; Comparison</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">قلب القيمة المضافة: ساحب قبل/بعد، بطاقة تفسير "لماذا؟"، وتوصيات Website Ready.</p>
+        </div>
+        <span class="verdict-pill verdict-warn">التقييم: 7.2 / 10</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">6.0</div></div>
+      </div>
+
+      <div class="shot-tabs">
+        <button class="shot-tab active" onclick="switchShot('s5', './assets/05-results-ar-1440.png', this)">Split Slider AR (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s5', './assets/10-results-en-sidebyside-1440.png', this)">Side-by-Side EN (عربي متسرب!)</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-s5" src="./assets/05-results-ar-1440.png" alt="Results Comparison Screenshot" />
+        <button class="pin warn" style="top:54%; left:10%" onclick="focusNote('s5-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin" style="top:72%; left:52%" onclick="focusNote('s5-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin good" style="top:93%; left:28%" onclick="focusNote('s5-n3', this)" title="ملاحظة 3">3</button>
+        <button class="pin warn" style="top:43%; left:28%" onclick="focusNote('s5-n4', this)" title="ملاحظة 4">4</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s5-n1">
+          <div class="note-head"><strong><span class="note-num warn">1</span> اتجاه الساحب في RTL + نفس الصورة</strong><span class="sev high">High · UX-08</span></div>
+          في العربية يظهر <span class="mono">الأصل</span> يسارًا و <span class="mono">المحسّن</span> يمينًا عكس دليل الهوية (<span class="mono">DESIGN_SYSTEM §5.2</span>)، كما تعرض الجهتان الصورة نفسها في النموذج.
+        </div>
+        <div class="note-card" id="s5-n2">
+          <div class="note-head"><strong><span class="note-num">2</span> تسرب نص عربي في الإنجليزية + BiDi</strong><span class="sev crit">Critical · UX-03</span></div>
+          في لقطة <span class="mono">10</span> الإنجليزية يظهر النص العربي <span class="mono">(أُبقي الأصل) 0%</span>! إضافة لرجوع مشكلة <span class="mono">dir="ltr" text-start</span> على أسماء الملفات هنا أيضًا.
+        </div>
+        <div class="note-card" id="s5-n3">
+          <div class="note-head"><strong><span class="note-num good">3</span> بطاقة التفسير "لماذا؟" (نقطة قوة)</strong><span class="sev keep">Preserve</span></div>
+          تجعل القرار التلقائي مفهومًا وشفافًا تمامًا، لكن ارتفاع الشاشة (<span class="mono">1215px</span>) يدفع مقتطف HTML للخارج أسفل الصفحة.
+        </div>
+        <div class="note-card" id="s5-n4">
+          <div class="note-head"><strong><span class="note-num warn">4</span> غياب التحريك (Pan) عند التكبير 200%</strong><span class="sev high">High · UX-08</span></div>
+          تكبير <span class="mono">100% / 200%</span> يقص حواف الصورة داخل <span class="mono">overflow-hidden</span> دون إمكانية السحب لفحص التفاصيل.
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 6: Download Center -->
+    <section class="block" id="s6-downloads">
+      <div class="section-head">
+        <div>
+          <h2>6. مركز التنزيل والتصدير — Download Center</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">اختيار مجلد الوجهة، الحفظ الفردي والمجمع، إعادة التغليف ZIP، والتقارير.</p>
+        </div>
+        <span class="verdict-pill verdict-warn">التقييم: 7.1 / 10 (الأضعف حاليًا)</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">7.0</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">6.0</div></div>
+      </div>
+
+      <div class="shot-stage">
+        <img src="./assets/06-downloads-ar-1440.png" alt="Download Center Screenshot" />
+        <button class="pin warn" style="top:28%; left:68%" onclick="focusNote('s6-n1', this)" title="ملاحظة 1">1</button>
+        <button class="pin warn" style="top:28%; left:35%" onclick="focusNote('s6-n2', this)" title="ملاحظة 2">2</button>
+        <button class="pin" style="top:49%; left:62%" onclick="focusNote('s6-n3', this)" title="ملاحظة 3">3</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="s6-n1">
+          <div class="note-head"><strong><span class="note-num warn">1</span> بتر مسار مجلد الإخراج</strong><span class="sev high">High · UX-09</span></div>
+          لا يظهر من المسار إلا <span class="mono">C:\Users\Studio\Pictures\Med...</span> لأن الأزرار تزاحمه في نفس السطر! المستخدم يحتاج رؤية المسار كاملاً قبل حفظ الملفات.
+        </div>
+        <div class="note-card" id="s6-n2">
+          <div class="note-head"><strong><span class="note-num warn">2</span> ازدواج لغوي داخل أزرار التنزيل</strong><span class="sev med">Medium · UX-09</span></div>
+          تسميات مثل <span class="mono">Download All (حفظ الكل للمجلد)</span> تضع الإنجليزية والعربية معًا داخل زر واحد في النسخة العربية.
+        </div>
+        <div class="note-card" id="s6-n3">
+          <div class="note-head"><strong><span class="note-num">3</span> خطأ محاذاة أسماء الملفات في RTL</strong><span class="sev crit">Critical · UX-01</span></div>
+          تظهر أسماء الملفات الأربعة في الجانب الأيسر من عمودها بعيدًا عن الصور والتفاصيل.
+        </div>
+      </div>
+
+      <div class="compare-concept">
+        <span class="concept-badge">تصور مقترح لبطاقة الوجهة في مركز التنزيل (Conceptual Layout Fix)</span>
+        <div class="wire">
+          <div style="font-size:11.5px; color:#94A3B8; margin-bottom:6px">الصف 1: مسار مجلد الإخراج بعرض كامل غير مقصوص + زر التغيير</div>
+          <div style="display:flex; gap:8px; margin-bottom:10px">
+            <div dir="ltr" class="mono" style="flex:1; background:#090E1A; border:1px solid rgba(148,163,184,0.22); border-radius:6px; padding:7px 10px; color:#E2E8F0">C:\Users\Studio\Pictures\MediaShrink-Output</div>
+            <div style="background:#162033; border:1px solid rgba(148,163,184,0.28); border-radius:6px; padding:7px 12px">تغيير المجلد</div>
+          </div>
+          <div style="font-size:11.5px; color:#94A3B8; margin-bottom:6px">الصف 2: أزرار التنزيل بلغة موحدة صافية</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <div style="background:#2563EB; color:#fff; border-radius:6px; padding:7px 14px; font-weight:600">حفظ جميع المخرجات للمجلد</div>
+            <div style="background:rgba(124,58,237,0.18); border:1px solid rgba(124,58,237,0.4); color:#DDD6FE; border-radius:6px; padding:7px 14px">تصدير أرشيف ZIP جديد</div>
+            <div style="background:#0E1526; border:1px solid rgba(148,163,184,0.22); border-radius:6px; padding:7px 14px">فتح في مستكشف Windows</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 7: Settings & Pro Modal -->
+    <section class="block" id="s7-settings">
+      <div class="section-head">
+        <div>
+          <h2>7. الإعدادات ونافذة الترخيص — Settings &amp; Pro Modal</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">إعدادات اللغة، الحدود الأمنية، الخصوصية المحلية، والخطط.</p>
+        </div>
+        <span class="verdict-pill verdict-good">التقييم: 7.8 / 10</span>
+      </div>
+
+      <div class="scores-row">
+        <div class="score-box"><div class="lbl">Visual</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Usability</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Hierarchy</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">Consistency</div><div class="num">8.0</div></div>
+        <div class="score-box"><div class="lbl">A11y</div><div class="num">7.5</div></div>
+        <div class="score-box"><div class="lbl">Desktop</div><div class="num">7.5</div></div>
+      </div>
+
+      <div class="shot-tabs">
+        <button class="shot-tab active" onclick="switchShot('s7', './assets/07-settings-ar-1440.png', this)">شاشة الإعدادات (1440×900)</button>
+        <button class="shot-tab" onclick="switchShot('s7', './assets/08-pro-modal-ar-1440.png', this)">نافذة Pro Modal</button>
+      </div>
+      <div class="shot-stage">
+        <img id="img-s7" src="./assets/07-settings-ar-1440.png" alt="Settings Screenshot" />
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="note-head"><strong><span class="note-num good">1</span> وضوح التبويبات وتبادل اللغة الفوري</strong><span class="sev keep">Preserve</span></div>
+          التنقل بين <span class="mono">عام / الحدود / الخصوصية / الترخيص</span> منظم وسريع الاستجابة، ومصفوفة خطط <span class="mono">ProModal</span> أنيقة وواضحة.
+        </div>
+        <div class="note-card">
+          <div class="note-head"><strong><span class="note-num warn">2</span> غياب Escape في Modal وتراخيص المصادر</strong><span class="sev med">Medium · UX-14/17</span></div>
+          نافذة <span class="mono">ProModal</span> لا تغلق بمفتاح <span class="mono">Escape</span>، وينقص قسم الإعدادات رابط لإشعارات تراخيص <span class="mono">libvips / LGPL-3.0</span> المطلوبة للمنتج التجاري.
+        </div>
+      </div>
+    </section>
+
+    <!-- Prioritized Backlog -->
+    <section class="block" id="backlog">
+      <div class="section-head">
+        <div>
+          <h2>قائمة التحسينات المرتبة (Prioritized Improvement Backlog)</h2>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:13.5px">فلتر القائمة حسب الفئة لمراجعة خطة التنفيذ.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="shot-tab active" onclick="filterBacklog('all', this)">الكل (15)</button>
+        <button class="shot-tab" onclick="filterBacklog('required', this)">A. Required Fixes (7)</button>
+        <button class="shot-tab" onclick="filterBacklog('recommended', this)">B. Recommended (6)</button>
+        <button class="shot-tab" onclick="filterBacklog('optional', this)">C. Optional (2+)</button>
+      </div>
+
+      <table class="audit-tbl" id="backlog-table">
+        <thead>
+          <tr><th>المعرف</th><th>الفئة</th><th>الأولوية</th><th>الموضع</th><th>التعديل المطلوب</th></tr>
+        </thead>
+        <tbody>
+          <tr data-cat="required"><td class="mono">UX-01</td><td>Required</td><td><span class="sev crit">Critical</span></td><td>Optimizer / ZIP / Results / Downloads</td><td>إصلاح محاذاة أسماء الملفات في RTL عبر إزالة <span class="mono">text-start</span> من داخل <span class="mono">dir="ltr"</span>.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-02</td><td>Required</td><td><span class="sev crit">Critical</span></td><td>App Shell + Sidebar + Optimizer</td><td>طي الشريط الجانبي تلقائيًا تحت <span class="mono">1140px</span> ومعالجة قص جدول الصور على <span class="mono">1024–1366px</span>.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-03</td><td>Required</td><td><span class="sev crit">Critical</span></td><td>sampleData / Results</td><td>ترجمة <span class="mono">0% (أُبقي الأصل)</span> في النسخة الإنجليزية أو توليدها برمجيًا من البايتات.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-04</td><td>Required</td><td><span class="sev high">High</span></td><td>PrototypeApp Shell</td><td>تبديل <span class="mono">min-h-screen</span> إلى <span class="mono">h-screen overflow-hidden</span> وإزالة الهوامش الخارجية وقت التكبير لمنع قص بطاقة Pro.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-05</td><td>Required</td><td><span class="sev high">High</span></td><td>index.html</td><td>تضمين الخطوط الثلاثة محليًا بصيغة <span class="mono">.woff2</span> وإزالة روابط Google CDN للعمل بدون إنترنت.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-06</td><td>Required</td><td><span class="sev high">High</span></td><td>ImageOptimizerScreen</td><td>فصل حالات ما قبل التنفيذ عن نتائج ما بعد التنفيذ وعرض عدد الصالح من الإجمالي على زر البدء.</td></tr>
+          <tr data-cat="required"><td class="mono">UX-07</td><td>Required</td><td><span class="sev high">High</span></td><td>ProcessingQueueScreen</td><td>إخفاء بانر استرداد الجلسة إلا عند وجود مهام منقطعة فعلية في SQLite.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-08</td><td>Recommended</td><td><span class="sev high">High</span></td><td>BeforeAfterViewer</td><td>عكس اتجاه Split Slider في RTL ليتوافق مع الدليل، وإضافة Pan عند التكبير <span class="mono">100%/200%</span>.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-09</td><td>Recommended</td><td><span class="sev high">High</span></td><td>DownloadCenterScreen</td><td>عرض مسار مجلد الإخراج في صف مستقل بكامل العرض وتوحيد لغة أزرار الحفظ.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-10</td><td>Recommended</td><td><span class="sev med">Medium</span></td><td>Sidebar Pro Card</td><td>تغليف <span class="mono">Website Ready</span> بـ <span class="mono">&lt;bdi dir="ltr"&gt;</span> لحل التداخل مع حرف الواو العربي.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-11</td><td>Recommended</td><td><span class="sev med">Medium</span></td><td>WindowsTitlebar</td><td>إزالة شريط <span class="mono">View State</span> من شريط العنوان في نسخة Electron لفتح مساحة سحب النافذة.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-12</td><td>Recommended</td><td><span class="sev med">Medium</span></td><td>ImageOptimizerScreen</td><td>تثبيت زر البدء في أسفل لوحة الإعدادات وإضافة منطقة إسقاط مباشرة داخل الشاشة.</td></tr>
+          <tr data-cat="recommended"><td class="mono">UX-14</td><td>Recommended</td><td><span class="sev med">Medium</span></td><td>ProModal</td><td>إضافة الإغلاق بمفتاح <span class="mono">Escape</span> والنقر خارج النافذة وإعادة التركيز.</td></tr>
+          <tr data-cat="optional"><td class="mono">UX-16</td><td>Optional</td><td><span class="sev keep">Low</span></td><td>ResultsComparison</td><td>دعم التنقل بالأسهم <span class="mono">↑ / ↓</span> بين عناصر القائمة.</td></tr>
+          <tr data-cat="optional"><td class="mono">UX-17</td><td>Optional</td><td><span class="sev keep">Low</span></td><td>SettingsScreen</td><td>إضافة قسم التراخيص مفتوحة المصدر (<span class="mono">libvips LGPL-3.0</span>) وتحويل مدخلات الحدود إلى حقول رقمية.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Final Decision -->
+    <section class="block" id="final-verdict">
+      <div class="section-head">
+        <div>
+          <h2>التوصية النهائية قبل بدء Electron (S-01)</h2>
+        </div>
+        <span class="verdict-pill verdict-warn">الموافقة المشروطة (Conditional Go)</span>
+      </div>
+      <p style="margin-top:0; color:var(--text-secondary)">
+        الهوية البصرية ونظام التصميم في <strong>MediaShrink Studio</strong> ناضجان وجاهزان للثبات كمرجع دائم للمنتج، ولا يُنصح إطلاقًا بإعادة تصميم الشاشات.
+        ومع ذلك، نوصي باعتماد حزمة الإصلاحات السبعة (<span class="mono">UX-01</span> إلى <span class="mono">UX-07</span>) كجزء من مرحلة تهيئة واجهة الإنتاج (<span class="mono">src/</span>) أثناء تنفيذ <span class="mono">Spike S-01</span> و <span class="mono">Foundation</span>؛ لضمان أن أول نسخة Electron يراها المستخدم على شاشات Windows تعمل بسلاسة دون قصّ جداول أو أخطاء RTL أو اعتماد على الإنترنت.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script>
+  function switchShot(group, src, btn) {
+    const img = document.getElementById('img-' + group);
+    if (img) img.src = src;
+    const tabs = btn.parentElement.querySelectorAll('.shot-tab');
+    tabs.forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function focusNote(noteId, pinEl) {
+    document.querySelectorAll('.note-card.highlight').forEach(c => c.classList.remove('highlight'));
+    document.querySelectorAll('.pin.active').forEach(p => p.classList.remove('active'));
+    pinEl.classList.add('active');
+    const card = document.getElementById(noteId);
+    if (card) {
+      card.classList.add('highlight');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  function filterBacklog(cat, btn) {
+    btn.parentElement.querySelectorAll('.shot-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#backlog-table tbody tr').forEach(row => {
+      row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

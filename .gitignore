@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+dist-electron/
+release/
+coverage/
+.userData/
+build-resources/bin/*.exe
+*.nsis.7z
+/mediashrink-studio.zip
+.DS_Store
+*.log
+.env*
+!.env.example

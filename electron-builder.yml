@@ -1,0 +1,54 @@
+# MediaShrink Studio — Electron Packaging Configuration (S-02 Native Unpack Baseline)
+appId: com.mediashrink.studio
+productName: MediaShrink Studio
+copyright: Copyright © 2026 Mohamed El-Samahy
+npmRebuild: false
+nodeGypRebuild: false
+
+directories:
+  output: release
+  buildResources: build-resources
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - electron/database/migrations/**/*
+  - package.json
+
+extraResources:
+  - from: build-resources/bin
+    to: bin
+    filter:
+      - "*.exe"
+
+asar: true
+asarUnpack:
+  # Native .node binaries (better-sqlite3, sharp, libvips) cannot be loaded via dlopen from inside app.asar on Windows.
+  - "**/node_modules/better-sqlite3/**"
+  - "**/node_modules/sharp/**"
+  - "**/node_modules/@img/**"
+
+win:
+  icon: build-resources/icon.ico
+  artifactName: "MediaShrink-Portable-${version}.${ext}"
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "MediaShrink Studio"
+  artifactName: "MediaShrink-Setup-${version}.${ext}"
+
+publish:
+  provider: github
+  owner: mohamedelsmahy15-arch
+  repo: mediashrink-studio
+  releaseType: release

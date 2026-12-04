@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Surface & Canvas Tokens */
+  --ms-bg-frame: #060913;
+  --ms-bg-canvas: #0b1120;
+  --ms-bg-sidebar: #0e1526;
+  --ms-surface-card: #111827;
+  --ms-surface-subtle: #162033;
+  --ms-surface-elevated: #1e293b;
+  --ms-surface-input: #090e1a;
+
+  /* Typography & Foreground Tokens */
+  --ms-text-primary: #f8fafc;
+  --ms-text-secondary: #cbd5e1;
+  --ms-text-muted: #94a3b8;
+  --ms-text-disabled: #475569;
+
+  /* Brand Accent Tokens */
+  --ms-accent-primary: #2563eb;
+  --ms-accent-primary-hover: #3b82f6;
+  --ms-accent-primary-active: #1d4ed8;
+  --ms-accent-cyan: #38bdf8;
+  --ms-accent-violet: #7c3aed;
+  --ms-accent-violet-soft: #8b5cf6;
+
+  /* Semantic State Tokens */
+  --ms-status-success: #22c55e;
+  --ms-status-warning: #f59e0b;
+  --ms-status-error: #ef4444;
+  --ms-status-info: #38bdf8;
+  --ms-status-neutral: #94a3b8;
+
+  /* Borders & Glows */
+  --ms-border-subtle: rgba(148, 163, 184, 0.12);
+  --ms-border-default: rgba(148, 163, 184, 0.22);
+  --ms-border-focus: #38bdf8;
+  --ms-glow-dropzone: radial-gradient(
+    600px circle at 50% 45%,
+    rgba(37, 99, 235, 0.13),
+    rgba(124, 58, 237, 0.06) 45%,
+    transparent 75%
+  );
+  --ms-glow-cta: 0 0 24px -4px rgba(37, 99, 235, 0.38);
+  --ms-shadow-overlay: 0 16px 40px -12px rgba(2, 6, 23, 0.72);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  html[dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir="ltr"] {
+    font-family: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle dark desktop scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.35);
+  }
+}
+
+.ms-app-drag {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.ms-app-no-drag,
+.ms-app-drag button,
+.ms-app-drag a,
+.ms-app-drag input,
+.ms-app-drag select {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.ms-checkerboard-dark {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(45deg, #162033 25%, transparent 25%),
+    linear-gradient(-45deg, #162033 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #162033 75%),
+    linear-gradient(-45deg, transparent 75%, #162033 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
