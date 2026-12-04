@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MediaShrink Studio — الضغط الذكي للصور والفيديو | تطوير محمد السماحي</title>
   <meta name="description" content="MediaShrink Studio — تطبيق ويندوز لضغط وتحسين الصور والفيديوهات محليًا بنسبة توفير تصل إلى 90% وبخصوصية كاملة 100% دون رفع ملفاتك." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <meta property="og:image" content="./assets/hero-banner.webp" />
   <style>
     :root {
       --bg: #060913;
@@ -44,11 +48,56 @@
       gap: 16px;
       padding: 14px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-    .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      display: grid; place-items: center; color: white; font-weight: 800; font-size: 16px;
+    .brand {
+      display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 18px;
+      perspective: 600px;
+      cursor: default;
+    }
+    .brand-mark-3d {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow:
+        0 8px 20px -6px rgba(37, 99, 235, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      background: #0a1020;
+      flex-shrink: 0;
+    }
+    .brand-mark-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, transparent 48%, rgba(56, 189, 248, 0.14) 100%);
+      pointer-events: none;
+    }
+    .brand-mark-3d img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand:hover .brand-mark-3d {
+      border-color: rgba(125, 211, 252, 0.7);
+      box-shadow:
+        0 14px 28px -6px rgba(56, 189, 248, 0.45),
+        0 0 18px rgba(37, 99, 235, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    .brand-mark-idle {
+      animation: floatSoft 4.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-mark-idle { animation: none; }
+      .brand-mark-3d, .hero-showcase-img { transition: none !important; transform: none !important; }
     }
     .brand span.sub { color: var(--accent); font-weight: 600; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -183,8 +232,10 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
-        <div class="brand-mark">M</div>
+      <div class="brand" id="brandLogo">
+        <div class="brand-mark-3d brand-mark-idle" id="brandIcon3d">
+          <img src="./assets/icon-192.png" alt="MediaShrink Studio" width="38" height="38" />
+        </div>
         <div>MediaShrink <span class="sub">Studio</span></div>
       </div>
       <div class="nav-actions">
@@ -229,12 +280,14 @@
       </div>
     </section>
 
-    <section class="hero-showcase-wrap" aria-label="MediaShrink Studio Showcase">
+    <section class="hero-showcase-wrap" id="heroShowcase" aria-label="MediaShrink Studio Showcase" style="perspective: 1200px;">
       <div class="hero-showcase-glow"></div>
       <img
+        id="heroShowcaseImg"
         src="./assets/hero-banner.webp"
         alt="MediaShrink Studio — Photo & 4K Video Compression Preview"
         class="hero-showcase-img"
+        style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;"
       />
     </section>
 
@@ -424,6 +477,43 @@
           .catch(() => {});
       }
     } catch {}
+
+    // Subtle, silky 3D tilt micro-interaction on Brand Icon & Hero Showcase
+    (function setupSubtle3D() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const brandEl = document.getElementById('brandLogo');
+      const iconEl = document.getElementById('brandIcon3d');
+      if (brandEl && iconEl) {
+        brandEl.addEventListener('mousemove', (e) => {
+          const r = iconEl.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 48));
+          const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 48));
+          iconEl.classList.remove('brand-mark-idle');
+          iconEl.style.transform = `perspective(420px) rotateX(${(-dy * 14).toFixed(2)}deg) rotateY(${(dx * 14).toFixed(2)}deg) scale(1.08)`;
+        });
+        brandEl.addEventListener('mouseleave', () => {
+          iconEl.style.transform = '';
+          iconEl.classList.add('brand-mark-idle');
+        });
+      }
+
+      const heroWrap = document.getElementById('heroShowcase');
+      const heroImg = document.getElementById('heroShowcaseImg');
+      if (heroWrap && heroImg) {
+        heroWrap.addEventListener('mousemove', (e) => {
+          const r = heroWrap.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          heroImg.style.transform = `perspective(1200px) rotateX(${(-ny * 2.4).toFixed(2)}deg) rotateY(${(nx * 2.8).toFixed(2)}deg) scale(1.012)`;
+        });
+        heroWrap.addEventListener('mouseleave', () => {
+          heroImg.style.transform = '';
+        });
+      }
+    })();
   </script>
 </body>
 </html>
