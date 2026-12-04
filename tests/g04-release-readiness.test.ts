@@ -120,6 +120,8 @@ test('G04-5: Auto-updater, .gitignore safety, and GitHub Pages landing site are 
 
   const docsHtml = readRel('docs/index.html');
   assert.ok(docsHtml.includes('mohamedelsmahy15-arch/mediashrink-studio'));
+  assert.ok(docsHtml.includes('releases/download/v1.0.0/MediaShrink-Setup-1.0.0.exe'));
+  assert.ok(docsHtml.includes('releases/download/v1.0.0/MediaShrink-Portable-1.0.0.zip'));
   assert.ok(docsHtml.includes('محمد السماحي'));
   assert.ok(docsHtml.includes('Mohamed El-Samahy'));
 });
