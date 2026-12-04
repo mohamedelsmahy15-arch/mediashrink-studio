@@ -212,6 +212,8 @@
         s2Num: '2. التثبيت', s2Text: 'افتح الملف واضغط Next ثم Install؛ ستظهر أيقونة MediaShrink Studio على سطح المكتب فورًا.',
         s3Num: '3. الاستخدام والتحديث', s3Text: 'اسحب صورك أو فيديوهاتك وابدأ الضغط، وأي تحديثات قادمة ستصلك تلقائيًا داخل البرنامج.',
         smartNote: 'ملاحظة عند التشغيل الأول: إذا ظهر تنبيه Windows SmartScreen المعتاد لأن النسخة مجانية ومستقلة، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> مرة واحدة فقط.',
+        versionMetaPrefix: 'الإصدار الحالي:',
+        versionMetaSuffix: '· يعمل دون إنترنت · يدعم التحديثات التلقائية مستقبلًا',
         footer: 'تطوير وإعداد: <strong>محمد السماحي (Mohamed El-Samahy)</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">سجل الإصدارات</a>',
       },
       en: {
@@ -234,11 +236,14 @@
         s2Num: '2. Install', s2Text: 'Run the installer and click Next then Install — a MediaShrink Studio shortcut appears on your Desktop.',
         s3Num: '3. Compress & Stay Updated', s3Text: 'Drop photos or videos to compress locally, and future updates arrive automatically in-app.',
         smartNote: 'First-run Windows note: Because this independent free release is unsigned, Windows SmartScreen may ask once — click <strong>More info</strong> then <strong>Run anyway</strong>.',
+        versionMetaPrefix: 'Current release:',
+        versionMetaSuffix: '· Works offline · Built-in auto-updates',
         footer: 'Developed by <strong>Mohamed El-Samahy</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">All Releases</a>',
       }
     };
 
     let activeLang = 'ar';
+    let currentTag = 'v1.0.0';
     function renderLang(lang) {
       activeLang = lang;
       const c = COPY[lang];
@@ -250,6 +255,8 @@
       document.getElementById('heroLead').textContent = c.heroLead;
       document.getElementById('downloadSetupBtn').textContent = c.setupBtn;
       document.getElementById('downloadZipBtn').textContent = c.zipBtn;
+      document.getElementById('versionMeta').innerHTML =
+        c.versionMetaPrefix + ' <strong id="versionTag">' + currentTag + '</strong> ' + c.versionMetaSuffix;
       document.getElementById('f1Title').textContent = c.f1Title;
       document.getElementById('f1Desc').textContent = c.f1Desc;
       document.getElementById('f2Title').textContent = c.f2Title;
@@ -279,7 +286,9 @@
       .then((rel) => {
         if (!rel || !Array.isArray(rel.assets)) return;
         if (rel.tag_name) {
-          document.getElementById('versionTag').textContent = rel.tag_name;
+          currentTag = rel.tag_name;
+          const tagEl = document.getElementById('versionTag');
+          if (tagEl) tagEl.textContent = currentTag;
         }
         const setupAsset = rel.assets.find((a) => /MediaShrink-Setup-.*\.exe$/i.test(a.name));
         const zipAsset = rel.assets.find((a) => /MediaShrink-Portable-.*\.zip$/i.test(a.name));
