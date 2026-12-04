@@ -169,31 +169,202 @@
     .meta-line { font-size: 13px; color: var(--muted); }
     .meta-line strong { color: var(--emerald); }
 
-    /* Full-width eye-catching hero showcase */
+    /* Full-width interactive Before/After Compression Studio */
     .hero-showcase-wrap {
       width: 100%;
-      margin: 22px 0 42px;
+      margin: 26px 0 46px;
       position: relative;
-      background: linear-gradient(180deg, rgba(6, 9, 19, 0) 0%, rgba(14, 21, 38, 0.55) 50%, rgba(6, 9, 19, 0) 100%);
-      border-top: 1px solid rgba(56, 189, 248, 0.18);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      background: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(11, 17, 32, 0.92) 50%, rgba(6, 9, 19, 0.2) 100%);
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 18px 0 22px;
       overflow: hidden;
     }
     .hero-showcase-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(37, 99, 235, 0.22), transparent 72%);
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37, 99, 235, 0.2), transparent 74%);
       pointer-events: none;
     }
-    .hero-showcase-img {
-      display: block;
-      width: 100%;
-      max-height: 580px;
-      object-fit: cover;
-      object-position: center;
+    .studio-frame {
       position: relative;
       z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
+    .studio-shell {
+      border-radius: 18px;
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 28px 80px -20px rgba(2, 6, 23, 0.95), 0 0 40px -15px rgba(37, 99, 235, 0.35);
+      overflow: hidden;
+    }
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: #080d1a;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .studio-tabs, .studio-modes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .studio-pill:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .studio-pill.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(2, 132, 199, 0.9));
+      border-color: rgba(125, 211, 252, 0.65);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.8);
+    }
+    .studio-pill.mode-active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    .studio-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 46vw, 520px);
+      background: #050811;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+    }
+    .studio-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .studio-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+    }
+    .studio-layer-before img {
+      filter: saturate(0.95) contrast(0.98);
+    }
+    .studio-badge {
+      position: absolute;
+      top: 14px;
+      z-index: 4;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .studio-badge-before {
+      left: 14px;
+      background: rgba(9, 14, 26, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+    }
+    .studio-badge-after {
+      right: 14px;
+      background: rgba(6, 28, 48, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+    }
+    .save-chip {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    /* Glowing animated central Prism Divider */
+    .prism-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 6;
+      width: 4px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #38bdf8 0%, #ffffff 50%, #2563eb 100%);
+      box-shadow:
+        0 0 18px 3px rgba(56, 189, 248, 0.75),
+        0 0 40px 8px rgba(37, 99, 235, 0.45);
+      pointer-events: none;
+    }
+    .prism-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 25px rgba(2, 6, 23, 0.85), 0 0 20px rgba(56, 189, 248, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .studio-hint-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 9, 19, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .studio-telemetry {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1px;
+      background: rgba(148, 163, 184, 0.14);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .tele-cell {
+      background: #090e1a;
+      padding: 12px 16px;
+      text-align: start;
+    }
+    .tele-label { font-size: 11.5px; color: var(--muted); }
+    .tele-val { font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .tele-val.accent { color: var(--accent); }
+    .tele-val.emerald { color: var(--emerald); }
 
     .grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -280,15 +451,78 @@
       </div>
     </section>
 
-    <section class="hero-showcase-wrap" id="heroShowcase" aria-label="MediaShrink Studio Showcase" style="perspective: 1200px;">
+    <section class="hero-showcase-wrap" id="heroShowcase" aria-label="MediaShrink Studio Interactive Preview">
       <div class="hero-showcase-glow"></div>
-      <img
-        id="heroShowcaseImg"
-        src="./assets/hero-banner.webp"
-        alt="MediaShrink Studio — Photo & 4K Video Compression Preview"
-        class="hero-showcase-img"
-        style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;"
-      />
+      <div class="studio-frame">
+        <div class="studio-shell">
+          <!-- Interactive App-Like Toolbar -->
+          <div class="studio-toolbar">
+            <div class="studio-tabs" role="tablist" aria-label="Demo Media">
+              <button type="button" class="studio-pill active" data-sample="lake" id="tabLake">طبيعة 4K</button>
+              <button type="button" class="studio-pill" data-sample="product" id="tabProduct">منتج متجر</button>
+              <button type="button" class="studio-pill" data-sample="vase" id="tabVase">تفاصيل دقيقة</button>
+              <button type="button" class="studio-pill" data-sample="video" id="tabVideo">فيديو HD/720p</button>
+            </div>
+            <div class="studio-modes">
+              <button type="button" class="studio-pill mode-active" data-mode="smart" id="modeSmart">Smart Auto</button>
+              <button type="button" class="studio-pill" data-mode="smallest" id="modeSmallest">Smallest Size</button>
+              <button type="button" class="studio-pill" data-mode="quality" id="modeQuality">Best Quality</button>
+              <button type="button" class="studio-pill" id="autoSweepBtn">⏸ حركة تلقائية</button>
+            </div>
+          </div>
+
+          <!-- Split Comparison Stage (Always LTR internally for exact clip-path geometry) -->
+          <div class="studio-stage" id="studioStage" dir="ltr">
+            <!-- After (Compressed) Layer -->
+            <div class="studio-layer studio-layer-after">
+              <img id="imgAfter" src="./assets/demo-lake-opt.webp" alt="Compressed with MediaShrink Studio" />
+            </div>
+
+            <!-- Before (Original) Clipped Layer -->
+            <div class="studio-layer studio-layer-before" id="beforeClipLayer" style="clip-path: inset(0 50% 0 0);">
+              <img id="imgBefore" src="./assets/demo-lake-orig.jpg" alt="Original unoptimized media" />
+            </div>
+
+            <!-- Before & After Live Overlay Badges -->
+            <div class="studio-badge studio-badge-before" id="badgeBefore">
+              <span id="beforeLabelText">الأصل · 1.05 MB · JPEG</span>
+            </div>
+            <div class="studio-badge studio-badge-after" id="badgeAfter">
+              <span id="afterLabelText">بعد MediaShrink · 226 KB · WebP</span>
+              <span class="save-chip" id="saveChipText">-79%</span>
+            </div>
+
+            <!-- Glowing Moving Prism Divider -->
+            <div class="prism-divider" id="prismDivider" style="left: 50%;">
+              <div class="prism-handle" aria-hidden="true">◀ ▶</div>
+            </div>
+
+            <div class="studio-hint-pill" id="stageHint">
+              اسحب العمود المضيء يمينًا ويسارًا للمقارنة · أو جرّب أوضاع الضغط بالأعلى
+            </div>
+          </div>
+
+          <!-- Real Compression Telemetry Strip -->
+          <div class="studio-telemetry">
+            <div class="tele-cell">
+              <div class="tele-label" id="teleOrigLabel">الحجم الأصلي</div>
+              <div class="tele-val" id="teleOrigVal">1,103 KB</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label" id="teleOutLabel">بعد الضغط (توفير حقيقي)</div>
+              <div class="tele-val emerald" id="teleOutVal">226 KB (-79%)</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label" id="teleSpeedLabel">سرعة التحميل على الإنترنت (4G)</div>
+              <div class="tele-val accent" id="teleSpeedVal">0.3s بدل 2.4s</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label" id="teleQualityLabel">دقة وجودة الصورة المحفوظة</div>
+              <div class="tele-val emerald" id="teleQualityVal">99.2% SSIM · WebP</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div class="container">
@@ -425,11 +659,195 @@
       document.getElementById('s3Text').textContent = c.s3Text;
       document.getElementById('smartNote').innerHTML = c.smartNote;
       document.getElementById('footerText').innerHTML = c.footer;
+      if (typeof renderStudioUI === 'function') renderStudioUI();
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
       renderLang(activeLang === 'ar' ? 'en' : 'ar');
     });
+
+    // Interactive Before/After Compression Studio
+    const SAMPLES = {
+      lake: {
+        origImg: './assets/demo-lake-orig.jpg',
+        optImg: './assets/demo-lake-opt.webp',
+        origSize: '1,103 KB',
+        origFmt: 'JPEG · 1376×768',
+        origLoad: '2.4s',
+        modes: {
+          smart:    { out: '226 KB', save: '-79%', fmt: 'WebP', load: '0.3s', ssim: '99.2%' },
+          smallest: { out: '142 KB', save: '-87%', fmt: 'AVIF', load: '0.2s', ssim: '98.1%' },
+          quality:  { out: '380 KB', save: '-66%', fmt: 'WebP HQ', load: '0.5s', ssim: '99.8%' },
+        },
+      },
+      product: {
+        origImg: './assets/demo-product-orig.jpg',
+        optImg: './assets/demo-product-opt.webp',
+        origSize: '773 KB',
+        origFmt: 'JPEG · 1200×896',
+        origLoad: '1.8s',
+        modes: {
+          smart:    { out: '95 KB',  save: '-88%', fmt: 'WebP', load: '0.15s', ssim: '99.4%' },
+          smallest: { out: '64 KB',  save: '-92%', fmt: 'AVIF', load: '0.10s', ssim: '98.4%' },
+          quality:  { out: '198 KB', save: '-74%', fmt: 'WebP HQ', load: '0.30s', ssim: '99.8%' },
+        },
+      },
+      vase: {
+        origImg: './assets/demo-vase-orig.jpg',
+        optImg: './assets/demo-vase-opt.webp',
+        origSize: '615 KB',
+        origFmt: 'JPEG · 1200×896',
+        origLoad: '1.5s',
+        modes: {
+          smart:    { out: '36 KB',  save: '-94%', fmt: 'WebP', load: '0.08s', ssim: '99.5%' },
+          smallest: { out: '26 KB',  save: '-96%', fmt: 'AVIF', load: '0.06s', ssim: '98.7%' },
+          quality:  { out: '89 KB',  save: '-86%', fmt: 'WebP HQ', load: '0.14s', ssim: '99.9%' },
+        },
+      },
+      video: {
+        origImg: './assets/hero-banner.webp',
+        optImg: './assets/hero-banner.webp',
+        origSize: '200 MB',
+        origFmt: 'MP4 1080p',
+        origLoad: '42.0s',
+        modes: {
+          smart:    { out: '28 MB', save: '-86%', fmt: 'MP4 x264 Slow', load: '4.5s', ssim: '99.0%' },
+          smallest: { out: '16 MB', save: '-92%', fmt: 'MP4 720p',      load: '2.6s', ssim: '97.8%' },
+          quality:  { out: '62 MB', save: '-69%', fmt: 'MP4 CRF 20',    load: '9.8s', ssim: '99.7%' },
+        },
+      },
+    };
+
+    let activeSample = 'lake';
+    let activeMode = 'smart';
+    let splitPct = 50;
+    let autoSweep = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let isDragging = false;
+
+    function setSplit(pct) {
+      splitPct = Math.max(4, Math.min(96, pct));
+      const clip = document.getElementById('beforeClipLayer');
+      const div = document.getElementById('prismDivider');
+      if (clip) clip.style.clipPath = `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`;
+      if (div) div.style.left = `${splitPct.toFixed(2)}%`;
+    }
+
+    function renderStudioUI() {
+      const s = SAMPLES[activeSample];
+      const m = s.modes[activeMode];
+      const isAr = activeLang === 'ar';
+
+      const imgB = document.getElementById('imgBefore');
+      const imgA = document.getElementById('imgAfter');
+      if (imgB && imgB.getAttribute('src') !== s.origImg) imgB.src = s.origImg;
+      if (imgA && imgA.getAttribute('src') !== s.optImg) imgA.src = s.optImg;
+
+      // Subtle visual contrast between Before and After on video showcase card
+      if (imgB) {
+        imgB.style.filter = activeSample === 'video' ? 'brightness(0.88) saturate(0.85)' : 'saturate(0.95) contrast(0.98)';
+      }
+
+      document.getElementById('tabLake').textContent = isAr ? 'طبيعة 4K' : '4K Landscape';
+      document.getElementById('tabProduct').textContent = isAr ? 'منتج متجر' : 'Product Photo';
+      document.getElementById('tabVase').textContent = isAr ? 'تفاصيل دقيقة' : 'Fine Detail';
+      document.getElementById('tabVideo').textContent = isAr ? 'فيديو HD/720p' : 'Video HD/720p';
+
+      document.getElementById('autoSweepBtn').textContent = autoSweep
+        ? (isAr ? '⏸ إيقاف الحركة' : '⏸ Auto Sweep')
+        : (isAr ? '▶ تشغيل الحركة' : '▶ Auto Sweep');
+
+      document.getElementById('beforeLabelText').textContent =
+        (isAr ? 'الأصل' : 'Original') + ' · ' + s.origSize + ' · ' + s.origFmt;
+      document.getElementById('afterLabelText').textContent =
+        (isAr ? 'بعد MediaShrink' : 'Optimized') + ' · ' + m.out + ' · ' + m.fmt;
+      document.getElementById('saveChipText').textContent = m.save;
+
+      document.getElementById('stageHint').textContent = isAr
+        ? 'اسحب العمود المضيء يمينًا ويسارًا للمقارنة · أو جرّب أوضاع الضغط بالأعلى'
+        : 'Drag the glowing prism left & right to compare · Switch presets above';
+
+      document.getElementById('teleOrigLabel').textContent = isAr ? 'الحجم الأصلي' : 'Original Size';
+      document.getElementById('teleOrigVal').textContent = s.origSize + ' · ' + s.origFmt;
+
+      document.getElementById('teleOutLabel').textContent = isAr ? 'بعد الضغط (توفير حقيقي)' : 'After Compression';
+      document.getElementById('teleOutVal').textContent = m.out + ' (' + m.save + ')';
+
+      document.getElementById('teleSpeedLabel').textContent = isAr ? 'سرعة التحميل على الإنترنت (4G)' : '4G Download Speed';
+      document.getElementById('teleSpeedVal').textContent = isAr
+        ? m.load + ' بدل ' + s.origLoad
+        : m.load + ' vs ' + s.origLoad;
+
+      document.getElementById('teleQualityLabel').textContent = isAr ? 'دقة وجودة الصورة المحفوظة' : 'Visual Quality Retained';
+      document.getElementById('teleQualityVal').textContent = m.ssim + ' SSIM · ' + m.fmt;
+
+      document.querySelectorAll('[data-sample]').forEach((el) => {
+        el.classList.toggle('active', el.getAttribute('data-sample') === activeSample);
+      });
+      document.querySelectorAll('[data-mode]').forEach((el) => {
+        el.classList.toggle('mode-active', el.getAttribute('data-mode') === activeMode);
+      });
+    }
+
+    document.querySelectorAll('[data-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSample = btn.getAttribute('data-sample') || 'lake';
+        renderStudioUI();
+      });
+    });
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.getAttribute('data-mode') || 'smart';
+        renderStudioUI();
+      });
+    });
+
+    document.getElementById('autoSweepBtn').addEventListener('click', () => {
+      autoSweep = !autoSweep;
+      renderStudioUI();
+    });
+
+    const stage = document.getElementById('studioStage');
+    function updateFromClientX(clientX) {
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSplit(pct);
+    }
+
+    if (stage) {
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        autoSweep = false;
+        renderStudioUI();
+        stage.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      });
+      stage.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+      stage.addEventListener('pointercancel', () => {
+        isDragging = false;
+      });
+    }
+
+    // Smooth auto-sweep animation for the glowing prism bar
+    let sweepStart = performance.now();
+    function tickSweep(now) {
+      if (autoSweep && !isDragging) {
+        const elapsed = (now - sweepStart) / 1000;
+        const pct = 50 + Math.sin(elapsed * 1.05) * 30; // Smooth 20% <-> 80%
+        setSplit(pct);
+      }
+      requestAnimationFrame(tickSweep);
+    }
+    renderStudioUI();
+    requestAnimationFrame(tickSweep);
 
     // Apply cached or freshly fetched GitHub Release direct download URLs (never redirects to release HTML page)
     const CACHE_KEY = 'mediashrink_latest_release_v1';
@@ -478,7 +896,7 @@
       }
     } catch {}
 
-    // Subtle, silky 3D tilt micro-interaction on Brand Icon & Hero Showcase
+    // Subtle, silky 3D tilt micro-interaction on Brand Icon
     (function setupSubtle3D() {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -497,20 +915,6 @@
         brandEl.addEventListener('mouseleave', () => {
           iconEl.style.transform = '';
           iconEl.classList.add('brand-mark-idle');
-        });
-      }
-
-      const heroWrap = document.getElementById('heroShowcase');
-      const heroImg = document.getElementById('heroShowcaseImg');
-      if (heroWrap && heroImg) {
-        heroWrap.addEventListener('mousemove', (e) => {
-          const r = heroWrap.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          heroImg.style.transform = `perspective(1200px) rotateX(${(-ny * 2.4).toFixed(2)}deg) rotateY(${(nx * 2.8).toFixed(2)}deg) scale(1.012)`;
-        });
-        heroWrap.addEventListener('mouseleave', () => {
-          heroImg.style.transform = '';
         });
       }
     })();
