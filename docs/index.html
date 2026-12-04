@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediaShrink Studio — الضغط الذكي للصور والفيديو | تطوير محمد السماحي</title>
-  <meta name="description" content="MediaShrink Studio — تطبيق ويندوز لضغط وتحسين الصور والفيديوهات محليًا بنسبة توفير تصل إلى 90% وبخصوصية كاملة 100% دون رفع ملفاتك." />
+  <title>MediaShrink Studio — Smart Local Photo & Video Compression | By Mohamed El-Samahy</title>
+  <meta name="description" content="MediaShrink Studio — Free local-first Windows desktop app to shrink photos and videos up to 90% smaller with 100% offline privacy." />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -410,7 +410,7 @@
         <div>MediaShrink <span class="sub">Studio</span></div>
       </div>
       <div class="nav-actions">
-        <button id="langToggle" type="button" class="btn btn-ghost">English</button>
+        <button id="langToggle" type="button" class="btn btn-ghost">العربية</button>
         <a id="navGithub" href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
       </div>
     </div>
@@ -418,10 +418,10 @@
 
   <main>
     <section class="hero container">
-      <div id="heroBadge" class="badge">تطوير محمد السماحي · ويندوز 10 و 11 (64-bit)</div>
-      <h1 id="heroTitle">الضغط الذكي للصور والفيديوهات..<br/>أقل مساحة بأعلى جودة على جهازك</h1>
+      <div id="heroBadge" class="badge">By Mohamed El-Samahy · Windows 10 & 11 (64-bit)</div>
+      <h1 id="heroTitle">Smart Local Compression..<br/>Smaller Photos & Videos, Zero Cloud</h1>
       <p id="heroLead" class="lead">
-        أداة سطح مكتب مجانية وسريعة لتقليص حجم الصور (WebP / AVIF / JPEG / PNG) والفيديوهات (MP4 / WebM / 720p) محليًا بنسبة توفير تصل إلى 90%، مع معاينة مباشرة قبل وبعد وحماية 100% لخصوصيتك وملفاتك الأصلية.
+        Free high-efficiency desktop studio to shrink photos (WebP / AVIF / JPEG / PNG) and videos (MP4 / WebM / 720p) up to 90% smaller right on your PC — with live before/after preview and 100% privacy.
       </p>
       <div class="cta-row">
         <a
@@ -435,7 +435,7 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span id="downloadSetupLabel">حمّل الآن لويندوز (Setup EXE)</span>
+          <span id="downloadSetupLabel">Download for Windows (Setup EXE)</span>
         </a>
         <a
           id="downloadZipBtn"
@@ -443,11 +443,11 @@
           download="MediaShrink-Portable-1.0.0.zip"
           class="btn btn-ghost"
         >
-          نسخة محمولة (Portable ZIP)
+          Portable Archive (ZIP)
         </a>
       </div>
       <div id="versionMeta" class="meta-line">
-        الإصدار الحالي: <strong id="versionTag">v1.0.0</strong> · يعمل دون إنترنت · يدعم التحديثات التلقائية مستقبلًا
+        Current release: <strong id="versionTag">v1.0.0</strong> · Works offline · Built-in auto-updates
       </div>
     </section>
 
@@ -458,16 +458,16 @@
           <!-- Interactive App-Like Toolbar -->
           <div class="studio-toolbar">
             <div class="studio-tabs" role="tablist" aria-label="Demo Media">
-              <button type="button" class="studio-pill active" data-sample="lake" id="tabLake">طبيعة 4K</button>
-              <button type="button" class="studio-pill" data-sample="product" id="tabProduct">منتج متجر</button>
-              <button type="button" class="studio-pill" data-sample="vase" id="tabVase">تفاصيل دقيقة</button>
-              <button type="button" class="studio-pill" data-sample="video" id="tabVideo">فيديو HD/720p</button>
+              <button type="button" class="studio-pill active" data-sample="lake" id="tabLake">4K Landscape</button>
+              <button type="button" class="studio-pill" data-sample="product" id="tabProduct">Product Photo</button>
+              <button type="button" class="studio-pill" data-sample="vase" id="tabVase">Fine Detail</button>
+              <button type="button" class="studio-pill" data-sample="video" id="tabVideo">Video HD/720p</button>
             </div>
             <div class="studio-modes">
               <button type="button" class="studio-pill mode-active" data-mode="smart" id="modeSmart">Smart Auto</button>
               <button type="button" class="studio-pill" data-mode="smallest" id="modeSmallest">Smallest Size</button>
               <button type="button" class="studio-pill" data-mode="quality" id="modeQuality">Best Quality</button>
-              <button type="button" class="studio-pill" id="autoSweepBtn">⏸ حركة تلقائية</button>
+              <button type="button" class="studio-pill" id="autoSweepBtn">⏸ Auto Sweep</button>
             </div>
           </div>
 
@@ -485,10 +485,10 @@
 
             <!-- Before & After Live Overlay Badges -->
             <div class="studio-badge studio-badge-before" id="badgeBefore">
-              <span id="beforeLabelText">الأصل · 1.05 MB · JPEG</span>
+              <span id="beforeLabelText">Original · 1,077 KB · JPEG</span>
             </div>
             <div class="studio-badge studio-badge-after" id="badgeAfter">
-              <span id="afterLabelText">بعد MediaShrink · 226 KB · WebP</span>
+              <span id="afterLabelText">Optimized · 226 KB · WebP</span>
               <span class="save-chip" id="saveChipText">-79%</span>
             </div>
 
@@ -498,26 +498,26 @@
             </div>
 
             <div class="studio-hint-pill" id="stageHint">
-              اسحب العمود المضيء يمينًا ويسارًا للمقارنة · أو جرّب أوضاع الضغط بالأعلى
+              Drag the glowing prism left & right to compare · Switch presets above
             </div>
           </div>
 
           <!-- Real Compression Telemetry Strip -->
           <div class="studio-telemetry">
             <div class="tele-cell">
-              <div class="tele-label" id="teleOrigLabel">الحجم الأصلي</div>
-              <div class="tele-val" id="teleOrigVal">1,103 KB</div>
+              <div class="tele-label" id="teleOrigLabel">Original Size</div>
+              <div class="tele-val" id="teleOrigVal">1,077 KB · JPEG · 1376×768</div>
             </div>
             <div class="tele-cell">
-              <div class="tele-label" id="teleOutLabel">بعد الضغط (توفير حقيقي)</div>
-              <div class="tele-val emerald" id="teleOutVal">226 KB (-79%)</div>
+              <div class="tele-label" id="teleOutLabel">After Compression</div>
+              <div class="tele-val emerald" id="teleOutVal">226 KB · Saved 851 KB (79%)</div>
             </div>
             <div class="tele-cell">
-              <div class="tele-label" id="teleSpeedLabel">سرعة التحميل على الإنترنت (4G)</div>
-              <div class="tele-val accent" id="teleSpeedVal">0.3s بدل 2.4s</div>
+              <div class="tele-label" id="teleSpeedLabel">4G Download Speed</div>
+              <div class="tele-val accent" id="teleSpeedVal">0.5s vs 2.4s</div>
             </div>
             <div class="tele-cell">
-              <div class="tele-label" id="teleQualityLabel">دقة وجودة الصورة المحفوظة</div>
+              <div class="tele-label" id="teleQualityLabel">Visual Quality Retained</div>
               <div class="tele-val emerald" id="teleQualityVal">99.2% SSIM · WebP</div>
             </div>
           </div>
@@ -528,41 +528,41 @@
     <div class="container">
       <section class="grid">
         <article class="card">
-          <h3 id="f1Title">ضغط فيديو فائق حتى 90%</h3>
-          <p id="f1Desc">محرك FFmpeg مدمج مع أوضاع Smart Auto وSmallest Size وتقليص تلقائي لـ 720p مع مشغّل فيديو مدمج للمعاينة قبل الحفظ.</p>
+          <h3 id="f1Title">Up to 90% Video Reduction</h3>
+          <p id="f1Desc">Bundled FFmpeg engine with Smart Auto, Smallest Size, 720p resize preset, and inline video comparison player.</p>
         </article>
         <article class="card">
-          <h3 id="f2Title">ذكاء لاختيار أفضل صيغة</h3>
-          <p id="f2Desc">يفحص كل صورة ويحولها تلقائيًا إلى WebP أو AVIF، وإذا كان الأصل أصغر يبقي عليه تلقائيًا دون زيادة الحجم.</p>
+          <h3 id="f2Title">Smart Format Selection</h3>
+          <p id="f2Desc">Automatically selects WebP or AVIF per photo and keeps originals untouched whenever output would not save space.</p>
         </article>
         <article class="card">
-          <h3 id="f3Title">خصوصية محلية 100%</h3>
-          <p id="f3Desc">لا يتم رفع أي صورة أو فيديو لأي سحابة أو سيرفر خارجي؛ كل المعالجة تتم داخل جهازك مع إزالة إحداثيات GPS.</p>
+          <h3 id="f3Title">100% Offline Privacy</h3>
+          <p id="f3Desc">Your photos and videos never leave your computer. Strips sensitive GPS metadata while preserving color profiles.</p>
         </article>
         <article class="card">
-          <h3 id="f4Title">تحديثات تلقائية داخل التطبيق</h3>
-          <p id="f4Desc">بمجرد تثبيت النسخة من الموقع، يصلك إشعار داخل البرنامج فور صدور أي تحديث جديد لتنزيله وتثبيته بضغطة واحدة.</p>
+          <h3 id="f4Title">Built-in Auto-Updates</h3>
+          <p id="f4Desc">Once installed, MediaShrink Studio notifies you automatically whenever a new version is published on GitHub.</p>
         </article>
       </section>
 
       <section class="steps-box">
-        <h2 id="stepsHeading">طريقة التحميل والتشغيل في 3 خطوات</h2>
+        <h2 id="stepsHeading">Install & Start in 3 Easy Steps</h2>
         <div class="steps-list">
           <div class="step-item">
-            <div class="step-num" id="s1Num">1. التحميل</div>
-            <div id="s1Text">اضغط «حمّل الآن لويندوز» لتنزيل ملف التثبيت Setup EXE مباشرةً على جهازك.</div>
+            <div class="step-num" id="s1Num">1. Download</div>
+            <div id="s1Text">Click Download for Windows to get the latest MediaShrink Setup installer.</div>
           </div>
           <div class="step-item">
-            <div class="step-num" id="s2Num">2. التثبيت</div>
-            <div id="s2Text">افتح الملف واضغط Next ثم Install؛ ستظهر أيقونة MediaShrink Studio على سطح المكتب فورًا.</div>
+            <div class="step-num" id="s2Num">2. Install</div>
+            <div id="s2Text">Run the installer and click Next then Install — a MediaShrink Studio shortcut appears on your Desktop.</div>
           </div>
           <div class="step-item">
-            <div class="step-num" id="s3Num">3. الاستخدام والتحديث</div>
-            <div id="s3Text">اسحب صورك أو فيديوهاتك وابدأ الضغط، وأي تحديثات قادمة ستصلك تلقائيًا داخل البرنامج.</div>
+            <div class="step-num" id="s3Num">3. Compress & Stay Updated</div>
+            <div id="s3Text">Drop photos or videos to compress locally, and future updates arrive automatically in-app.</div>
           </div>
         </div>
         <div id="smartNote" class="smartscreen-note">
-          ملاحظة عند التشغيل الأول: إذا ظهر تنبيه Windows SmartScreen المعتاد لأن النسخة مجانية ومستقلة، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> مرة واحدة فقط.
+          First-run Windows note: Because this independent free release is unsigned, Windows SmartScreen may ask once — click <strong>More info</strong> then <strong>Run anyway</strong>.
         </div>
       </section>
     </div>
@@ -570,7 +570,7 @@
 
   <footer>
     <div class="container" id="footerText">
-      تطوير وإعداد: <strong>محمد السماحي (Mohamed El-Samahy)</strong> · <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases" target="_blank" rel="noopener">سجل الإصدارات</a>
+      Developed by <strong>Mohamed El-Samahy</strong> · <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases" target="_blank" rel="noopener">All Releases</a>
     </div>
   </footer>
 
@@ -627,13 +627,16 @@
       }
     };
 
-    let activeLang = 'ar';
+    let activeLang = 'en';
     let currentTag = 'v1.0.0';
     function renderLang(lang) {
       activeLang = lang;
       const c = COPY[lang];
       document.documentElement.dir = c.dir;
       document.documentElement.lang = c.lang;
+      document.title = lang === 'ar'
+        ? 'MediaShrink Studio — الضغط الذكي للصور والفيديو | تطوير محمد السماحي'
+        : 'MediaShrink Studio — Smart Local Photo & Video Compression | By Mohamed El-Samahy';
       document.getElementById('langToggle').textContent = c.toggle;
       document.getElementById('heroBadge').textContent = c.heroBadge;
       document.getElementById('heroTitle').innerHTML = c.heroTitle;
@@ -666,57 +669,73 @@
       renderLang(activeLang === 'ar' ? 'en' : 'ar');
     });
 
-    // Interactive Before/After Compression Studio
+    // Interactive Before/After Compression Studio with strictly consistent binary math
     const SAMPLES = {
       lake: {
         origImg: './assets/demo-lake-orig.jpg',
         optImg: './assets/demo-lake-opt.webp',
-        origSize: '1,103 KB',
+        origVal: 1077,
+        unit: 'KB',
         origFmt: 'JPEG · 1376×768',
-        origLoad: '2.4s',
+        origLoadSec: 2.4,
         modes: {
-          smart:    { out: '226 KB', save: '-79%', fmt: 'WebP', load: '0.3s', ssim: '99.2%' },
-          smallest: { out: '142 KB', save: '-87%', fmt: 'AVIF', load: '0.2s', ssim: '98.1%' },
-          quality:  { out: '380 KB', save: '-66%', fmt: 'WebP HQ', load: '0.5s', ssim: '99.8%' },
+          smart:    { outVal: 226, fmt: 'WebP',    ssim: '99.2%' },
+          smallest: { outVal: 142, fmt: 'AVIF',    ssim: '98.1%' },
+          quality:  { outVal: 380, fmt: 'WebP HQ', ssim: '99.8%' },
         },
       },
       product: {
         origImg: './assets/demo-product-orig.jpg',
         optImg: './assets/demo-product-opt.webp',
-        origSize: '773 KB',
+        origVal: 754,
+        unit: 'KB',
         origFmt: 'JPEG · 1200×896',
-        origLoad: '1.8s',
+        origLoadSec: 1.7,
         modes: {
-          smart:    { out: '95 KB',  save: '-88%', fmt: 'WebP', load: '0.15s', ssim: '99.4%' },
-          smallest: { out: '64 KB',  save: '-92%', fmt: 'AVIF', load: '0.10s', ssim: '98.4%' },
-          quality:  { out: '198 KB', save: '-74%', fmt: 'WebP HQ', load: '0.30s', ssim: '99.8%' },
+          smart:    { outVal: 93,  fmt: 'WebP',    ssim: '99.4%' },
+          smallest: { outVal: 64,  fmt: 'AVIF',    ssim: '98.4%' },
+          quality:  { outVal: 198, fmt: 'WebP HQ', ssim: '99.8%' },
         },
       },
       vase: {
         origImg: './assets/demo-vase-orig.jpg',
         optImg: './assets/demo-vase-opt.webp',
-        origSize: '615 KB',
+        origVal: 601,
+        unit: 'KB',
         origFmt: 'JPEG · 1200×896',
-        origLoad: '1.5s',
+        origLoadSec: 1.4,
         modes: {
-          smart:    { out: '36 KB',  save: '-94%', fmt: 'WebP', load: '0.08s', ssim: '99.5%' },
-          smallest: { out: '26 KB',  save: '-96%', fmt: 'AVIF', load: '0.06s', ssim: '98.7%' },
-          quality:  { out: '89 KB',  save: '-86%', fmt: 'WebP HQ', load: '0.14s', ssim: '99.9%' },
+          smart:    { outVal: 35, fmt: 'WebP',    ssim: '99.5%' },
+          smallest: { outVal: 26, fmt: 'AVIF',    ssim: '98.7%' },
+          quality:  { outVal: 89, fmt: 'WebP HQ', ssim: '99.9%' },
         },
       },
       video: {
         origImg: './assets/hero-banner.webp',
         optImg: './assets/hero-banner.webp',
-        origSize: '200 MB',
-        origFmt: 'MP4 1080p',
-        origLoad: '42.0s',
+        origVal: 200,
+        unit: 'MB',
+        origFmt: 'MP4 · 1080p',
+        origLoadSec: 50.0,
         modes: {
-          smart:    { out: '28 MB', save: '-86%', fmt: 'MP4 x264 Slow', load: '4.5s', ssim: '99.0%' },
-          smallest: { out: '16 MB', save: '-92%', fmt: 'MP4 720p',      load: '2.6s', ssim: '97.8%' },
-          quality:  { out: '62 MB', save: '-69%', fmt: 'MP4 CRF 20',    load: '9.8s', ssim: '99.7%' },
+          smart:    { outVal: 28, fmt: 'MP4 x264 Slow', ssim: '99.0%' },
+          smallest: { outVal: 16, fmt: 'MP4 720p',      ssim: '97.8%' },
+          quality:  { outVal: 62, fmt: 'MP4 CRF 20',    ssim: '99.7%' },
         },
       },
     };
+
+    function fmtSize(val, unit, isAr) {
+      const num = val.toLocaleString('en-US');
+      if (!isAr) return `${num} ${unit}`;
+      const arUnit = unit === 'MB' ? 'ميجابايت' : 'كيلوبايت';
+      return `<bdi dir="ltr">${num}</bdi> ${arUnit}`;
+    }
+
+    function fmtSec(sec, isAr) {
+      const rounded = sec < 0.2 ? sec.toFixed(2) : sec < 10 ? sec.toFixed(1) : Math.round(sec).toString();
+      return isAr ? `<bdi dir="ltr">${rounded}</bdi> ثانية` : `${rounded}s`;
+    }
 
     let activeSample = 'lake';
     let activeMode = 'smart';
@@ -737,12 +756,15 @@
       const m = s.modes[activeMode];
       const isAr = activeLang === 'ar';
 
+      const savedVal = Math.max(0, s.origVal - m.outVal);
+      const savedPct = Math.round((savedVal / s.origVal) * 100);
+      const outLoadSec = Math.max(0.05, s.origLoadSec * (m.outVal / s.origVal));
+
       const imgB = document.getElementById('imgBefore');
       const imgA = document.getElementById('imgAfter');
       if (imgB && imgB.getAttribute('src') !== s.origImg) imgB.src = s.origImg;
       if (imgA && imgA.getAttribute('src') !== s.optImg) imgA.src = s.optImg;
 
-      // Subtle visual contrast between Before and After on video showcase card
       if (imgB) {
         imgB.style.filter = activeSample === 'video' ? 'brightness(0.88) saturate(0.85)' : 'saturate(0.95) contrast(0.98)';
       }
@@ -752,33 +774,49 @@
       document.getElementById('tabVase').textContent = isAr ? 'تفاصيل دقيقة' : 'Fine Detail';
       document.getElementById('tabVideo').textContent = isAr ? 'فيديو HD/720p' : 'Video HD/720p';
 
+      document.getElementById('modeSmart').textContent = isAr ? 'ذكي تلقائي (Smart Auto)' : 'Smart Auto';
+      document.getElementById('modeSmallest').textContent = isAr ? 'أصغر مساحة (Smallest)' : 'Smallest Size';
+      document.getElementById('modeQuality').textContent = isAr ? 'أعلى جودة (Best Quality)' : 'Best Quality';
+
       document.getElementById('autoSweepBtn').textContent = autoSweep
         ? (isAr ? '⏸ إيقاف الحركة' : '⏸ Auto Sweep')
         : (isAr ? '▶ تشغيل الحركة' : '▶ Auto Sweep');
 
-      document.getElementById('beforeLabelText').textContent =
-        (isAr ? 'الأصل' : 'Original') + ' · ' + s.origSize + ' · ' + s.origFmt;
-      document.getElementById('afterLabelText').textContent =
-        (isAr ? 'بعد MediaShrink' : 'Optimized') + ' · ' + m.out + ' · ' + m.fmt;
-      document.getElementById('saveChipText').textContent = m.save;
+      const badgeBefore = document.getElementById('badgeBefore');
+      const badgeAfter = document.getElementById('badgeAfter');
+      const hintEl = document.getElementById('stageHint');
+      if (badgeBefore) badgeBefore.dir = isAr ? 'rtl' : 'ltr';
+      if (badgeAfter) badgeAfter.dir = isAr ? 'rtl' : 'ltr';
+      if (hintEl) hintEl.dir = isAr ? 'rtl' : 'ltr';
 
-      document.getElementById('stageHint').textContent = isAr
+      document.getElementById('beforeLabelText').innerHTML =
+        (isAr ? 'الأصل' : 'Original') + ' · ' + fmtSize(s.origVal, s.unit, isAr) + ' · <bdi dir="ltr">' + s.origFmt + '</bdi>';
+      document.getElementById('afterLabelText').innerHTML =
+        (isAr ? 'بعد MediaShrink' : 'Optimized') + ' · ' + fmtSize(m.outVal, s.unit, isAr) + ' · <bdi dir="ltr">' + m.fmt + '</bdi>';
+      document.getElementById('saveChipText').textContent = `-${savedPct}%`;
+
+      hintEl.textContent = isAr
         ? 'اسحب العمود المضيء يمينًا ويسارًا للمقارنة · أو جرّب أوضاع الضغط بالأعلى'
         : 'Drag the glowing prism left & right to compare · Switch presets above';
 
       document.getElementById('teleOrigLabel').textContent = isAr ? 'الحجم الأصلي' : 'Original Size';
-      document.getElementById('teleOrigVal').textContent = s.origSize + ' · ' + s.origFmt;
+      document.getElementById('teleOrigVal').innerHTML =
+        fmtSize(s.origVal, s.unit, isAr) + ' · <bdi dir="ltr">' + s.origFmt + '</bdi>';
 
-      document.getElementById('teleOutLabel').textContent = isAr ? 'بعد الضغط (توفير حقيقي)' : 'After Compression';
-      document.getElementById('teleOutVal').textContent = m.out + ' (' + m.save + ')';
+      document.getElementById('teleOutLabel').textContent = isAr ? 'الحجم بعد الضغط (وفّر فعليًا)' : 'After Compression';
+      document.getElementById('teleOutVal').innerHTML = isAr
+        ? `${fmtSize(m.outVal, s.unit, true)} · وفّر ${fmtSize(savedVal, s.unit, true)} (<bdi dir="ltr">${savedPct}%</bdi>)`
+        : `${fmtSize(m.outVal, s.unit, false)} · Saved ${fmtSize(savedVal, s.unit, false)} (${savedPct}%)`;
 
       document.getElementById('teleSpeedLabel').textContent = isAr ? 'سرعة التحميل على الإنترنت (4G)' : '4G Download Speed';
-      document.getElementById('teleSpeedVal').textContent = isAr
-        ? m.load + ' بدل ' + s.origLoad
-        : m.load + ' vs ' + s.origLoad;
+      document.getElementById('teleSpeedVal').innerHTML = isAr
+        ? `${fmtSec(outLoadSec, true)} بدل ${fmtSec(s.origLoadSec, true)}`
+        : `${fmtSec(outLoadSec, false)} vs ${fmtSec(s.origLoadSec, false)}`;
 
-      document.getElementById('teleQualityLabel').textContent = isAr ? 'دقة وجودة الصورة المحفوظة' : 'Visual Quality Retained';
-      document.getElementById('teleQualityVal').textContent = m.ssim + ' SSIM · ' + m.fmt;
+      document.getElementById('teleQualityLabel').textContent = isAr ? 'الجودة البصرية المحفوظة' : 'Visual Quality Retained';
+      document.getElementById('teleQualityVal').innerHTML = isAr
+        ? `<bdi dir="ltr">${m.ssim}</bdi> دقة · <bdi dir="ltr">${m.fmt}</bdi>`
+        : `${m.ssim} SSIM · ${m.fmt}`;
 
       document.querySelectorAll('[data-sample]').forEach((el) => {
         el.classList.toggle('active', el.getAttribute('data-sample') === activeSample);
