@@ -1031,7 +1031,7 @@
     .mini-cmp-pill.orig { left: 7px; background: rgba(6, 11, 24, 0.82); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35); }
     .mini-cmp-pill.opt { right: 7px; background: rgba(6, 28, 48, 0.88); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55); }
 
-    /* Card 3: All 3 Queue Rows Running Together Smoothly */
+    /* Card 3: Calm at rest, all 3 Queue Rows surge smoothly together on hover */
     .mini-q-wrap { width: 100%; display: flex; flex-direction: column; gap: 7px; }
     .mini-q-row {
       background: rgba(9, 15, 30, 0.88); border: 1px solid rgba(148, 163, 184, 0.22);
@@ -1042,13 +1042,14 @@
     .mini-q-top .ok { color: #34d399; }
     .mini-q-top .run { color: #38bdf8; }
     .mini-q-bar { height: 5px; border-radius: 999px; background: rgba(30, 41, 59, 0.9); overflow: hidden; }
-    .mini-q-fill { height: 100%; border-radius: 999px; will-change: width; }
+    .mini-q-fill { height: 100%; border-radius: 999px; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
     .mini-q-fill.g { background: linear-gradient(90deg, #10b981, #34d399); }
     .mini-q-fill.b { background: linear-gradient(90deg, #1d6ef5, #38bdf8); }
     .mini-q-fill.c { background: linear-gradient(90deg, #0284c7, #6ee7b7); }
     .feature-glass-card:hover .mini-q-row-1 { transform: translate(-3px, -5px) rotate(-1deg); border-color: rgba(52, 211, 153, 0.55); }
     .feature-glass-card:hover .mini-q-row-2 { transform: translate(4px, 0px) rotate(1deg); border-color: rgba(56, 189, 248, 0.65); }
     .feature-glass-card:hover .mini-q-row-3 { transform: translate(-3px, 5px) rotate(-0.8deg); border-color: rgba(52, 211, 153, 0.55); }
+    .feature-glass-card:hover .mini-q-fill { width: 100% !important; }
 
     /* Card 4: Rolling Counter Report Metrics (pop & fan up/down on hover!) */
     .mini-rep-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
