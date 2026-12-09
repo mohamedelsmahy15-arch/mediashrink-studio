@@ -2038,26 +2038,32 @@
       }
     })();
 
-    // Card 3: All 3 Queue Bars Running Smoothly Together
+    // Card 3: Calm at rest, smooth 3-bar surge on hover
     (function initMiniQueueBars() {
+      const card = document.getElementById('miniQueueCard');
       const q1P = document.getElementById('mq1Pct'), q1F = document.getElementById('mq1Fill');
       const q2P = document.getElementById('mq2Pct'), q2F = document.getElementById('mq2Fill');
       const q3P = document.getElementById('mq3Pct'), q3F = document.getElementById('mq3Fill');
-      if (!q1F || !q2F || !q3F) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!card || !q1F || !q2F || !q3F) return;
 
-      let tick = 0;
-      function stepQueue() {
-        tick = (tick + 0.35) % 100;
-        const p1 = Math.round(68 + ((tick + 15) % 33));
-        const p2 = Math.round(32 + ((tick * 1.15) % 69));
-        const p3 = Math.round(52 + ((tick * 0.9 + 25) % 49));
-        q1F.style.width = p1 + '%'; q1P.textContent = p1 + '% · -82%';
-        q2F.style.width = p2 + '%'; q2P.textContent = p2 + '% · -98%';
-        q3F.style.width = p3 + '%'; q3P.textContent = p3 + '% · -79%';
-        requestAnimationFrame(stepQueue);
+      function setRest() {
+        q1F.style.width = '100%'; q1P.textContent = 'Done · -82%';
+        q2F.style.width = '72%';  q2P.textContent = '72% · -98%';
+        q3F.style.width = '100%'; q3P.textContent = 'Done · -79%';
       }
-      requestAnimationFrame(stepQueue);
+      setRest();
+
+      card.addEventListener('mouseenter', () => {
+        q1F.style.width = '38%'; q2F.style.width = '24%'; q3F.style.width = '46%';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            q1F.style.width = '100%'; q1P.textContent = '100% · -82%';
+            q2F.style.width = '100%'; q2P.textContent = '100% · -98%';
+            q3F.style.width = '100%'; q3P.textContent = '100% · -79%';
+          }, 30);
+        });
+      });
+      card.addEventListener('mouseleave', setRest);
     })();
 
     // Card 4: Visual Rolling Counters for Real 92-File Results
