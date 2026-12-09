@@ -18,18 +18,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
   <style>
     :root {
-      --bg: #060913;
-      --surface: #0e1526;
-      --card: #111827;
+      --bg: #040711;
+      --surface: rgba(13, 20, 38, 0.78);
+      --surface-solid: #0d1426;
+      --card: rgba(15, 23, 42, 0.72);
       --border: rgba(148, 163, 184, 0.18);
-      --text: #f1f5f9;
-      --muted: #b8c4d4;
+      --border-bright: rgba(56, 189, 248, 0.36);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --muted-dim: #94a3b8;
       --primary: #2563eb;
       --primary-hover: #3b82f6;
       --accent: #38bdf8;
       --emerald: #34d399;
-      --amber: #fbbf24;
-      --radius: 16px;
+      --radius: 18px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,13 +43,35 @@
     }
 
     body {
+      position: relative;
       font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top center, rgba(37, 99, 235, 0.18), transparent 45%), var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.30), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 15% 22%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 85% 32%, rgba(16, 185, 129, 0.10), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 72%, rgba(37, 99, 235, 0.12), transparent 70%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.72;
       min-height: 100vh;
       overflow-x: clip;
       max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle architectural studio grid backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
     }
 
     img, video {
@@ -197,85 +221,184 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #7dd3fc;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(26px, 4.3vw, 44px);
-      line-height: 1.24;
-      margin-bottom: 12px;
+      font-size: clamp(28px, 4.6vw, 48px);
+      line-height: 1.22;
+      margin-bottom: 14px;
       font-weight: 800;
+      letter-spacing: -0.015em;
+      background: linear-gradient(180deg, #ffffff 20%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p.lead {
-      max-width: 700px;
-      margin: 0 auto 8px;
+      max-width: 720px;
+      margin: 0 auto 12px;
       color: var(--muted);
-      font-size: clamp(15px, 2vw, 17px);
+      font-size: clamp(15.5px, 2vw, 17.5px);
     }
 
-    .platform-note {
-      font-size: 13px;
-      color: #93c5fd;
+    .offline-hook-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      margin: 0 auto 24px;
+      max-width: 820px;
+    }
+
+    .hook-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
     }
 
-    /* Download Columns + Official SHA256 Strip */
+    .hook-chip.emerald {
+      border-color: rgba(52, 211, 153, 0.36);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+    }
+
+    /* Download Columns + Collapsible Official SHA256 Verification */
     .download-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      max-width: 860px;
-      margin: 0 auto 12px;
+      max-width: 880px;
+      margin: 0 auto 14px;
       text-align: start;
     }
 
     @media (min-width: 640px) {
-      .download-grid { grid-template-columns: 1fr 1fr; }
+      .download-grid { grid-template-columns: 1.15fr 0.85fr; }
     }
 
     .dl-box {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 36px -20px rgba(2, 6, 23, 0.9);
+      transition: border-color 0.22s ease, transform 0.22s ease;
     }
 
-    .dl-box .btn { width: 100%; min-height: 48px; }
+    .dl-box:hover { border-color: var(--border-bright); }
+    .dl-box-primary {
+      border-color: rgba(56, 189, 248, 0.32);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(14, 24, 48, 0.85));
+    }
+
+    .dl-box .btn { width: 100%; min-height: 50px; }
 
     .dl-subnote {
-      font-size: 12.5px;
-      color: #94a3b8;
-      line-height: 1.5;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
     }
+
+    .dl-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* Collapsible SHA256 Drawer (non-intimidating, 1-click for verification) */
+    .verify-drawer {
+      max-width: 880px;
+      margin: 0 auto 14px;
+      text-align: start;
+      background: rgba(13, 20, 38, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .verify-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .verify-drawer summary::-webkit-details-marker { display: none; }
+    .verify-drawer summary:hover { background: rgba(56, 189, 248, 0.08); color: #ffffff; }
+    .verify-drawer[open] summary { border-bottom: 1px solid var(--border); color: #7dd3fc; }
+
+    .verify-drawer-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verify-explain { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .hash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hash-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hash-label { font-size: 12px; color: #93c5fd; font-weight: 700; margin-bottom: 4px; }
 
     .hash-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(6, 9, 19, 0.72);
+      background: rgba(4, 7, 17, 0.82);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 10px;
     }
 
     .hash-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11.5px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       overflow-wrap: anywhere;
       word-break: break-word;
       min-width: 0;
@@ -287,7 +410,7 @@
       padding: 5px 11px;
       border-radius: 8px;
       border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(37, 99, 235, 0.16);
+      background: rgba(37, 99, 235, 0.2);
       color: #e0f2fe;
       font-family: inherit;
       font-size: 12px;
@@ -296,7 +419,7 @@
       transition: 0.18s ease;
     }
 
-    .copy-btn:hover { background: rgba(37, 99, 235, 0.32); }
+    .copy-btn:hover { background: rgba(37, 99, 235, 0.38); }
     .copy-btn.copied {
       border-color: rgba(52, 211, 153, 0.65);
       background: rgba(16, 185, 129, 0.22);
@@ -304,13 +427,10 @@
     }
 
     .certutil-bar {
-      max-width: 860px;
-      margin: 0 auto 12px;
-      background: rgba(14, 21, 38, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 14px;
-      text-align: start;
+      background: rgba(4, 7, 17, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -327,39 +447,39 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #060913;
+      background: #040711;
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 9px;
       padding: 6px 10px;
       min-width: 0;
     }
 
-    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
     .meta-line strong { color: var(--emerald); }
-    .real-bench-note { display: block; margin-top: 4px; font-size: 12.5px; color: #93c5fd; }
 
-    /* Visual SmartScreen + Install Strip */
+    /* Calm Sky/Teal Reassurance Install + SmartScreen Card */
     .smartscreen-card {
       max-width: 980px;
       margin: 0 auto 24px;
       text-align: start;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(14, 21, 38, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.34);
+      background: linear-gradient(165deg, rgba(13, 22, 42, 0.88), rgba(10, 17, 34, 0.92));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: var(--radius);
-      padding: clamp(16px, 2.5vw, 22px);
-      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.75);
+      padding: clamp(16px, 2.5vw, 24px);
+      box-shadow: 0 20px 48px -22px rgba(2, 6, 23, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .smartscreen-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .smartscreen-head { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
 
     .smartscreen-icon {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 11px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); color: #fde68a;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: #7dd3fc;
     }
 
-    .smartscreen-head h2 { font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; color: #fef3c7; }
-    .smartscreen-desc { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+    .smartscreen-head h2 { font-size: clamp(17px, 2.2vw, 20px); font-weight: 800; color: #f8fafc; }
+    .smartscreen-desc { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; }
 
     .visual-steps-grid {
       display: grid;
@@ -377,10 +497,11 @@
     }
 
     .visual-step-btn {
-      background: rgba(6, 9, 19, 0.72);
+      position: relative;
+      background: rgba(4, 7, 17, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 8px;
+      border-radius: 13px;
+      padding: 9px;
       text-align: start;
       color: var(--text);
       font-family: inherit;
@@ -388,35 +509,60 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .visual-step-btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.6); }
+    .visual-step-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 12px 26px -12px rgba(56, 189, 248, 0.35);
+    }
 
-    .visual-step-btn img {
+    .visual-step-thumb { position: relative; border-radius: 8px; overflow: hidden; }
+    .visual-step-thumb img {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border-radius: 8px;
       display: block;
       border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.28s ease;
+    }
+
+    .visual-step-btn:hover .visual-step-thumb img { transform: scale(1.03); }
+
+    .step-num-pill {
+      position: absolute;
+      top: 6px;
+      inset-inline-start: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.92);
+      border: 1px solid rgba(186, 230, 253, 0.65);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
 
     .visual-step-caption {
       font-size: 12.5px;
       color: #e2e8f0;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .visual-step-caption strong { color: #fde68a; }
+    .visual-step-caption strong { color: #7dd3fc; }
 
     .smartscreen-reassure {
-      font-size: 13px;
+      font-size: 13.5px;
       color: #a7f3d0;
       background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 11px;
+      padding: 11px 14px;
     }
 
     /* Lightbox Modal for Visual Install Steps */
@@ -686,21 +832,28 @@
     @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .card {
+      position: relative;
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      gap: 9px;
+      box-shadow: 0 12px 32px -18px rgba(2, 6, 23, 0.85);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
-    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.42); }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 20px 40px -20px rgba(37, 99, 235, 0.35);
+    }
     .card-badge {
       display: inline-flex;
       align-self: flex-start;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -708,21 +861,29 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
     }
-    .card h3 { font-size: 17px; font-weight: 700; color: var(--text); }
-    .card p { font-size: 14px; color: var(--muted); }
+    .card h3 { font-size: 17.5px; font-weight: 800; color: var(--text); }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
     /* FAQ Accordion */
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-item {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item:has(.faq-q[aria-expanded="true"]) { border-color: rgba(56, 189, 248, 0.42); }
     .faq-q {
       width: 100%; background: transparent; border: none; color: var(--text);
-      padding: 15px 18px; text-align: inherit; font-family: inherit; font-size: 15.5px; font-weight: 700;
+      padding: 16px 18px; text-align: inherit; font-family: inherit; font-size: 15.5px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
     }
     .faq-q:hover { background: rgba(56, 189, 248, 0.06); }
     .faq-chevron { flex-shrink: 0; transition: transform 0.2s ease; color: var(--accent); }
     .faq-q[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
-    .faq-a { padding: 12px 18px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid rgba(148, 163, 184, 0.1); }
+    .faq-a { padding: 13px 18px 17px; font-size: 14px; color: var(--muted); line-height: 1.68; border-top: 1px solid rgba(148, 163, 184, 0.12); }
     .faq-a[hidden] { display: none; }
 
     /* Footer */
@@ -763,112 +924,152 @@
   </header>
 
   <main>
-    <!-- 1. Hero & Direct Downloads + Official SHA256 + Visual SmartScreen/Install Guide -->
+    <!-- 1. Hero & Direct Downloads + Offline Hook + Collapsible SHA256 + Visual SmartScreen/Install Guide -->
     <section class="hero container">
-      <div id="heroBadge" class="badge">Mohamed El-Samahy | SMH · Windows 10/11 (64-bit)</div>
-      <h1 id="heroTitle">Smart Local Compression..<br />Smaller Photos &amp; Videos, Zero Cloud</h1>
+      <div id="heroBadge" class="badge">🔒 100% Offline · Zero Cloud · Windows 10/11 (64-bit)</div>
+      <h1 id="heroTitle">Smart Local Compression..<br />Shrink Photos &amp; Videos Offline on Your PC</h1>
       <p id="heroLead" class="lead">
-        Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison and HTML/CSV reports.
+        Free Windows desktop studio that compresses your photos and videos 100% offline — your files never leave your computer, originals stay untouched, with live before/after preview &amp; HTML/CSV reports.
       </p>
-      <p id="platformLine" class="platform-note">Windows 10/11 (64-bit) · Works 100% Offline</p>
+
+      <div class="offline-hook-strip" aria-label="Key guarantees">
+        <span class="hook-chip emerald" id="hookChip1">🔒 100% Offline — Zero Upload</span>
+        <span class="hook-chip" id="hookChip2">🛡️ Originals Untouched</span>
+        <span class="hook-chip" id="hookChip3">⚡ Real Test: 92 files (8,221.7 MB → 417.9 MB · 94.9%)</span>
+      </div>
 
       <div class="download-grid">
-        <!-- Setup EXE + Real SHA256 -->
-        <div class="dl-box">
-          <a
-            id="downloadSetupBtn"
-            href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/download/v1.0.0/MediaShrink-Setup-1.0.0.exe"
-            download="MediaShrink-Setup-1.0.0.exe"
-            class="btn btn-download-soft"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span id="downloadSetupLabel">Download for Windows (Setup EXE)</span>
-          </a>
-          <div class="dl-subnote" id="setupSubnote">Recommended: installs normally with Desktop shortcut &amp; auto-updates.</div>
-          <div class="hash-row">
-            <code class="hash-code" id="setupHashText" dir="ltr">SHA256: 3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a</code>
-            <button type="button" class="copy-btn" data-copy-target="setupHashText" id="copySetupHashBtn" aria-label="Copy Setup EXE SHA256">Copy</button>
+        <!-- Setup EXE (beloved primary button preserved!) -->
+        <div class="dl-box dl-box-primary">
+          <div>
+            <a
+              id="downloadSetupBtn"
+              href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/download/v1.0.0/MediaShrink-Setup-1.0.0.exe"
+              download="MediaShrink-Setup-1.0.0.exe"
+              class="btn btn-download-soft"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="downloadSetupLabel">Download for Windows (Setup EXE)</span>
+            </a>
           </div>
+          <div class="dl-subnote" id="setupSubnote">Recommended: normal 1-click installer with Desktop shortcut &amp; auto-updates.</div>
+          <div class="dl-meta-tag" id="setupMetaTag">v1.0.0 · Windows 10/11 (64-bit) · Free</div>
         </div>
 
-        <!-- Portable ZIP + Real SHA256 -->
+        <!-- Portable ZIP -->
         <div class="dl-box">
-          <a
-            id="downloadZipBtn"
-            href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/download/v1.0.0/MediaShrink-Portable-1.0.0.zip"
-            download="MediaShrink-Portable-1.0.0.zip"
-            class="btn btn-ghost"
-          >
-            <span id="downloadZipLabel">Portable Archive (ZIP)</span>
-          </a>
+          <div>
+            <a
+              id="downloadZipBtn"
+              href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases/download/v1.0.0/MediaShrink-Portable-1.0.0.zip"
+              download="MediaShrink-Portable-1.0.0.zip"
+              class="btn btn-ghost"
+            >
+              <span id="downloadZipLabel">Portable Archive (ZIP)</span>
+            </a>
+          </div>
           <div class="dl-subnote" id="zipSubnote">No installation needed: unzip anywhere (or on USB) and run directly.</div>
-          <div class="hash-row">
-            <code class="hash-code" id="zipHashText" dir="ltr">SHA256: ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c</code>
-            <button type="button" class="copy-btn" data-copy-target="zipHashText" id="copyZipHashBtn" aria-label="Copy Portable ZIP SHA256">Copy</button>
-          </div>
+          <div class="dl-meta-tag" id="zipMetaTag">Zero-install · Great for USB or work PCs</div>
         </div>
       </div>
 
-      <!-- Optional Windows certutil verification helper -->
-      <div class="certutil-bar">
-        <div class="certutil-help" id="certutilHelp">
-          Want to verify the file checksum in Windows Terminal / CMD? Run:
+      <!-- Calm, Optional SHA256 Verification Drawer -->
+      <details class="verify-drawer" id="verifyDrawer">
+        <summary>
+          <span id="verifySummaryTitle">🔐 Optional: Verify File Authenticity (SHA256 Checksum)</span>
+          <span style="font-size:12px;color:var(--accent);" id="verifySummaryHint">Show / Hide ▾</span>
+        </summary>
+        <div class="verify-drawer-body">
+          <p class="verify-explain" id="verifyExplain">
+            SHA256 is a unique digital fingerprint for each official release file. Matching it confirms your download is genuine and unmodified.
+          </p>
+          <div class="hash-grid">
+            <div>
+              <div class="hash-label">Setup EXE (MediaShrink-Setup-1.0.0.exe)</div>
+              <div class="hash-row">
+                <code class="hash-code" id="setupHashText" dir="ltr">SHA256: 3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a</code>
+                <button type="button" class="copy-btn" data-copy-target="setupHashText" id="copySetupHashBtn" aria-label="Copy Setup EXE SHA256">Copy</button>
+              </div>
+            </div>
+            <div>
+              <div class="hash-label">Portable ZIP (MediaShrink-Portable-1.0.0.zip)</div>
+              <div class="hash-row">
+                <code class="hash-code" id="zipHashText" dir="ltr">SHA256: ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c</code>
+                <button type="button" class="copy-btn" data-copy-target="zipHashText" id="copyZipHashBtn" aria-label="Copy Portable ZIP SHA256">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="certutil-bar">
+            <div class="certutil-help" id="certutilHelp">
+              Verify in Windows Terminal / CMD:
+            </div>
+            <div class="certutil-cmd-wrap">
+              <code class="hash-code" id="certutilCmd" dir="ltr">certutil -hashfile MediaShrink-Setup-1.0.0.exe SHA256</code>
+              <button type="button" class="copy-btn" data-copy-target="certutilCmd" id="copyCertutilBtn" aria-label="Copy certutil verification command">Copy</button>
+            </div>
+          </div>
         </div>
-        <div class="certutil-cmd-wrap">
-          <code class="hash-code" id="certutilCmd" dir="ltr">certutil -hashfile MediaShrink-Setup-1.0.0.exe SHA256</code>
-          <button type="button" class="copy-btn" data-copy-target="certutilCmd" id="copyCertutilBtn" aria-label="Copy certutil verification command">Copy</button>
-        </div>
-      </div>
+      </details>
 
       <div id="versionMeta" class="meta-line">
-        Current release: <strong id="versionTag">v1.0.0</strong> · Works offline · Built-in auto-updates
-        <span class="real-bench-note" id="realBenchNote">In a real test on 92 files (8,221.7 MB → 417.9 MB, 94.9% saved)</span>
+        Current release: <strong id="versionTag">v1.0.0</strong> · Works 100% offline · Developed by Mohamed El-Samahy | SMH
       </div>
 
-      <!-- Calm SmartScreen + Visual Install Steps Card (with real step screenshots!) -->
+      <!-- Calm Sky/Teal SmartScreen + Visual Install Steps Card -->
       <aside class="smartscreen-card" id="smartscreenSection" aria-labelledby="smartscreenTitle">
         <div class="smartscreen-head">
           <span class="smartscreen-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
+              <polyline points="9 12 11 14 15 10" />
             </svg>
           </span>
-          <h2 id="smartscreenTitle">Windows showed a warning? That's normal</h2>
+          <h2 id="smartscreenTitle">Quick Install Guide (Windows SmartScreen is Normal)</h2>
         </div>
         <p class="smartscreen-desc" id="smartscreenDesc">
-          Because this free independent release is unsigned, Windows SmartScreen may appear once on first run. Follow these 4 visual steps (click any image to enlarge):
+          Because this free independent release has no paid corporate certificate yet, Windows shows a standard SmartScreen prompt on first launch only. Here are the 4 simple steps (click any image to enlarge):
         </p>
 
         <div class="visual-steps-grid">
           <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp" data-lightbox-title-key="vs1Title">
-            <img src="./assets/step-downloads.webp" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
-            <span class="visual-step-caption" id="vs1Cap"><strong>1) Open Downloads</strong> and double-click the Setup file.</span>
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">1</span>
+              <img src="./assets/step-downloads.webp" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs1Cap"><strong>Open Downloads</strong> and double-click the Setup file.</span>
           </button>
 
           <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp" data-lightbox-title-key="vs2Title">
-            <img src="./assets/step-smartscreen.webp" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
-            <span class="visual-step-caption" id="vs2Cap"><strong>2) SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">2</span>
+              <img src="./assets/step-smartscreen.webp" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs2Cap"><strong>SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
           </button>
 
           <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp" data-lightbox-title-key="vs3Title">
-            <img src="./assets/step-wizard.webp" alt="Setup wizard Next then Install then Finish" loading="lazy" />
-            <span class="visual-step-caption" id="vs3Cap"><strong>3) Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">3</span>
+              <img src="./assets/step-wizard.webp" alt="Setup wizard Next then Install then Finish" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs3Cap"><strong>Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
           </button>
 
           <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp" data-lightbox-title-key="vs4Title">
-            <img src="./assets/step-ready.webp" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
-            <span class="visual-step-caption" id="vs4Cap"><strong>4) Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">4</span>
+              <img src="./assets/step-ready.webp" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs4Cap"><strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
           </button>
         </div>
 
         <p class="smartscreen-reassure" id="smartscreenReassure">
-          Honest reassurance: Download only from this official link, and verify the SHA256 checksum above. The app runs 100% offline and never uploads your files.
+          100% Safe &amp; Offline: Download only from this official link. MediaShrink Studio never uploads your photos or videos anywhere — everything runs locally on your PC.
         </p>
       </aside>
     </section>
@@ -1048,29 +1249,35 @@
         toggle: 'English',
         copyLabel: 'نسخ',
         copiedLabel: 'تم النسخ',
-        heroBadge: 'Mohamed El-Samahy | SMH · ويندوز 10 و 11 (64-bit)',
+        heroBadge: '🔒 يعمل 100% بدون إنترنت · ملفاتك لا تغادر جهازك · Windows 10/11',
         heroTitle: 'الضغط الذكي للصور والفيديوهات..<br/>أقل مساحة بأعلى جودة على جهازك',
-        heroLead: 'أداة سطح مكتب مجانية لضغط الصور والفيديوهات محليًا على جهازك — مع إبقاء ملفاتك الأصلية سليمة ومعاينة قبل وبعد وتقارير HTML/CSV.',
-        platformLine: 'Windows 10/11 (64-bit) · يعمل 100% بدون إنترنت',
+        heroLead: 'أداة سطح مكتب مجانية لضغط الصور والفيديوهات محلياً 100% بدون إنترنت — تبقى ملفاتك الأصلية سليمة تماماً مع معاينة قبل وبعد وتقارير HTML/CSV.',
+        hookChip1: '🔒 100% بدون إنترنت — لا رفع للسحابة',
+        hookChip2: '🛡️ ملفاتك الأصلية تبقى سليمة',
+        hookChip3: '⚡ تجربة حقيقية: 92 ملفاً (<bdi dir="ltr">8,221.7 MB → 417.9 MB</bdi> · 94.9%)',
         setupBtn: 'حمّل الآن لويندوز (Setup EXE)',
-        setupSubnote: 'الأسهل لمعظم المستخدمين: تثبيت عادي مع أيقونة سطح المكتب والتحديثات التلقائية.',
+        setupSubnote: 'الأسهل لمعظم المستخدمين: تثبيت عادي بضغطة واحدة مع أيقونة سطح المكتب والتحديثات التلقائية.',
+        setupMetaTag: 'v1.0.0 · Windows 10/11 (64-bit) · مجاني بالكامل',
         zipBtn: 'نسخة محمولة (Portable ZIP)',
-        zipSubnote: 'بدون تثبيت: فك الضغط في أي مجلد أو فلاشة وشغّل البرنامج فوراً دون ترك أثر على ويندوز.',
-        certutilHelp: 'للتحقق من سلامة الملف في موجه أوامر ويندوز (CMD أو PowerShell):',
+        zipSubnote: 'بدون تثبيت: فك الضغط في أي مجلد أو فلاشة وشغّل البرنامج فوراً.',
+        zipMetaTag: 'تشغيل فوري بدون تثبيت · مناسب للفلاشة أو أجهزة العمل',
+        verifySummaryTitle: '🔐 للتحقق من سلامة الملف (SHA256 — اختياري)',
+        verifySummaryHint: 'عرض / إخفاء ▾',
+        verifyExplain: 'بصمة SHA256 هي رقم تعريفي فريد يضمن أن الملف الذي نزلته هو النسخة الرسمية الأصلية دون أي تعديل.',
+        certutilHelp: 'للتحقق من البصمة عبر موجه أوامر ويندوز (CMD أو PowerShell):',
         versionMetaPrefix: 'الإصدار الحالي:',
-        versionMetaSuffix: '· يعمل دون إنترنت · يدعم التحديثات التلقائية مستقبلًا',
-        realBenchNote: 'في تجربة حقيقية على 92 ملفاً (<bdi dir="ltr">8,221.7 MB → 417.9 MB</bdi> · بنسبة توفير 94.9%)',
-        smartscreenTitle: 'ويندوز ظهّر تحذير؟ ده طبيعي',
-        smartscreenDesc: 'النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً، لذلك قد يعرض ويندوز رسالة SmartScreen أول مرة فقط. شاهد الخطوات بالصور (اضغط على أي صورة للتكبير):',
+        versionMetaSuffix: '· يعمل دون إنترنت · تطوير Mohamed El-Samahy | SMH',
+        smartscreenTitle: 'دليل التثبيت السريع (رسالة ويندوز طبيعية تماماً)',
+        smartscreenDesc: 'لأن البرنامج مجاني ومستقل ولا يحمل شهادة تجارية مدفوعة بعد، يعرض ويندوز رسالة SmartScreen أول مرة فقط. اتبع هذه الخطوات الأربع السهلة (اضغط على أي صورة للتكبير):',
         vs1Title: '1) افتح مجلد التنزيلات واضغط مرتين على ملف التثبيت',
-        vs1Cap: '<strong>1) افتح Downloads</strong> واضغط مرتين على ملف التثبيت.',
-        vs2Title: '2) تجاوز شاشة حماية ويندوز (SmartScreen)',
-        vs2Cap: '<strong>2) رسالة الحماية:</strong> اضغط <bdi dir="ltr">More info</bdi> ← <bdi dir="ltr">Run anyway</bdi> مرة واحدة.',
+        vs1Cap: '<strong>افتح Downloads</strong> واضغط مرتين على ملف التثبيت.',
+        vs2Title: '2) تجاوز شاشة حماية ويندوز (SmartScreen) مرة واحدة',
+        vs2Cap: '<strong>شاشة ويندوز:</strong> اضغط <bdi dir="ltr">More info</bdi> ← <bdi dir="ltr">Run anyway</bdi> أول مرة فقط.',
         vs3Title: '3) أكمل خطوات التثبيت (Next ثم Install ثم Finish)',
-        vs3Cap: '<strong>3) خطوات التثبيت:</strong> اضغط <bdi dir="ltr">Next → Install → Finish</bdi>.',
-        vs4Title: '4) مبروك! البرنامج جاهز للاستخدام',
-        vs4Cap: '<strong>4) البرنامج جاهز:</strong> اسحب صورك وفيديوهاتك واضغطها محلياً.',
-        smartscreenReassure: 'طمأنة صادقة: حمّل الملف من هذا الرابط الرسمي فقط وقارن قيمة SHA256 المنشورة بالأعلى. البرنامج يعمل بدون إنترنت ولا يرفع ملفاتك لأي خادم.',
+        vs3Cap: '<strong>خطوات التثبيت:</strong> اضغط <bdi dir="ltr">Next → Install → Finish</bdi>.',
+        vs4Title: '4) مبروك! البرنامج جاهز للاستخدام بدون إنترنت',
+        vs4Cap: '<strong>البرنامج جاهز:</strong> اسحب صورك وفيديوهاتك واضغطها محلياً.',
+        smartscreenReassure: 'آمن 100% وبدون إنترنت: حمّل البرنامج من هذا الرابط الرسمي فقط. MediaShrink Studio لا يرفع أي صورة أو فيديو خارج جهازك.',
         presetsHeading: 'القوالب الثلاثة الجاهزة',
         presetsSub: 'اختر أسلوب التحسين المناسب داخل البرنامج — وتعمل الصور والفيديوهات محلياً مع تقارير HTML/CSV.',
         p1Badge: 'موصى به', p1Title: 'Smart Auto',
@@ -1087,7 +1294,7 @@
         faqQ3: 'ما الفرق بين Setup EXE و النسخة المحمولة Portable ZIP؟',
         faqA3: 'Setup EXE يثبت البرنامج على ويندوز ويضع أيقونة على سطح المكتب مع دعم التحديثات التلقائية. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
         faqQ4: 'لماذا يظهر تحذير ويندوز SmartScreen؟',
-        faqA4: 'لأن النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً. حمّل الملف من الرابط الرسمي هنا فقط وتحقق من SHA256 ثم اضغط More info ثم Run anyway في المرة الأولى.',
+        faqA4: 'لأن النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً. حمّل الملف من الرابط الرسمي هنا فقط، واضغط More info ثم Run anyway في المرة الأولى فقط.',
         footer: 'Developed by <strong>Mohamed El-Samahy | SMH</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">الإصدارات (All Releases)</a> · <a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub</a>',
       },
       en: {
@@ -1096,29 +1303,35 @@
         toggle: 'العربية',
         copyLabel: 'Copy',
         copiedLabel: 'Copied',
-        heroBadge: 'Mohamed El-Samahy | SMH · Windows 10/11 (64-bit)',
-        heroTitle: 'Smart Local Compression..<br/>Smaller Photos &amp; Videos, Zero Cloud',
-        heroLead: 'Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison and HTML/CSV reports.',
-        platformLine: 'Windows 10/11 (64-bit) · Works 100% Offline',
+        heroBadge: '🔒 100% Offline · Zero Cloud · Windows 10/11 (64-bit)',
+        heroTitle: 'Smart Local Compression..<br/>Shrink Photos &amp; Videos Offline on Your PC',
+        heroLead: 'Free Windows desktop studio that compresses your photos and videos 100% offline — your files never leave your computer, originals stay untouched, with live before/after preview & HTML/CSV reports.',
+        hookChip1: '🔒 100% Offline — Zero Upload',
+        hookChip2: '🛡️ Originals Untouched',
+        hookChip3: '⚡ Real Test: 92 files (8,221.7 MB → 417.9 MB · 94.9%)',
         setupBtn: 'Download for Windows (Setup EXE)',
-        setupSubnote: 'Recommended: installs normally with Desktop shortcut & auto-updates.',
+        setupSubnote: 'Recommended: normal 1-click installer with Desktop shortcut & auto-updates.',
+        setupMetaTag: 'v1.0.0 · Windows 10/11 (64-bit) · Free',
         zipBtn: 'Portable Archive (ZIP)',
         zipSubnote: 'No installation needed: unzip anywhere (or on USB) and run directly.',
-        certutilHelp: 'Want to verify the file checksum in Windows Terminal / CMD? Run:',
+        zipMetaTag: 'Zero-install · Great for USB or work PCs',
+        verifySummaryTitle: '🔐 Optional: Verify File Authenticity (SHA256 Checksum)',
+        verifySummaryHint: 'Show / Hide ▾',
+        verifyExplain: 'SHA256 is a unique digital fingerprint for each official release file. Matching it confirms your download is genuine and unmodified.',
+        certutilHelp: 'Verify in Windows Terminal / CMD:',
         versionMetaPrefix: 'Current release:',
-        versionMetaSuffix: '· Works offline · Built-in auto-updates',
-        realBenchNote: 'In a real test on 92 files (8,221.7 MB → 417.9 MB, 94.9% saved)',
-        smartscreenTitle: "Windows showed a warning? That's normal",
-        smartscreenDesc: 'Because this free independent release is unsigned, Windows SmartScreen may appear once on first run. Follow these 4 visual steps (click any image to enlarge):',
+        versionMetaSuffix: '· Works 100% offline · Developed by Mohamed El-Samahy | SMH',
+        smartscreenTitle: 'Quick Install Guide (Windows SmartScreen is Normal)',
+        smartscreenDesc: 'Because this free independent release has no paid corporate certificate yet, Windows shows a standard SmartScreen prompt on first launch only. Here are the 4 simple steps (click any image to enlarge):',
         vs1Title: '1) Open Downloads and double-click MediaShrink-Setup-1.0.0.exe',
-        vs1Cap: '<strong>1) Open Downloads</strong> and double-click the Setup file.',
+        vs1Cap: '<strong>Open Downloads</strong> and double-click the Setup file.',
         vs2Title: '2) Bypass Windows SmartScreen once',
-        vs2Cap: '<strong>2) SmartScreen:</strong> Click More info → Run anyway (once only).',
+        vs2Cap: '<strong>SmartScreen:</strong> Click More info → Run anyway (once only).',
         vs3Title: '3) Complete Install Wizard (Next → Install → Finish)',
-        vs3Cap: '<strong>3) Install Wizard:</strong> Click Next → Install → Finish.',
+        vs3Cap: '<strong>Install Wizard:</strong> Click Next → Install → Finish.',
         vs4Title: '4) Ready! Launch MediaShrink Studio and compress locally',
-        vs4Cap: '<strong>4) Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.',
-        smartscreenReassure: "Honest reassurance: Download only from this official link, and verify the SHA256 checksum above. The app runs 100% offline and never uploads your files.",
+        vs4Cap: '<strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.',
+        smartscreenReassure: '100% Safe & Offline: Download only from this official link. MediaShrink Studio never uploads your photos or videos anywhere — everything runs locally on your PC.',
         presetsHeading: 'Quick-Start Presets',
         presetsSub: 'Choose an optimization preset inside MediaShrink Studio — photos & videos run locally and export HTML/CSV reports.',
         p1Badge: 'Recommended', p1Title: 'Smart Auto',
@@ -1159,16 +1372,22 @@
       document.getElementById('heroBadge').textContent = c.heroBadge;
       document.getElementById('heroTitle').innerHTML = c.heroTitle;
       document.getElementById('heroLead').textContent = c.heroLead;
-      document.getElementById('platformLine').textContent = c.platformLine;
+      document.getElementById('hookChip1').textContent = c.hookChip1;
+      document.getElementById('hookChip2').textContent = c.hookChip2;
+      document.getElementById('hookChip3').innerHTML = c.hookChip3;
       document.getElementById('downloadSetupLabel').textContent = c.setupBtn;
       document.getElementById('setupSubnote').textContent = c.setupSubnote;
+      document.getElementById('setupMetaTag').textContent = c.setupMetaTag;
       document.getElementById('downloadZipLabel').textContent = c.zipBtn;
       document.getElementById('zipSubnote').textContent = c.zipSubnote;
+      document.getElementById('zipMetaTag').textContent = c.zipMetaTag;
+      document.getElementById('verifySummaryTitle').textContent = c.verifySummaryTitle;
+      document.getElementById('verifySummaryHint').textContent = c.verifySummaryHint;
+      document.getElementById('verifyExplain').textContent = c.verifyExplain;
       document.getElementById('certutilHelp').textContent = c.certutilHelp;
 
       document.getElementById('versionMeta').innerHTML =
-        c.versionMetaPrefix + ' <strong id="versionTag">' + currentTag + '</strong> ' + c.versionMetaSuffix +
-        '<span class="real-bench-note" id="realBenchNote">' + c.realBenchNote + '</span>';
+        c.versionMetaPrefix + ' <strong id="versionTag">' + currentTag + '</strong> ' + c.versionMetaSuffix;
 
       document.getElementById('smartscreenTitle').textContent = c.smartscreenTitle;
       document.getElementById('smartscreenDesc').textContent = c.smartscreenDesc;
