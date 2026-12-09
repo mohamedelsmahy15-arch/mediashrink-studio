@@ -62,7 +62,7 @@
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -122,29 +122,15 @@
       pointer-events: none;
     }
 
-    .brand-mark-3d img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .brand-mark-3d img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .brand:hover .brand-mark-3d {
       border-color: rgba(125, 211, 252, 0.7);
       box-shadow: 0 14px 28px -6px rgba(56, 189, 248, 0.45), 0 0 18px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    .brand-mark-idle {
-      animation: floatSoft 4.6s ease-in-out infinite;
-    }
-
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    .brand-mark-idle { animation: floatSoft 4.6s ease-in-out infinite; }
     .brand span.sub { color: var(--accent); font-weight: 600; }
-
     .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
@@ -196,18 +182,13 @@
       transition: transform 0.65s ease;
     }
 
-    .btn-download-soft:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
-      border-color: rgba(186, 230, 253, 0.72);
-    }
-
+    .btn-download-soft:hover { transform: translateY(-2px); filter: brightness(1.07); border-color: rgba(186, 230, 253, 0.72); }
     .btn-download-soft:hover::after { transform: translateX(120%); }
 
     /* Hero */
     .hero {
-      padding-top: clamp(32px, 5vw, 58px);
-      padding-bottom: 24px;
+      padding-top: clamp(28px, 4.5vw, 52px);
+      padding-bottom: 20px;
       text-align: center;
     }
 
@@ -224,37 +205,37 @@
       color: #7dd3fc;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(26px, 4.4vw, 46px);
-      line-height: 1.25;
-      margin-bottom: 14px;
+      font-size: clamp(26px, 4.3vw, 44px);
+      line-height: 1.24;
+      margin-bottom: 12px;
       font-weight: 800;
     }
 
     .hero p.lead {
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto 8px;
       color: var(--muted);
-      font-size: clamp(15px, 2vw, 17.5px);
+      font-size: clamp(15px, 2vw, 17px);
     }
 
     .platform-note {
       font-size: 13px;
       color: #93c5fd;
       font-weight: 600;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    /* Download Columns + SHA256 Strip */
+    /* Download Columns + Official SHA256 Strip */
     .download-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
       max-width: 860px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       text-align: start;
     }
 
@@ -269,12 +250,15 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .dl-box .btn {
-      width: 100%;
-      min-height: 48px;
+    .dl-box .btn { width: 100%; min-height: 48px; }
+
+    .dl-subnote {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.5;
     }
 
     .hash-row {
@@ -285,12 +269,12 @@
       background: rgba(6, 9, 19, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
     }
 
     .hash-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #cbd5e1;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -321,11 +305,11 @@
 
     .certutil-bar {
       max-width: 860px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       background: rgba(14, 21, 38, 0.78);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       text-align: start;
       display: flex;
       flex-direction: column;
@@ -333,17 +317,10 @@
     }
 
     @media (min-width: 900px) {
-      .certutil-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
+      .certutil-bar { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
-    .certutil-help {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .certutil-help { font-size: 12.5px; color: var(--muted); }
 
     .certutil-cmd-wrap {
       display: flex;
@@ -353,29 +330,18 @@
       background: #060913;
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 9px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       min-width: 0;
     }
 
-    .meta-line {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
+    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
     .meta-line strong { color: var(--emerald); }
+    .real-bench-note { display: block; margin-top: 4px; font-size: 12.5px; color: #93c5fd; }
 
-    .real-bench-note {
-      display: block;
-      margin-top: 4px;
-      font-size: 12.5px;
-      color: #93c5fd;
-    }
-
-    /* Calm SmartScreen Card */
+    /* Visual SmartScreen + Install Strip */
     .smartscreen-card {
-      max-width: 860px;
-      margin: 0 auto 26px;
+      max-width: 980px;
+      margin: 0 auto 24px;
       text-align: start;
       background: linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(14, 21, 38, 0.96));
       border: 1px solid rgba(251, 191, 36, 0.34);
@@ -384,60 +350,65 @@
       box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.75);
     }
 
-    .smartscreen-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .smartscreen-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 
     .smartscreen-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
+      width: 34px; height: 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); color: #fde68a;
     }
 
-    .smartscreen-head h2 {
-      font-size: clamp(17px, 2.2vw, 20px);
-      font-weight: 700;
-      color: #fef3c7;
-    }
+    .smartscreen-head h2 { font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; color: #fef3c7; }
+    .smartscreen-desc { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
 
-    .smartscreen-desc {
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    .smartscreen-steps {
+    .visual-steps-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      list-style: none;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     @media (min-width: 640px) {
-      .smartscreen-steps { grid-template-columns: repeat(3, 1fr); }
+      .visual-steps-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .smartscreen-steps li {
-      background: rgba(6, 9, 19, 0.6);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 13.5px;
+    @media (min-width: 900px) {
+      .visual-steps-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .visual-step-btn {
+      background: rgba(6, 9, 19, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: start;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .visual-step-btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.6); }
+
+    .visual-step-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .visual-step-caption {
+      font-size: 12.5px;
       color: #e2e8f0;
+      line-height: 1.45;
     }
 
-    .smartscreen-steps li strong { color: #fde68a; }
+    .visual-step-caption strong { color: #fde68a; }
 
     .smartscreen-reassure {
       font-size: 13px;
@@ -448,15 +419,69 @@
       padding: 10px 12px;
     }
 
-    /* Interactive Before/After Studio */
+    /* Lightbox Modal for Visual Install Steps */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox-modal[hidden] { display: none; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+
+    .lightbox-close {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Eye-level Interactive Before / After Compression Studio */
     .hero-showcase-wrap {
       width: 100%;
-      margin: 18px 0 42px;
+      margin: 22px 0 38px;
       position: relative;
       background: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(11, 17, 32, 0.92) 50%, rgba(6, 9, 19, 0.2) 100%);
       border-top: 1px solid rgba(56, 189, 248, 0.22);
       border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 18px 0 22px;
+      padding: 20px 0 24px;
       overflow: hidden;
     }
 
@@ -470,7 +495,7 @@
     .studio-frame {
       position: relative;
       z-index: 1;
-      max-width: 1200px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -478,7 +503,7 @@
     .studio-shell {
       border-radius: 18px;
       background: #0b1120;
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.26);
       box-shadow: 0 28px 80px -20px rgba(2, 6, 23, 0.95), 0 0 40px -15px rgba(37, 99, 235, 0.35);
       overflow: hidden;
     }
@@ -494,12 +519,7 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    .studio-tabs, .studio-modes {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .studio-tabs, .studio-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
     .studio-pill {
       background: rgba(15, 23, 42, 0.85);
@@ -530,7 +550,8 @@
     .studio-stage {
       position: relative;
       width: 100%;
-      height: clamp(260px, 44vw, 480px);
+      aspect-ratio: 16 / 9;
+      max-height: 520px;
       background: #050811;
       overflow: hidden;
       cursor: ew-resize;
@@ -539,7 +560,7 @@
     }
 
     .studio-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .studio-layer img {
+    .studio-layer img, .studio-layer video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -547,6 +568,8 @@
       display: block;
       pointer-events: none;
     }
+
+    .studio-layer [hidden] { display: none; }
 
     .studio-badge {
       position: absolute;
@@ -655,32 +678,12 @@
     .tele-val.accent { color: #38bdf8; }
 
     /* Content Sections */
-    .section-block {
-      margin: clamp(28px, 4vw, 48px) 0;
-    }
+    .section-block { margin: clamp(28px, 4vw, 44px) 0; }
+    .section-heading { font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .section-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
 
-    .section-heading {
-      font-size: clamp(20px, 2.8vw, 26px);
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .section-sub {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 900px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .card {
       background: var(--card);
@@ -693,11 +696,7 @@
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.42);
-    }
-
+    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.42); }
     .card-badge {
       display: inline-flex;
       align-self: flex-start;
@@ -709,103 +708,21 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
     }
-
-    .card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Install Steps */
-    .steps-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(18px, 3vw, 26px);
-      margin: clamp(28px, 4vw, 44px) 0;
-    }
-
-    .steps-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    @media (min-width: 900px) {
-      .steps-list { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .step-item {
-      background: rgba(6, 9, 19, 0.58);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-
-    .step-num {
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
+    .card h3 { font-size: 17px; font-weight: 700; color: var(--text); }
+    .card p { font-size: 14px; color: var(--muted); }
 
     /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .faq-q {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 16px 18px;
-      text-align: inherit;
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+      width: 100%; background: transparent; border: none; color: var(--text);
+      padding: 15px 18px; text-align: inherit; font-family: inherit; font-size: 15.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
     }
-
     .faq-q:hover { background: rgba(56, 189, 248, 0.06); }
-
-    .faq-chevron {
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      color: var(--accent);
-    }
-
+    .faq-chevron { flex-shrink: 0; transition: transform 0.2s ease; color: var(--accent); }
     .faq-q[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
-
-    .faq-a {
-      padding: 0 18px 16px;
-      font-size: 14px;
-      color: var(--muted);
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
-      padding-top: 12px;
-    }
-
+    .faq-a { padding: 12px 18px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid rgba(148, 163, 184, 0.1); }
     .faq-a[hidden] { display: none; }
 
     /* Footer */
@@ -815,23 +732,13 @@
       text-align: center;
       color: var(--muted);
       font-size: 13.5px;
-      margin-top: 40px;
+      margin-top: 38px;
     }
-
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* Subtle scroll-reveal */
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .reveal.is-hidden {
-      opacity: 0;
-      transform: translateY(12px);
-    }
+    .reveal { opacity: 1; transform: none; transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.is-hidden { opacity: 0; transform: translateY(12px); }
 
     @media (prefers-reduced-motion: reduce) {
       .brand-mark-idle, .btn-download-soft { animation: none; }
@@ -856,17 +763,17 @@
   </header>
 
   <main>
-    <!-- 1. Hero & Direct Downloads + SHA256 + Calm SmartScreen Notice -->
+    <!-- 1. Hero & Direct Downloads + Official SHA256 + Visual SmartScreen/Install Guide -->
     <section class="hero container">
       <div id="heroBadge" class="badge">Mohamed El-Samahy | SMH · Windows 10/11 (64-bit)</div>
       <h1 id="heroTitle">Smart Local Compression..<br />Smaller Photos &amp; Videos, Zero Cloud</h1>
       <p id="heroLead" class="lead">
-        Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison.
+        Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison and HTML/CSV reports.
       </p>
       <p id="platformLine" class="platform-note">Windows 10/11 (64-bit) · Works 100% Offline</p>
 
       <div class="download-grid">
-        <!-- Setup EXE + SHA256 -->
+        <!-- Setup EXE + Real SHA256 -->
         <div class="dl-box">
           <a
             id="downloadSetupBtn"
@@ -881,13 +788,14 @@
             </svg>
             <span id="downloadSetupLabel">Download for Windows (Setup EXE)</span>
           </a>
+          <div class="dl-subnote" id="setupSubnote">Recommended: installs normally with Desktop shortcut &amp; auto-updates.</div>
           <div class="hash-row">
-            <code class="hash-code" id="setupHashText" dir="auto">SHA256: ضع القيمة هنا</code>
+            <code class="hash-code" id="setupHashText" dir="ltr">SHA256: 3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a</code>
             <button type="button" class="copy-btn" data-copy-target="setupHashText" id="copySetupHashBtn" aria-label="Copy Setup EXE SHA256">Copy</button>
           </div>
         </div>
 
-        <!-- Portable ZIP + SHA256 -->
+        <!-- Portable ZIP + Real SHA256 -->
         <div class="dl-box">
           <a
             id="downloadZipBtn"
@@ -897,17 +805,18 @@
           >
             <span id="downloadZipLabel">Portable Archive (ZIP)</span>
           </a>
+          <div class="dl-subnote" id="zipSubnote">No installation needed: unzip anywhere (or on USB) and run directly.</div>
           <div class="hash-row">
-            <code class="hash-code" id="zipHashText" dir="auto">SHA256: ضع القيمة هنا</code>
+            <code class="hash-code" id="zipHashText" dir="ltr">SHA256: ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c</code>
             <button type="button" class="copy-btn" data-copy-target="zipHashText" id="copyZipHashBtn" aria-label="Copy Portable ZIP SHA256">Copy</button>
           </div>
         </div>
       </div>
 
-      <!-- Windows certutil verification helper -->
+      <!-- Optional Windows certutil verification helper -->
       <div class="certutil-bar">
         <div class="certutil-help" id="certutilHelp">
-          Verify your downloaded file in Windows Terminal / CMD by running:
+          Want to verify the file checksum in Windows Terminal / CMD? Run:
         </div>
         <div class="certutil-cmd-wrap">
           <code class="hash-code" id="certutilCmd" dir="ltr">certutil -hashfile MediaShrink-Setup-1.0.0.exe SHA256</code>
@@ -920,7 +829,7 @@
         <span class="real-bench-note" id="realBenchNote">In a real test on 92 files (8,221.7 MB → 417.9 MB, 94.9% saved)</span>
       </div>
 
-      <!-- Calm Windows SmartScreen Warning Section right below downloads -->
+      <!-- Calm SmartScreen + Visual Install Steps Card (with real step screenshots!) -->
       <aside class="smartscreen-card" id="smartscreenSection" aria-labelledby="smartscreenTitle">
         <div class="smartscreen-head">
           <span class="smartscreen-icon" aria-hidden="true">
@@ -933,20 +842,38 @@
           <h2 id="smartscreenTitle">Windows showed a warning? That's normal</h2>
         </div>
         <p class="smartscreen-desc" id="smartscreenDesc">
-          Because this free independent release is currently unsigned, Windows SmartScreen may show a notice once on first run:
+          Because this free independent release is unsigned, Windows SmartScreen may appear once on first run. Follow these 4 visual steps (click any image to enlarge):
         </p>
-        <ol class="smartscreen-steps">
-          <li id="ssStep1"><strong>1) Click More info</strong> on the blue SmartScreen prompt.</li>
-          <li id="ssStep2"><strong>2) Click Run anyway</strong> — this usually happens once only.</li>
-          <li id="ssStep3"><strong>3) Complete the setup</strong> normally (Next → Install → Finish).</li>
-        </ol>
+
+        <div class="visual-steps-grid">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp" data-lightbox-title-key="vs1Title">
+            <img src="./assets/step-downloads.webp" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
+            <span class="visual-step-caption" id="vs1Cap"><strong>1) Open Downloads</strong> and double-click the Setup file.</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp" data-lightbox-title-key="vs2Title">
+            <img src="./assets/step-smartscreen.webp" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
+            <span class="visual-step-caption" id="vs2Cap"><strong>2) SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp" data-lightbox-title-key="vs3Title">
+            <img src="./assets/step-wizard.webp" alt="Setup wizard Next then Install then Finish" loading="lazy" />
+            <span class="visual-step-caption" id="vs3Cap"><strong>3) Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp" data-lightbox-title-key="vs4Title">
+            <img src="./assets/step-ready.webp" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
+            <span class="visual-step-caption" id="vs4Cap"><strong>4) Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
+          </button>
+        </div>
+
         <p class="smartscreen-reassure" id="smartscreenReassure">
-          Honest reassurance: Download only from this official link, and compare the file's SHA256 above before running. The app works offline and never uploads your files.
+          Honest reassurance: Download only from this official link, and verify the SHA256 checksum above. The app runs 100% offline and never uploads your files.
         </p>
       </aside>
     </section>
 
-    <!-- Interactive Before / After Compression Studio -->
+    <!-- Eye-Level Interactive Before / After Compression Studio (Photos + Real Video!) -->
     <section class="hero-showcase-wrap" id="heroShowcase" aria-label="MediaShrink Studio Interactive Preview">
       <div class="hero-showcase-glow"></div>
       <div class="studio-frame">
@@ -967,12 +894,17 @@
           </div>
 
           <div class="studio-stage" id="studioStage" dir="ltr">
+            <!-- After Layer (Image or Looping Video) -->
             <div class="studio-layer studio-layer-after">
               <img id="imgAfter" src="./assets/demo-lake-opt.webp" alt="Compressed photo preview after MediaShrink Studio" loading="lazy" />
+              <video id="vidAfter" src="./assets/demo-video-opt.mp4" muted loop playsinline preload="metadata" hidden></video>
             </div>
+            <!-- Before Clipped Layer (Image or Looping Video) -->
             <div class="studio-layer studio-layer-before" id="beforeClipLayer" style="clip-path: inset(0 50% 0 0);">
               <img id="imgBefore" src="./assets/demo-lake-orig.jpg" alt="Original unoptimized photo preview" loading="lazy" />
+              <video id="vidBefore" src="./assets/demo-video-orig.mp4" muted loop playsinline preload="metadata" hidden></video>
             </div>
+
             <div class="studio-badge studio-badge-before" id="badgeBefore">
               <span id="beforeLabelText">Original · 1,077 KB · JPEG</span>
             </div>
@@ -1011,33 +943,10 @@
     </section>
 
     <div class="container">
-      <!-- 2. How It Works in 3 Steps -->
-      <section class="section-block reveal" aria-labelledby="howHeading">
-        <h2 class="section-heading" id="howHeading">How It Works in 3 Steps</h2>
-        <p class="section-sub" id="howSub">Local processing directly on your PC while keeping original files untouched.</p>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-badge" id="h1Badge">Step 1</span>
-            <h3 id="h1Title">Pick Your Files or Folder</h3>
-            <p id="h1Desc">Select photos (JPEG, PNG, WebP, AVIF, GIF, SVG, TIFF) or videos (MP4, WebM, MOV, MKV, AVI) or drag an entire folder.</p>
-          </article>
-          <article class="card">
-            <span class="card-badge" id="h2Badge">Step 2</span>
-            <h3 id="h2Title">Choose Your Preset</h3>
-            <p id="h2Desc">Pick Smart Auto, Website Ready, or Best Quality Safe, and optionally set a max dimension (1920px, 1200px, or 720px).</p>
-          </article>
-          <article class="card">
-            <span class="card-badge" id="h3Badge">Step 3</span>
-            <h3 id="h3Title">Start &amp; Export HTML/CSV Reports</h3>
-            <p id="h3Desc">Press Start to compress locally in a live queue, compare before/after previews, and export HTML or CSV summary reports.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 3. The 3 Quick-Start Presets (Exact app wording) -->
+      <!-- 2. Quick-Start Presets (3 Equal Cards, exact app wording, zero fluff) -->
       <section class="section-block reveal" aria-labelledby="presetsHeading">
         <h2 class="section-heading" id="presetsHeading">Quick-Start Presets</h2>
-        <p class="section-sub" id="presetsSub">Built-in presets directly from MediaShrink Studio.</p>
+        <p class="section-sub" id="presetsSub">Choose an optimization preset inside MediaShrink Studio — photos &amp; videos run locally and export HTML/CSV reports.</p>
         <div class="grid-3">
           <article class="card">
             <span class="card-badge" id="p1Badge">Recommended</span>
@@ -1057,26 +966,7 @@
         </div>
       </section>
 
-      <!-- 4. Installation Steps -->
-      <section class="steps-box reveal" aria-labelledby="stepsHeading">
-        <h2 class="section-heading" id="stepsHeading">Install &amp; Start in 3 Easy Steps</h2>
-        <div class="steps-list">
-          <div class="step-item">
-            <div class="step-num" id="s1Num">1. Download</div>
-            <div id="s1Text">Click Download for Windows above to save MediaShrink-Setup-1.0.0.exe directly to your Downloads folder.</div>
-          </div>
-          <div class="step-item">
-            <div class="step-num" id="s2Num">2. SmartScreen &amp; Install</div>
-            <div id="s2Text">Open the file; if Windows SmartScreen appears, click More info then Run anyway, and follow Next → Install → Finish.</div>
-          </div>
-          <div class="step-item">
-            <div class="step-num" id="s3Num">3. Launch &amp; Compress</div>
-            <div id="s3Text">Open MediaShrink Studio from your Desktop shortcut, drop your media folder, and compress locally offline.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Short FAQ Accordion -->
+      <!-- 3. Short FAQ Accordion -->
       <section class="section-block reveal" aria-labelledby="faqHeading">
         <h2 class="section-heading" id="faqHeading">Frequently Asked Questions</h2>
         <div class="faq-list">
@@ -1096,7 +986,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA2" hidden>
-              Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud, with built-in update notifications when online.
+              Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.
             </div>
           </div>
 
@@ -1106,7 +996,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA3" hidden>
-              Setup EXE installs MediaShrink Studio on Windows and adds Desktop and Start Menu shortcuts. Portable ZIP lets you extract and run the app directly without installation.
+              Setup EXE installs the app normally on Windows with a Desktop shortcut and auto-updates. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.
             </div>
           </div>
 
@@ -1116,7 +1006,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA4" hidden>
-              Because this free independent version is not digitally signed with a paid certificate yet. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.
+              Because this free independent version is unsigned. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.
             </div>
           </div>
         </div>
@@ -1124,7 +1014,17 @@
     </div>
   </main>
 
-  <!-- 6. Footer -->
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <div class="lightbox-title" id="lightboxTitle">Step Preview</div>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Installation step preview" />
+    </div>
+  </div>
+
   <footer>
     <div class="container" id="footerText">
       Developed by <strong>Mohamed El-Samahy | SMH</strong> ·
@@ -1134,12 +1034,10 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // SHA256 PLACEHOLDERS: Replace these two strings after computing real hashes
-    // =========================================================================
+    // Official v1.0.0 Release SHA256 Digests from GitHub Releases
     const SHA256_VALUES = {
-      setup: 'SHA256: ضع القيمة هنا',
-      zip: 'SHA256: ضع القيمة هنا',
+      setup: '3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a',
+      zip: 'ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c',
     };
 
     const REPO = 'mohamedelsmahy15-arch/mediashrink-studio';
@@ -1152,50 +1050,42 @@
         copiedLabel: 'تم النسخ',
         heroBadge: 'Mohamed El-Samahy | SMH · ويندوز 10 و 11 (64-bit)',
         heroTitle: 'الضغط الذكي للصور والفيديوهات..<br/>أقل مساحة بأعلى جودة على جهازك',
-        heroLead: 'أداة سطح مكتب مجانية لضغط الصور والفيديوهات محليًا على جهازك — مع إبقاء ملفاتك الأصلية سليمة ومعاينة مباشرة قبل وبعد.',
+        heroLead: 'أداة سطح مكتب مجانية لضغط الصور والفيديوهات محليًا على جهازك — مع إبقاء ملفاتك الأصلية سليمة ومعاينة قبل وبعد وتقارير HTML/CSV.',
         platformLine: 'Windows 10/11 (64-bit) · يعمل 100% بدون إنترنت',
         setupBtn: 'حمّل الآن لويندوز (Setup EXE)',
+        setupSubnote: 'الأسهل لمعظم المستخدمين: تثبيت عادي مع أيقونة سطح المكتب والتحديثات التلقائية.',
         zipBtn: 'نسخة محمولة (Portable ZIP)',
-        certutilHelp: 'للتحقق من سلامة الملف عبر موجه أوامر ويندوز (CMD أو PowerShell):',
+        zipSubnote: 'بدون تثبيت: فك الضغط في أي مجلد أو فلاشة وشغّل البرنامج فوراً دون ترك أثر على ويندوز.',
+        certutilHelp: 'للتحقق من سلامة الملف في موجه أوامر ويندوز (CMD أو PowerShell):',
         versionMetaPrefix: 'الإصدار الحالي:',
         versionMetaSuffix: '· يعمل دون إنترنت · يدعم التحديثات التلقائية مستقبلًا',
         realBenchNote: 'في تجربة حقيقية على 92 ملفاً (<bdi dir="ltr">8,221.7 MB → 417.9 MB</bdi> · بنسبة توفير 94.9%)',
         smartscreenTitle: 'ويندوز ظهّر تحذير؟ ده طبيعي',
-        smartscreenDesc: 'النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً، لذلك قد يعرض ويندوز رسالة SmartScreen أول مرة فقط:',
-        ssStep1: '<strong>1) اضغط <bdi dir="ltr">More info</bdi></strong> في نافذة الحماية الزرقاء.',
-        ssStep2: '<strong>2) اضغط <bdi dir="ltr">Run anyway</bdi></strong> — وتحدث هذه الخطوة مرة واحدة غالباً.',
-        ssStep3: '<strong>3) أكمل التثبيت</strong> بشكل عادي (<bdi dir="ltr">Next → Install → Finish</bdi>).',
+        smartscreenDesc: 'النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً، لذلك قد يعرض ويندوز رسالة SmartScreen أول مرة فقط. شاهد الخطوات بالصور (اضغط على أي صورة للتكبير):',
+        vs1Title: '1) افتح مجلد التنزيلات واضغط مرتين على ملف التثبيت',
+        vs1Cap: '<strong>1) افتح Downloads</strong> واضغط مرتين على ملف التثبيت.',
+        vs2Title: '2) تجاوز شاشة حماية ويندوز (SmartScreen)',
+        vs2Cap: '<strong>2) رسالة الحماية:</strong> اضغط <bdi dir="ltr">More info</bdi> ← <bdi dir="ltr">Run anyway</bdi> مرة واحدة.',
+        vs3Title: '3) أكمل خطوات التثبيت (Next ثم Install ثم Finish)',
+        vs3Cap: '<strong>3) خطوات التثبيت:</strong> اضغط <bdi dir="ltr">Next → Install → Finish</bdi>.',
+        vs4Title: '4) مبروك! البرنامج جاهز للاستخدام',
+        vs4Cap: '<strong>4) البرنامج جاهز:</strong> اسحب صورك وفيديوهاتك واضغطها محلياً.',
         smartscreenReassure: 'طمأنة صادقة: حمّل الملف من هذا الرابط الرسمي فقط وقارن قيمة SHA256 المنشورة بالأعلى. البرنامج يعمل بدون إنترنت ولا يرفع ملفاتك لأي خادم.',
-        howHeading: 'كيف يعمل في 3 خطوات',
-        howSub: 'معالجة محلية على جهازك بالكامل دون تعديل الملفات الأصلية.',
-        h1Badge: 'الخطوة 1', h1Title: 'اختر ملفاتك أو مجلدك',
-        h1Desc: 'أضف الصور (JPEG, PNG, WebP, AVIF, GIF, SVG, TIFF) أو الفيديوهات (MP4, WebM, MOV, MKV, AVI) أو اختر مجلداً كاملاً.',
-        h2Badge: 'الخطوة 2', h2Title: 'اختر القالب المناسب',
-        h2Desc: 'اختر Smart Auto أو Website Ready أو Best Quality Safe، وحدد الحد الأقصى للأبعاد اختيارياً (1920px أو 1200px أو 720px).',
-        h3Badge: 'الخطوة 3', h3Title: 'اضغط ابدأ وخذ النتائج وتقارير HTML/CSV',
-        h3Desc: 'ابدأ المعالجة المتوازية في الطابور، قارن النتائج قبل وبعد، وصدّر تقارير HTML أو CSV كاملة.',
         presetsHeading: 'القوالب الثلاثة الجاهزة',
-        presetsSub: 'نفس القوالب المدمجة داخل برنامج MediaShrink Studio.',
+        presetsSub: 'اختر أسلوب التحسين المناسب داخل البرنامج — وتعمل الصور والفيديوهات محلياً مع تقارير HTML/CSV.',
         p1Badge: 'موصى به', p1Title: 'Smart Auto',
         p1Desc: 'يفحص كل صورة ويختار الصيغة والجودة الأنسب تلقائيًا مع شرح السبب.',
         p2Badge: 'للمتاجر والويب', p2Title: 'Website Ready',
         p2Desc: 'ينتج WebP/AVIF بأحجام Responsive متعددة مع مقتطف HTML جاهز.',
         p3Badge: 'حفظ الجودة القصوى', p3Title: 'Best Quality Safe',
         p3Desc: 'تقليل ذكي للحجم مع الحفاظ البصري التام أو إبقاء الأصل عند انعدام الفائدة.',
-        stepsHeading: 'خطوات التثبيت والتشغيل',
-        s1Num: '1. التحميل',
-        s1Text: 'اضغط «حمّل الآن لويندوز» بالأعلى لتنزيل ملف التثبيت MediaShrink-Setup-1.0.0.exe في مجلد التنزيلات.',
-        s2Num: '2. تجاوز SmartScreen والتثبيت',
-        s2Text: 'شغّل الملف؛ وإذا ظهر تنبيه SmartScreen اضغط More info ثم Run anyway، وأكمل معالج التثبيت (Next ← Install ← Finish).',
-        s3Num: '3. الفتح والضغط المحلي',
-        s3Text: 'افتح MediaShrink Studio من اختصار سطح المكتب وأضف ملفاتك أو مجلدك للضغط بدون إنترنت.',
         faqHeading: 'أسئلة شائعة',
         faqQ1: 'هل ملفاتي الأصلية تتغير؟',
         faqA1: 'لا. تُحفظ النتائج في مجلد إخراج منفصل وتبقى ملفاتك الأصلية سليمة تماماً دون أي تعديل، وإذا لم يحقق الضغط توفيراً حقيقياً يُبقي البرنامج على الأصل.',
         faqQ2: 'هل يعمل بدون إنترنت؟',
-        faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة، وتصلك إشعارات التحديث داخل التطبيق عند توفر اتصال بالإنترنت.',
-        faqQ3: 'ما الفرق بين Setup و Portable؟',
-        faqA3: 'Setup EXE يثبت البرنامج على ويندوز وينشئ اختصاراً على سطح المكتب وقائمة ابدأ، بينما Portable ZIP نسخة محمولة تفك ضغطها وتعمل مباشرة دون تثبيت.',
+        faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة.',
+        faqQ3: 'ما الفرق بين Setup EXE و النسخة المحمولة Portable ZIP؟',
+        faqA3: 'Setup EXE يثبت البرنامج على ويندوز ويضع أيقونة على سطح المكتب مع دعم التحديثات التلقائية. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
         faqQ4: 'لماذا يظهر تحذير ويندوز SmartScreen؟',
         faqA4: 'لأن النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً. حمّل الملف من الرابط الرسمي هنا فقط وتحقق من SHA256 ثم اضغط More info ثم Run anyway في المرة الأولى.',
         footer: 'Developed by <strong>Mohamed El-Samahy | SMH</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">الإصدارات (All Releases)</a> · <a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub</a>',
@@ -1208,58 +1098,50 @@
         copiedLabel: 'Copied',
         heroBadge: 'Mohamed El-Samahy | SMH · Windows 10/11 (64-bit)',
         heroTitle: 'Smart Local Compression..<br/>Smaller Photos &amp; Videos, Zero Cloud',
-        heroLead: 'Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison.',
+        heroLead: 'Free desktop studio to compress photos and videos locally on your PC — keeping your original files untouched with live before/after comparison and HTML/CSV reports.',
         platformLine: 'Windows 10/11 (64-bit) · Works 100% Offline',
         setupBtn: 'Download for Windows (Setup EXE)',
+        setupSubnote: 'Recommended: installs normally with Desktop shortcut & auto-updates.',
         zipBtn: 'Portable Archive (ZIP)',
-        certutilHelp: 'Verify your downloaded file in Windows Terminal / CMD by running:',
+        zipSubnote: 'No installation needed: unzip anywhere (or on USB) and run directly.',
+        certutilHelp: 'Want to verify the file checksum in Windows Terminal / CMD? Run:',
         versionMetaPrefix: 'Current release:',
         versionMetaSuffix: '· Works offline · Built-in auto-updates',
         realBenchNote: 'In a real test on 92 files (8,221.7 MB → 417.9 MB, 94.9% saved)',
         smartscreenTitle: "Windows showed a warning? That's normal",
-        smartscreenDesc: 'Because this free independent release is currently unsigned, Windows SmartScreen may show a notice once on first run:',
-        ssStep1: '<strong>1) Click More info</strong> on the blue SmartScreen prompt.',
-        ssStep2: '<strong>2) Click Run anyway</strong> — this usually happens once only.',
-        ssStep3: '<strong>3) Complete the setup</strong> normally (Next → Install → Finish).',
-        smartscreenReassure: "Honest reassurance: Download only from this official link, and compare the file's SHA256 above before running. The app works offline and never uploads your files.",
-        howHeading: 'How It Works in 3 Steps',
-        howSub: 'Local processing directly on your PC while keeping original files untouched.',
-        h1Badge: 'Step 1', h1Title: 'Pick Your Files or Folder',
-        h1Desc: 'Select photos (JPEG, PNG, WebP, AVIF, GIF, SVG, TIFF) or videos (MP4, WebM, MOV, MKV, AVI) or drag an entire folder.',
-        h2Badge: 'Step 2', h2Title: 'Choose Your Preset',
-        h2Desc: 'Pick Smart Auto, Website Ready, or Best Quality Safe, and optionally set a max dimension (1920px, 1200px, or 720px).',
-        h3Badge: 'Step 3', h3Title: 'Start & Export HTML/CSV Reports',
-        h3Desc: 'Press Start to compress locally in a live queue, compare before/after previews, and export HTML or CSV summary reports.',
+        smartscreenDesc: 'Because this free independent release is unsigned, Windows SmartScreen may appear once on first run. Follow these 4 visual steps (click any image to enlarge):',
+        vs1Title: '1) Open Downloads and double-click MediaShrink-Setup-1.0.0.exe',
+        vs1Cap: '<strong>1) Open Downloads</strong> and double-click the Setup file.',
+        vs2Title: '2) Bypass Windows SmartScreen once',
+        vs2Cap: '<strong>2) SmartScreen:</strong> Click More info → Run anyway (once only).',
+        vs3Title: '3) Complete Install Wizard (Next → Install → Finish)',
+        vs3Cap: '<strong>3) Install Wizard:</strong> Click Next → Install → Finish.',
+        vs4Title: '4) Ready! Launch MediaShrink Studio and compress locally',
+        vs4Cap: '<strong>4) Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.',
+        smartscreenReassure: "Honest reassurance: Download only from this official link, and verify the SHA256 checksum above. The app runs 100% offline and never uploads your files.",
         presetsHeading: 'Quick-Start Presets',
-        presetsSub: 'Built-in presets directly from MediaShrink Studio.',
+        presetsSub: 'Choose an optimization preset inside MediaShrink Studio — photos & videos run locally and export HTML/CSV reports.',
         p1Badge: 'Recommended', p1Title: 'Smart Auto',
         p1Desc: 'Inspects each image, picks the best format & quality, and explains why.',
         p2Badge: 'E-Commerce & Web', p2Title: 'Website Ready',
         p2Desc: 'Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.',
         p3Badge: 'Best Quality', p3Title: 'Best Quality Safe',
         p3Desc: 'Maximizes visual fidelity and automatically keeps the original if gain is negligible.',
-        stepsHeading: 'Install & Start in 3 Easy Steps',
-        s1Num: '1. Download',
-        s1Text: 'Click Download for Windows above to save MediaShrink-Setup-1.0.0.exe directly to your Downloads folder.',
-        s2Num: '2. SmartScreen & Install',
-        s2Text: 'Open the file; if Windows SmartScreen appears, click More info then Run anyway, and follow Next → Install → Finish.',
-        s3Num: '3. Launch & Compress',
-        s3Text: 'Open MediaShrink Studio from your Desktop shortcut, drop your media folder, and compress locally offline.',
         faqHeading: 'Frequently Asked Questions',
         faqQ1: 'Do my original files change?',
         faqA1: 'No. Optimized files are saved into a separate output folder, leaving your original files untouched. If compression would not save bytes, the app keeps the original.',
         faqQ2: 'Does it work offline without internet?',
-        faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud, with built-in update notifications when online.',
+        faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.',
         faqQ3: 'What is the difference between Setup EXE and Portable ZIP?',
-        faqA3: 'Setup EXE installs MediaShrink Studio on Windows and adds Desktop and Start Menu shortcuts. Portable ZIP lets you extract and run the app directly without installation.',
+        faqA3: 'Setup EXE installs MediaShrink Studio on Windows with Desktop shortcuts and auto-updates. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.',
         faqQ4: 'Why does Windows SmartScreen warning appear?',
-        faqA4: 'Because this free independent version is not digitally signed with a paid certificate yet. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.',
+        faqA4: 'Because this free independent version is unsigned. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.',
         footer: 'Developed by <strong>Mohamed El-Samahy | SMH</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">All Releases</a> · <a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub Source</a>',
       },
     };
 
-    document.getElementById('setupHashText').textContent = SHA256_VALUES.setup;
-    document.getElementById('zipHashText').textContent = SHA256_VALUES.zip;
+    document.getElementById('setupHashText').textContent = 'SHA256: ' + SHA256_VALUES.setup;
+    document.getElementById('zipHashText').textContent = 'SHA256: ' + SHA256_VALUES.zip;
 
     let activeLang = 'en';
     let currentTag = 'v1.0.0';
@@ -1279,7 +1161,9 @@
       document.getElementById('heroLead').textContent = c.heroLead;
       document.getElementById('platformLine').textContent = c.platformLine;
       document.getElementById('downloadSetupLabel').textContent = c.setupBtn;
+      document.getElementById('setupSubnote').textContent = c.setupSubnote;
       document.getElementById('downloadZipLabel').textContent = c.zipBtn;
+      document.getElementById('zipSubnote').textContent = c.zipSubnote;
       document.getElementById('certutilHelp').textContent = c.certutilHelp;
 
       document.getElementById('versionMeta').innerHTML =
@@ -1288,22 +1172,11 @@
 
       document.getElementById('smartscreenTitle').textContent = c.smartscreenTitle;
       document.getElementById('smartscreenDesc').textContent = c.smartscreenDesc;
-      document.getElementById('ssStep1').innerHTML = c.ssStep1;
-      document.getElementById('ssStep2').innerHTML = c.ssStep2;
-      document.getElementById('ssStep3').innerHTML = c.ssStep3;
+      document.getElementById('vs1Cap').innerHTML = c.vs1Cap;
+      document.getElementById('vs2Cap').innerHTML = c.vs2Cap;
+      document.getElementById('vs3Cap').innerHTML = c.vs3Cap;
+      document.getElementById('vs4Cap').innerHTML = c.vs4Cap;
       document.getElementById('smartscreenReassure').textContent = c.smartscreenReassure;
-
-      document.getElementById('howHeading').textContent = c.howHeading;
-      document.getElementById('howSub').textContent = c.howSub;
-      document.getElementById('h1Badge').textContent = c.h1Badge;
-      document.getElementById('h1Title').textContent = c.h1Title;
-      document.getElementById('h1Desc').textContent = c.h1Desc;
-      document.getElementById('h2Badge').textContent = c.h2Badge;
-      document.getElementById('h2Title').textContent = c.h2Title;
-      document.getElementById('h2Desc').textContent = c.h2Desc;
-      document.getElementById('h3Badge').textContent = c.h3Badge;
-      document.getElementById('h3Title').textContent = c.h3Title;
-      document.getElementById('h3Desc').textContent = c.h3Desc;
 
       document.getElementById('presetsHeading').textContent = c.presetsHeading;
       document.getElementById('presetsSub').textContent = c.presetsSub;
@@ -1316,14 +1189,6 @@
       document.getElementById('p3Badge').textContent = c.p3Badge;
       document.getElementById('p3Title').textContent = c.p3Title;
       document.getElementById('p3Desc').textContent = c.p3Desc;
-
-      document.getElementById('stepsHeading').textContent = c.stepsHeading;
-      document.getElementById('s1Num').textContent = c.s1Num;
-      document.getElementById('s1Text').textContent = c.s1Text;
-      document.getElementById('s2Num').textContent = c.s2Num;
-      document.getElementById('s2Text').textContent = c.s2Text;
-      document.getElementById('s3Num').textContent = c.s3Num;
-      document.getElementById('s3Text').textContent = c.s3Text;
 
       document.getElementById('faqHeading').textContent = c.faqHeading;
       document.getElementById('faqQ1Text').textContent = c.faqQ1;
@@ -1354,7 +1219,10 @@
         const targetId = btn.getAttribute('data-copy-target');
         const el = targetId ? document.getElementById(targetId) : null;
         if (!el) return;
-        const textToCopy = el.textContent.trim();
+        let textToCopy = el.textContent.trim();
+        if (textToCopy.startsWith('SHA256: ')) {
+          textToCopy = textToCopy.slice('SHA256: '.length).trim();
+        }
         let ok = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1382,6 +1250,28 @@
       });
     });
 
+    // Lightbox for Visual Install Steps
+    const lbModal = document.getElementById('lightboxModal');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const lbClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-lightbox-img]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox-img') || '';
+        const titleKey = btn.getAttribute('data-lightbox-title-key') || '';
+        lbImg.src = src;
+        lbTitle.textContent = (COPY[activeLang] && COPY[activeLang][titleKey]) || '';
+        lbModal.hidden = false;
+        lbClose.focus();
+      });
+    });
+
+    function closeLightbox() { lbModal.hidden = true; lbImg.src = ''; }
+    lbClose.addEventListener('click', closeLightbox);
+    lbModal.addEventListener('click', (e) => { if (e.target === lbModal) closeLightbox(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lbModal.hidden) closeLightbox(); });
+
     // FAQ Accordion toggle
     document.querySelectorAll('.faq-q').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1394,11 +1284,12 @@
       });
     });
 
-    // Interactive Before/After Compression Studio
+    // Interactive Before/After Compression Studio (Images + Real Synchronized Video!)
     const SAMPLES = {
       lake: {
-        origImg: './assets/demo-lake-orig.jpg',
-        optImg: './assets/demo-lake-opt.webp',
+        isVideo: false,
+        origSrc: './assets/demo-lake-orig.jpg',
+        optSrc: './assets/demo-lake-opt.webp',
         origVal: 1077,
         unit: 'KB',
         origFmt: 'JPEG · 1376×768',
@@ -1410,8 +1301,9 @@
         },
       },
       product: {
-        origImg: './assets/demo-product-orig.jpg',
-        optImg: './assets/demo-product-opt.webp',
+        isVideo: false,
+        origSrc: './assets/demo-product-orig.jpg',
+        optSrc: './assets/demo-product-opt.webp',
         origVal: 754,
         unit: 'KB',
         origFmt: 'JPEG · 1200×896',
@@ -1423,8 +1315,9 @@
         },
       },
       vase: {
-        origImg: './assets/demo-vase-orig.jpg',
-        optImg: './assets/demo-vase-opt.webp',
+        isVideo: false,
+        origSrc: './assets/demo-vase-orig.jpg',
+        optSrc: './assets/demo-vase-opt.webp',
         origVal: 601,
         unit: 'KB',
         origFmt: 'JPEG · 1200×896',
@@ -1436,16 +1329,17 @@
         },
       },
       video: {
-        origImg: './assets/hero-banner.webp',
-        optImg: './assets/hero-banner.webp',
-        origVal: 200,
-        unit: 'MB',
-        origFmt: 'MP4 · 1080p',
-        origLoadSec: 50.0,
+        isVideo: true,
+        origSrc: './assets/demo-video-orig.mp4',
+        optSrc: './assets/demo-video-opt.mp4',
+        origVal: 606,
+        unit: 'KB',
+        origFmt: 'MP4 · 720p',
+        origLoadSec: 1.4,
         modes: {
-          smart:    { outVal: 28, fmt: 'MP4 x264 Slow', ssim: '99.0%' },
-          smallest: { outVal: 16, fmt: 'MP4 720p',      ssim: '97.8%' },
-          quality:  { outVal: 62, fmt: 'MP4 CRF 20',    ssim: '99.7%' },
+          smart:    { outVal: 275, fmt: 'MP4 x264',      ssim: '99.1%' },
+          smallest: { outVal: 165, fmt: 'MP4 CRF 33',    ssim: '98.0%' },
+          quality:  { outVal: 390, fmt: 'MP4 CRF 20',    ssim: '99.7%' },
         },
       },
     };
@@ -1487,11 +1381,33 @@
 
       const imgB = document.getElementById('imgBefore');
       const imgA = document.getElementById('imgAfter');
-      if (imgB && imgB.getAttribute('src') !== s.origImg) imgB.src = s.origImg;
-      if (imgA && imgA.getAttribute('src') !== s.optImg) imgA.src = s.optImg;
+      const vidB = document.getElementById('vidBefore');
+      const vidA = document.getElementById('vidAfter');
 
-      if (imgB) {
-        imgB.style.filter = activeSample === 'video' ? 'brightness(0.88) saturate(0.85)' : 'saturate(0.95) contrast(0.98)';
+      if (s.isVideo) {
+        if (imgB) imgB.hidden = true;
+        if (imgA) imgA.hidden = true;
+        if (vidB && vidA) {
+          vidB.hidden = false;
+          vidA.hidden = false;
+          if (vidB.getAttribute('src') !== s.origSrc) vidB.src = s.origSrc;
+          if (vidA.getAttribute('src') !== s.optSrc) vidA.src = s.optSrc;
+          try {
+            vidB.currentTime = 0;
+            vidA.currentTime = 0;
+            void vidB.play();
+            void vidA.play();
+          } catch {}
+        }
+      } else {
+        if (vidB) { try { vidB.pause(); } catch {} vidB.hidden = true; }
+        if (vidA) { try { vidA.pause(); } catch {} vidA.hidden = true; }
+        if (imgB && imgA) {
+          imgB.hidden = false;
+          imgA.hidden = false;
+          if (imgB.getAttribute('src') !== s.origSrc) imgB.src = s.origSrc;
+          if (imgA.getAttribute('src') !== s.optSrc) imgA.src = s.optSrc;
+        }
       }
 
       document.getElementById('tabLake').textContent = isAr ? 'طبيعة 4K' : '4K Landscape';
@@ -1575,8 +1491,7 @@
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       if (!rect.width) return;
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      setSplit(pct);
+      setSplit(((clientX - rect.left) / rect.width) * 100);
     }
 
     if (stage) {
@@ -1587,10 +1502,7 @@
         stage.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       });
-      stage.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        updateFromClientX(e.clientX);
-      });
+      stage.addEventListener('pointermove', (e) => { if (isDragging) updateFromClientX(e.clientX); });
       stage.addEventListener('pointerup', () => { isDragging = false; });
       stage.addEventListener('pointercancel', () => { isDragging = false; });
     }
@@ -1598,8 +1510,7 @@
     let sweepStart = performance.now();
     function tickSweep(now) {
       if (autoSweep && !isDragging) {
-        const elapsed = (now - sweepStart) / 1000;
-        setSplit(50 + Math.sin(elapsed * 1.05) * 30);
+        setSplit(50 + Math.sin(((now - sweepStart) / 1000) * 1.05) * 30);
       }
       requestAnimationFrame(tickSweep);
     }
@@ -1653,7 +1564,6 @@
       }
     } catch {}
 
-    // Subtle 3D tilt on Brand Icon & IntersectionObserver reveal
     (function setupInteractions() {
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion) {
