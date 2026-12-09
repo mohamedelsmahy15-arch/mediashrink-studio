@@ -527,13 +527,37 @@
       gap: 14px;
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 12px;
-      margin-bottom: 12px;
+      cursor: grab;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
       scrollbar-width: thin;
       scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.5);
+    }
+
+    .visual-steps-grid.dragging { cursor: grabbing; scroll-snap-type: none; }
+
+    .steps-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .step-dot.active {
+      width: 44px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
     }
 
     .visual-steps-grid::-webkit-scrollbar { height: 7px; }
@@ -932,51 +956,62 @@
       justify-content: center;
     }
 
-    /* Card 1: Interactive 3D Stacked Slabs + File Pills (scatters up/down on hover!) */
+    /* Card 1: Interactive 3D Stacked Slabs + File Pills (silky spring float & scatter on hover!) */
+    @keyframes slabBreathe {
+      0%, 100% { transform: translate(8px, 8px); }
+      50% { transform: translate(8px, 4px); }
+    }
     .mini-dd-wrap {
       width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .mini-stack { position: relative; width: 46%; height: 100%; display: flex; align-items: center; justify-content: center; }
     .mini-slab {
-      position: absolute; width: 66px; height: 56px; border-radius: 12px;
+      position: absolute; width: 66px; height: 56px; border-radius: 13px;
       border: 1px solid rgba(186, 230, 253, 0.45);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease, opacity 0.45s ease;
+      will-change: transform;
     }
-    .mini-slab-3 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); transform: translate(-12px, -10px) rotate(-8deg); opacity: 0.78; }
+    .mini-slab-3 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); transform: translate(-12px, -10px) rotate(-7deg); opacity: 0.78; }
     .mini-slab-2 { background: linear-gradient(135deg, #2563eb, #0284c7); transform: translate(-2px, -1px) rotate(-2deg); opacity: 0.92; }
     .mini-slab-1 {
-      background: linear-gradient(145deg, rgba(241, 245, 249, 0.95), rgba(186, 230, 253, 0.8));
+      background: linear-gradient(145deg, rgba(241, 245, 249, 0.96), rgba(186, 230, 253, 0.82));
       transform: translate(8px, 8px);
       display: flex; align-items: center; justify-content: center;
       color: #1d6ef5; font-size: 20px; font-weight: 900;
       box-shadow: 0 10px 22px -6px rgba(2, 6, 23, 0.8);
+      animation: slabBreathe 3.6s ease-in-out infinite;
     }
-    .feature-glass-card:hover .mini-slab-3 { transform: translate(-22px, -22px) rotate(-18deg) scale(1.04); }
-    .feature-glass-card:hover .mini-slab-2 { transform: translate(2px, 14px) rotate(8deg) scale(1.04); }
-    .feature-glass-card:hover .mini-slab-1 { transform: translate(16px, -6px) rotate(4deg) scale(1.1); box-shadow: 0 14px 28px -4px rgba(56, 189, 248, 0.55); }
+    .feature-glass-card:hover .mini-slab-3 { transform: translate(-20px, -18px) rotate(-14deg) scale(1.04); opacity: 0.92; }
+    .feature-glass-card:hover .mini-slab-2 { transform: translate(2px, 12px) rotate(6deg) scale(1.04); }
+    .feature-glass-card:hover .mini-slab-1 { animation: none; transform: translate(14px, -5px) rotate(3deg) scale(1.08); box-shadow: 0 14px 30px -4px rgba(56, 189, 248, 0.58); }
 
     .mini-dd-pills { width: 52%; display: flex; flex-direction: column; gap: 6px; }
     .mini-pill {
       background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(89, 166, 255, 0.3);
       border-radius: 8px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; color: #e2e8f0;
       display: flex; align-items: center; justify-content: space-between;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
     }
     .mini-pill span.tag { color: #7dd3fc; font-size: 9.5px; }
     .mini-pill.em span.tag { color: #6ee7b7; }
-    .feature-glass-card:hover .mini-pill-1 { transform: translate(-4px, -5px) rotate(-1.5deg); border-color: rgba(125, 211, 252, 0.65); }
-    .feature-glass-card:hover .mini-pill-2 { transform: translate(5px, 0px) rotate(1.5deg); border-color: rgba(125, 211, 252, 0.65); }
-    .feature-glass-card:hover .mini-pill-3 { transform: translate(-3px, 5px) rotate(-1deg); border-color: rgba(52, 211, 153, 0.7); }
+    .feature-glass-card:hover .mini-pill-1 { transform: translate(-3px, -5px) rotate(-1deg); border-color: rgba(125, 211, 252, 0.65); }
+    .feature-glass-card:hover .mini-pill-2 { transform: translate(4px, 0px) rotate(1deg); border-color: rgba(125, 211, 252, 0.65); }
+    .feature-glass-card:hover .mini-pill-3 { transform: translate(-2px, 5px) rotate(-0.8deg); border-color: rgba(52, 211, 153, 0.7); }
 
-    /* Card 2: Live Interactive Before/After Mini Studio */
+    /* Card 2: Live Interactive Auto-Cycling Before/After Mini Studio (no extra button, silky 60fps lerp!) */
     .feature-visual-compare { padding: 0; cursor: ew-resize; user-select: none; touch-action: none; }
-    .mini-cmp-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .mini-cmp-layer img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .mini-cmp-layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: clip-path; }
+    .mini-cmp-layer img {
+      width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .mini-cmp-layer img.fading { opacity: 0.25; }
     .mini-cmp-divider {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%);
       background: linear-gradient(180deg, #38bdf8, #ffffff, #2563eb);
       box-shadow: 0 0 14px 2px rgba(56, 189, 248, 0.85); pointer-events: none; z-index: 3;
+      will-change: left;
     }
     .mini-cmp-handle {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -985,65 +1020,60 @@
       color: #fff; font-size: 9.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px rgba(0,0,0,0.75);
-      transition: transform 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .feature-glass-card:hover .mini-cmp-handle { transform: translate(-50%, -50%) scale(1.16); }
     .mini-cmp-pill {
       position: absolute; top: 7px; z-index: 4; padding: 2px 7px; border-radius: 7px;
       font-size: 9.5px; font-weight: 800; pointer-events: none; backdrop-filter: blur(6px);
+      font-variant-numeric: tabular-nums;
     }
     .mini-cmp-pill.orig { left: 7px; background: rgba(6, 11, 24, 0.82); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35); }
     .mini-cmp-pill.opt { right: 7px; background: rgba(6, 28, 48, 0.88); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55); }
-    .mini-cmp-switch {
-      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); z-index: 5;
-      background: rgba(6, 11, 24, 0.86); border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd; font-family: inherit; font-size: 9.5px; font-weight: 700;
-      padding: 2px 9px; border-radius: 999px; cursor: pointer;
-    }
-    .mini-cmp-switch:hover { background: #1d4ed8; color: #fff; }
 
-    /* Card 3: Interactive Queue Rows (scatter & surge progress on hover!) */
+    /* Card 3: All 3 Queue Rows Running Together Smoothly */
     .mini-q-wrap { width: 100%; display: flex; flex-direction: column; gap: 7px; }
     .mini-q-row {
       background: rgba(9, 15, 30, 0.88); border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 9px; padding: 6px 9px; display: flex; flex-direction: column; gap: 4px;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
-    .mini-q-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #e2e8f0; }
+    .mini-q-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
     .mini-q-top .ok { color: #34d399; }
     .mini-q-top .run { color: #38bdf8; }
     .mini-q-bar { height: 5px; border-radius: 999px; background: rgba(30, 41, 59, 0.9); overflow: hidden; }
-    .mini-q-fill { height: 100%; border-radius: 999px; transition: width 0.55s ease; }
-    .mini-q-fill.g { width: 100%; background: linear-gradient(90deg, #10b981, #34d399); }
-    .mini-q-fill.b { width: 64%; background: linear-gradient(90deg, #1d6ef5, #38bdf8); }
-    .feature-glass-card:hover .mini-q-row-1 { transform: translate(-4px, -6px) rotate(-1.2deg); border-color: rgba(52, 211, 153, 0.55); }
-    .feature-glass-card:hover .mini-q-row-2 { transform: translate(5px, 0px) rotate(1.2deg); border-color: rgba(56, 189, 248, 0.65); }
-    .feature-glass-card:hover .mini-q-row-3 { transform: translate(-3px, 6px) rotate(-1deg); border-color: rgba(52, 211, 153, 0.55); }
-    .feature-glass-card:hover .mini-q-fill.b { width: 96%; }
+    .mini-q-fill { height: 100%; border-radius: 999px; will-change: width; }
+    .mini-q-fill.g { background: linear-gradient(90deg, #10b981, #34d399); }
+    .mini-q-fill.b { background: linear-gradient(90deg, #1d6ef5, #38bdf8); }
+    .mini-q-fill.c { background: linear-gradient(90deg, #0284c7, #6ee7b7); }
+    .feature-glass-card:hover .mini-q-row-1 { transform: translate(-3px, -5px) rotate(-1deg); border-color: rgba(52, 211, 153, 0.55); }
+    .feature-glass-card:hover .mini-q-row-2 { transform: translate(4px, 0px) rotate(1deg); border-color: rgba(56, 189, 248, 0.65); }
+    .feature-glass-card:hover .mini-q-row-3 { transform: translate(-3px, 5px) rotate(-0.8deg); border-color: rgba(52, 211, 153, 0.55); }
 
-    /* Card 4: Interactive Report Metrics (pop & fan up/down on hover!) */
+    /* Card 4: Rolling Counter Report Metrics (pop & fan up/down on hover!) */
     .mini-rep-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .mini-rep-head { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: #a7f3d0; }
+    .mini-rep-head { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: #a7f3d0; font-variant-numeric: tabular-nums; }
     .mini-rep-badges { display: flex; gap: 5px; }
     .mini-rep-badges span {
       background: rgba(29, 110, 245, 0.25); border: 1px solid rgba(89, 166, 255, 0.45);
       color: #bae6fd; padding: 2px 7px; border-radius: 6px; font-size: 9.5px;
-      transition: transform 0.3s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .feature-glass-card:hover .mini-rep-badges span { transform: translateY(-3px); }
     .mini-rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mini-rep-tile {
       background: rgba(9, 15, 30, 0.9); border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 10px; padding: 8px 4px; text-align: center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      font-variant-numeric: tabular-nums;
     }
     .mini-rep-tile .lbl { font-size: 9px; color: #94a3b8; font-weight: 700; }
-    .mini-rep-tile .val { font-size: 12px; font-weight: 900; color: #fff; }
+    .mini-rep-tile .val { font-size: 11.5px; font-weight: 900; color: #fff; }
     .mini-rep-tile .val.b { color: #59a6ff; }
     .mini-rep-tile .val.g { color: #34d399; }
-    .feature-glass-card:hover .mini-rep-t1 { transform: translateY(-7px) rotate(-3deg); border-color: rgba(148, 163, 184, 0.55); }
-    .feature-glass-card:hover .mini-rep-t2 { transform: translateY(6px) scale(1.04); border-color: rgba(89, 166, 255, 0.65); }
-    .feature-glass-card:hover .mini-rep-t3 { transform: translateY(-8px) rotate(3deg) scale(1.06); border-color: rgba(52, 211, 153, 0.72); }
+    .feature-glass-card:hover .mini-rep-t1 { transform: translateY(-6px) rotate(-2.5deg); border-color: rgba(148, 163, 184, 0.55); }
+    .feature-glass-card:hover .mini-rep-t2 { transform: translateY(5px) scale(1.04); border-color: rgba(89, 166, 255, 0.65); }
+    .feature-glass-card:hover .mini-rep-t3 { transform: translateY(-7px) rotate(2.5deg) scale(1.06); border-color: rgba(52, 211, 153, 0.72); }
 
     .feature-glass-card h3 { font-size: 16.5px; font-weight: 800; color: #f8fafc; padding: 2px 6px 0; }
     .feature-glass-card p { font-size: 13.5px; color: var(--muted); line-height: 1.62; padding: 0 6px; }
@@ -1291,37 +1321,44 @@
         </p>
 
         <div class="visual-steps-grid" id="visualStepsTrack" tabindex="0" aria-label="Installation steps carousel">
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp?v=2" data-lightbox-title-key="vs1Title">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp?v=3" data-lightbox-title-key="vs1Title">
             <div class="visual-step-thumb">
               <span class="step-num-pill">1</span>
-              <img src="./assets/step-downloads.webp?v=2" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
+              <img src="./assets/step-downloads.webp?v=3" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
             </div>
             <span class="visual-step-caption" id="vs1Cap"><strong>Open Downloads</strong> and double-click the Setup file.</span>
           </button>
 
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp?v=2" data-lightbox-title-key="vs2Title">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp?v=3" data-lightbox-title-key="vs2Title">
             <div class="visual-step-thumb">
               <span class="step-num-pill">2</span>
-              <img src="./assets/step-smartscreen.webp?v=2" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
+              <img src="./assets/step-smartscreen.webp?v=3" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
             </div>
             <span class="visual-step-caption" id="vs2Cap"><strong>SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
           </button>
 
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp?v=2" data-lightbox-title-key="vs3Title">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp?v=3" data-lightbox-title-key="vs3Title">
             <div class="visual-step-thumb">
               <span class="step-num-pill">3</span>
-              <img src="./assets/step-wizard.webp?v=2" alt="Setup wizard Next then Install then Finish" loading="lazy" />
+              <img src="./assets/step-wizard.webp?v=3" alt="Setup wizard Next then Install then Finish" loading="lazy" />
             </div>
             <span class="visual-step-caption" id="vs3Cap"><strong>Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
           </button>
 
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp?v=2" data-lightbox-title-key="vs4Title">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp?v=3" data-lightbox-title-key="vs4Title">
             <div class="visual-step-thumb">
               <span class="step-num-pill">4</span>
-              <img src="./assets/step-ready.webp?v=2" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
+              <img src="./assets/step-ready.webp?v=3" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
             </div>
             <span class="visual-step-caption" id="vs4Cap"><strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
           </button>
+        </div>
+
+        <div class="steps-dots" id="stepsDots" aria-label="Jump to install step">
+          <button type="button" class="step-dot active" data-step-dot="0" aria-label="Step 1"></button>
+          <button type="button" class="step-dot" data-step-dot="1" aria-label="Step 2"></button>
+          <button type="button" class="step-dot" data-step-dot="2" aria-label="Step 3"></button>
+          <button type="button" class="step-dot" data-step-dot="3" aria-label="Step 4"></button>
         </div>
 
         <p class="smartscreen-reassure" id="smartscreenReassure">
@@ -1448,7 +1485,7 @@
             <p id="f1Desc">Drop folders or multiple photos and videos at once — add more anytime without clearing your queue.</p>
           </article>
 
-          <!-- Card 2: Live Interactive Auto-Cycling Before/After Slider -->
+          <!-- Card 2: Live Interactive Auto-Cycling Before/After Slider (zero extra button clutter) -->
           <article class="feature-glass-card">
             <div class="feature-visual feature-visual-compare" id="miniCompareStage" dir="ltr">
               <div class="mini-cmp-layer">
@@ -1462,27 +1499,26 @@
               <div class="mini-cmp-divider" id="miniDivider" style="left: 50%;">
                 <div class="mini-cmp-handle" aria-hidden="true">◀ ▶</div>
               </div>
-              <button type="button" class="mini-cmp-switch" id="miniSwitchBtn">↻ Next Photo</button>
             </div>
             <h3 id="f2Title">Visual Before / After</h3>
             <p id="f2Desc">Compare original vs compressed detail side by side with exact KB/MB savings and untouched originals.</p>
           </article>
 
-          <!-- Card 3: Scatterable Live Queue Rows -->
-          <article class="feature-glass-card">
+          <!-- Card 3: All 3 Live Queue Rows Running Together -->
+          <article class="feature-glass-card" id="miniQueueCard">
             <div class="feature-visual" dir="ltr">
               <div class="mini-q-wrap">
                 <div class="mini-q-row mini-q-row-1">
-                  <div class="mini-q-top"><span>IMG_4021.jpg → .webp</span><span class="ok">-82%</span></div>
-                  <div class="mini-q-bar"><div class="mini-q-fill g"></div></div>
+                  <div class="mini-q-top"><span>IMG_4021.jpg → .webp</span><span class="ok" id="mq1Pct">92% · -82%</span></div>
+                  <div class="mini-q-bar"><div class="mini-q-fill g" id="mq1Fill" style="width:92%;"></div></div>
                 </div>
                 <div class="mini-q-row mini-q-row-2">
-                  <div class="mini-q-top"><span>promo_4k.mp4 → MP4</span><span class="run">78%</span></div>
-                  <div class="mini-q-bar"><div class="mini-q-fill b"></div></div>
+                  <div class="mini-q-top"><span>promo_4k.mp4 → MP4</span><span class="run" id="mq2Pct">64% · -98%</span></div>
+                  <div class="mini-q-bar"><div class="mini-q-fill b" id="mq2Fill" style="width:64%;"></div></div>
                 </div>
                 <div class="mini-q-row mini-q-row-3">
-                  <div class="mini-q-top"><span>hero_lake.png → .webp</span><span class="ok">-79%</span></div>
-                  <div class="mini-q-bar"><div class="mini-q-fill g"></div></div>
+                  <div class="mini-q-top"><span>hero_lake.png → .webp</span><span class="ok" id="mq3Pct">78% · -79%</span></div>
+                  <div class="mini-q-bar"><div class="mini-q-fill c" id="mq3Fill" style="width:78%;"></div></div>
                 </div>
               </div>
             </div>
@@ -1490,18 +1526,18 @@
             <p id="f3Desc">Track per-file progress in real time, cancel or retry any item, and apply presets across the entire batch.</p>
           </article>
 
-          <!-- Card 4: Popping Real Report Metric Tiles -->
-          <article class="feature-glass-card">
+          <!-- Card 4: Rolling Counter Real Report Metrics -->
+          <article class="feature-glass-card" id="miniReportCard">
             <div class="feature-visual" dir="ltr">
               <div class="mini-rep-wrap">
                 <div class="mini-rep-head">
-                  <span>✓ 92 Files Done</span>
+                  <span id="repFilesCount">✓ 92 Files Done</span>
                   <div class="mini-rep-badges"><span>HTML</span><span>CSV</span></div>
                 </div>
                 <div class="mini-rep-grid">
-                  <div class="mini-rep-tile mini-rep-t1"><div class="lbl">Before</div><div class="val">8,221 MB</div></div>
-                  <div class="mini-rep-tile mini-rep-t2"><div class="lbl">After</div><div class="val b">417.9 MB</div></div>
-                  <div class="mini-rep-tile mini-rep-t3"><div class="lbl">Saved</div><div class="val g">94.9%</div></div>
+                  <div class="mini-rep-tile mini-rep-t1"><div class="lbl">Before</div><div class="val" id="repBeforeVal">8,221.7 MB</div></div>
+                  <div class="mini-rep-tile mini-rep-t2"><div class="lbl">After</div><div class="val b" id="repAfterVal">417.9 MB</div></div>
+                  <div class="mini-rep-tile mini-rep-t3"><div class="lbl">Saved</div><div class="val g" id="repSavedVal">94.9%</div></div>
                 </div>
               </div>
             </div>
@@ -1830,40 +1866,109 @@
       renderLang(activeLang === 'ar' ? 'en' : 'ar');
     });
 
-    // Horizontal Carousel Controls + Gentle Auto-Glide for Install & SmartScreen Steps
+    // Smart Horizontal Carousel (Auto-Glide + Drag + Wheel + Clickable Step Dots)
     const stepsTrack = document.getElementById('visualStepsTrack');
     const stepsPrevBtn = document.getElementById('stepsPrevBtn');
     const stepsNextBtn = document.getElementById('stepsNextBtn');
-    let stepsUserActive = false;
-    let stepsGlideDir = 1;
+    const stepDots = Array.from(document.querySelectorAll('[data-step-dot]'));
+    let stepsPaused = false;
+    let stepsDir = 1;
+
+    function updateStepDots() {
+      if (!stepsTrack || !stepDots.length) return;
+      const max = Math.max(1, stepsTrack.scrollWidth - stepsTrack.clientWidth);
+      const ratio = Math.min(1, Math.max(0, Math.abs(stepsTrack.scrollLeft) / max));
+      const activeIdx = Math.min(stepDots.length - 1, Math.round(ratio * (stepDots.length - 1)));
+      stepDots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    }
+
     function scrollStepsTrack(direction) {
       if (!stepsTrack) return;
-      const stepPx = Math.max(260, Math.round(stepsTrack.clientWidth * 0.72));
+      const stepPx = Math.max(260, Math.round(stepsTrack.clientWidth * 0.55));
       const isRtl = document.documentElement.dir === 'rtl';
-      const delta = direction * stepPx * (isRtl ? -1 : 1);
-      stepsTrack.scrollBy({ left: delta, behavior: 'smooth' });
+      stepsTrack.scrollBy({ left: direction * stepPx * (isRtl ? -1 : 1), behavior: 'smooth' });
     }
-    if (stepsPrevBtn) stepsPrevBtn.addEventListener('click', () => { stepsUserActive = true; scrollStepsTrack(-1); });
-    if (stepsNextBtn) stepsNextBtn.addEventListener('click', () => { stepsUserActive = true; scrollStepsTrack(1); });
+
+    if (stepsPrevBtn) stepsPrevBtn.addEventListener('click', () => { stepsPaused = true; scrollStepsTrack(-1); setTimeout(() => { stepsPaused = false; }, 3500); });
+    if (stepsNextBtn) stepsNextBtn.addEventListener('click', () => { stepsPaused = true; scrollStepsTrack(1); setTimeout(() => { stepsPaused = false; }, 3500); });
+
+    stepDots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        if (!stepsTrack) return;
+        stepsPaused = true;
+        const max = Math.max(0, stepsTrack.scrollWidth - stepsTrack.clientWidth);
+        const targetAbs = (idx / Math.max(1, stepDots.length - 1)) * max;
+        const isRtl = document.documentElement.dir === 'rtl';
+        stepsTrack.scrollTo({ left: isRtl ? -targetAbs : targetAbs, behavior: 'smooth' });
+        setTimeout(() => { stepsPaused = false; }, 3500);
+      });
+    });
+
     if (stepsTrack) {
-      stepsTrack.addEventListener('mouseenter', () => { stepsUserActive = true; });
-      stepsTrack.addEventListener('mouseleave', () => { stepsUserActive = false; });
-      stepsTrack.addEventListener('touchstart', () => { stepsUserActive = true; }, { passive: true });
-      stepsTrack.addEventListener('touchend', () => { setTimeout(() => { stepsUserActive = false; }, 2500); });
+      stepsTrack.addEventListener('scroll', updateStepDots, { passive: true });
+      stepsTrack.addEventListener('mouseenter', () => { stepsPaused = true; });
+      stepsTrack.addEventListener('mouseleave', () => { stepsPaused = false; });
+      stepsTrack.addEventListener('touchstart', () => { stepsPaused = true; }, { passive: true });
+      stepsTrack.addEventListener('touchend', () => { setTimeout(() => { stepsPaused = false; }, 2200); });
+
+      // Smooth mouse-wheel horizontal scroll over the carousel
+      stepsTrack.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const max = stepsTrack.scrollWidth - stepsTrack.clientWidth;
+          if (max > 10) {
+            e.preventDefault();
+            stepsPaused = true;
+            stepsTrack.scrollLeft += e.deltaY;
+            clearTimeout(stepsTrack._wt);
+            stepsTrack._wt = setTimeout(() => { stepsPaused = false; }, 2000);
+          }
+        }
+      }, { passive: false });
+
+      // Smooth click-and-drag horizontal scrolling
+      let isDown = false, startX = 0, startScroll = 0;
+      stepsTrack.addEventListener('mousedown', (e) => {
+        isDown = true; stepsPaused = true; startX = e.pageX; startScroll = stepsTrack.scrollLeft;
+        stepsTrack.classList.add('dragging');
+      });
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false; stepsTrack.classList.remove('dragging');
+        setTimeout(() => { stepsPaused = false; }, 1800);
+      });
+      stepsTrack.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        stepsTrack.scrollLeft = startScroll - (e.pageX - startX);
+      });
+
+      // Continuous silky ping-pong auto-glide (rAF with float accumulator so sub-pixel steps never stall)
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(() => {
-          if (stepsUserActive || !stepsTrack) return;
-          const maxScroll = stepsTrack.scrollWidth - stepsTrack.clientWidth;
-          if (maxScroll <= 10) return;
-          const cur = Math.abs(stepsTrack.scrollLeft);
-          if (cur >= maxScroll - 12) stepsGlideDir = -1;
-          else if (cur <= 12) stepsGlideDir = 1;
-          scrollStepsTrack(stepsGlideDir);
-        }, 3200);
+        let lastTs = 0;
+        let glidePos = 0;
+        function glideLoop(ts) {
+          if (!lastTs) lastTs = ts;
+          const dt = Math.min(48, ts - lastTs);
+          lastTs = ts;
+          if (!stepsPaused) {
+            const max = stepsTrack.scrollWidth - stepsTrack.clientWidth;
+            if (max > 10) {
+              const isRtl = document.documentElement.dir === 'rtl';
+              glidePos += (dt * 0.055) * stepsDir;
+              if (glidePos >= max) { glidePos = max; stepsDir = -1; }
+              else if (glidePos <= 0) { glidePos = 0; stepsDir = 1; }
+              stepsTrack.scrollLeft = isRtl ? -Math.round(glidePos) : Math.round(glidePos);
+            }
+          } else {
+            glidePos = Math.abs(stepsTrack.scrollLeft);
+          }
+          requestAnimationFrame(glideLoop);
+        }
+        requestAnimationFrame(glideLoop);
       }
     }
 
-    // Card 2: Live Interactive Before/After Mini Studio (auto-sweep + hover/drag + photo cycling)
+    // Card 2: Silky 60fps Before/After Mini Studio (auto-sweep + smooth pointer lerp + auto crossfade)
     (function initMiniCompareCard() {
       const stage = document.getElementById('miniCompareStage');
       const beforeLayer = document.getElementById('miniBeforeLayer');
@@ -1872,7 +1977,6 @@
       const afterImg = document.getElementById('miniAfterImg');
       const origPill = document.getElementById('miniOrigPill');
       const optPill = document.getElementById('miniOptPill');
-      const switchBtn = document.getElementById('miniSwitchBtn');
       if (!stage || !beforeLayer || !divider) return;
 
       const PAIRS = [
@@ -1882,54 +1986,126 @@
       ];
       let pairIdx = 0;
       let pointerActive = false;
+      let targetPct = 50;
+      let currentPct = 50;
       let phase = 0;
 
-      function setSplit(pct) {
+      function applySplit(pct) {
         const clamped = Math.max(10, Math.min(90, pct));
-        beforeLayer.style.clipPath = 'inset(0 ' + (100 - clamped) + '% 0 0)';
-        divider.style.left = clamped + '%';
+        beforeLayer.style.clipPath = 'inset(0 ' + (100 - clamped).toFixed(2) + '% 0 0)';
+        divider.style.left = clamped.toFixed(2) + '%';
       }
 
       function showPair(idx) {
         pairIdx = ((idx % PAIRS.length) + PAIRS.length) % PAIRS.length;
         const p = PAIRS[pairIdx];
-        beforeImg.src = p.orig;
-        afterImg.src = p.opt;
-        origPill.textContent = p.origTxt;
-        optPill.textContent = p.optTxt;
-      }
-
-      function updateFromPointer(clientX) {
-        const rect = stage.getBoundingClientRect();
-        if (!rect.width) return;
-        setSplit(((clientX - rect.left) / rect.width) * 100);
+        beforeImg.classList.add('fading');
+        afterImg.classList.add('fading');
+        setTimeout(() => {
+          beforeImg.src = p.orig;
+          afterImg.src = p.opt;
+          origPill.textContent = p.origTxt;
+          optPill.textContent = p.optTxt;
+          beforeImg.classList.remove('fading');
+          afterImg.classList.remove('fading');
+        }, 220);
       }
 
       stage.addEventListener('pointerenter', () => { pointerActive = true; });
       stage.addEventListener('pointerleave', () => { pointerActive = false; });
       stage.addEventListener('pointermove', (e) => {
-        if (e.target === switchBtn) return;
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
         pointerActive = true;
-        updateFromPointer(e.clientX);
+        targetPct = ((e.clientX - rect.left) / rect.width) * 100;
       });
-      if (switchBtn) {
-        switchBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          showPair(pairIdx + 1);
-        });
-      }
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(() => {
+        function animateSplit() {
           if (!pointerActive) {
-            phase += 0.08;
-            setSplit(50 + Math.sin(phase) * 32);
+            phase += 0.025;
+            targetPct = 50 + Math.sin(phase) * 32;
           }
-        }, 40);
+          currentPct += (targetPct - currentPct) * 0.14;
+          applySplit(currentPct);
+          requestAnimationFrame(animateSplit);
+        }
+        requestAnimationFrame(animateSplit);
         setInterval(() => {
           if (!pointerActive) showPair(pairIdx + 1);
-        }, 3800);
+        }, 3200);
       }
+    })();
+
+    // Card 3: All 3 Queue Bars Running Smoothly Together
+    (function initMiniQueueBars() {
+      const q1P = document.getElementById('mq1Pct'), q1F = document.getElementById('mq1Fill');
+      const q2P = document.getElementById('mq2Pct'), q2F = document.getElementById('mq2Fill');
+      const q3P = document.getElementById('mq3Pct'), q3F = document.getElementById('mq3Fill');
+      if (!q1F || !q2F || !q3F) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let tick = 0;
+      function stepQueue() {
+        tick = (tick + 0.35) % 100;
+        const p1 = Math.round(68 + ((tick + 15) % 33));
+        const p2 = Math.round(32 + ((tick * 1.15) % 69));
+        const p3 = Math.round(52 + ((tick * 0.9 + 25) % 49));
+        q1F.style.width = p1 + '%'; q1P.textContent = p1 + '% · -82%';
+        q2F.style.width = p2 + '%'; q2P.textContent = p2 + '% · -98%';
+        q3F.style.width = p3 + '%'; q3P.textContent = p3 + '% · -79%';
+        requestAnimationFrame(stepQueue);
+      }
+      requestAnimationFrame(stepQueue);
+    })();
+
+    // Card 4: Visual Rolling Counters for Real 92-File Results
+    (function initReportCounters() {
+      const card = document.getElementById('miniReportCard');
+      const elFiles = document.getElementById('repFilesCount');
+      const elBefore = document.getElementById('repBeforeVal');
+      const elAfter = document.getElementById('repAfterVal');
+      const elSaved = document.getElementById('repSavedVal');
+      if (!card || !elFiles || !elBefore || !elAfter || !elSaved) return;
+
+      let animId = null;
+      function runCounter() {
+        if (animId) cancelAnimationFrame(animId);
+        const start = performance.now();
+        const duration = 800;
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          if (t >= 1) {
+            elFiles.textContent = '✓ 92 Files Done';
+            elBefore.textContent = '8,221.7 MB';
+            elAfter.textContent = '417.9 MB';
+            elSaved.textContent = '94.9%';
+            return;
+          }
+          const ease = 1 - Math.pow(1 - t, 3);
+          elFiles.textContent = '✓ ' + Math.round(92 * ease) + ' Files Done';
+          elBefore.textContent = (8221.7 * ease).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
+          elAfter.textContent = (417.9 * ease).toFixed(1) + ' MB';
+          elSaved.textContent = (94.9 * ease).toFixed(1) + '%';
+          animId = requestAnimationFrame(frame);
+        }
+        animId = requestAnimationFrame(frame);
+      }
+
+      if ('IntersectionObserver' in window) {
+        let seen = false;
+        const obs = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting) && !seen) {
+            seen = true;
+            runCounter();
+            obs.disconnect();
+          }
+        }, { threshold: 0.35 });
+        obs.observe(card);
+      } else {
+        runCounter();
+      }
+      card.addEventListener('mouseenter', runCounter);
     })();
 
     // Copy buttons for SHA256 hashes & certutil command
