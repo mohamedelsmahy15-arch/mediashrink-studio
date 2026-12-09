@@ -12,3 +12,8 @@ build-resources/bin/*.exe
 *.log
 .env*
 !.env.example
+.aistudio/
+public/assets/aistudio/
+product-spec-markdown.zip
+promo-videos/
+docs/index.backup.html
