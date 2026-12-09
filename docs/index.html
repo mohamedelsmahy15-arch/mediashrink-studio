@@ -1555,7 +1555,35 @@
         </div>
       </section>
 
-      <!-- 4. Short FAQ Accordion -->
+      <!-- 4. Who Benefits Most (Inclusive Real-Life Use Cases) -->
+      <section class="section-block reveal" aria-labelledby="whoHeading">
+        <h2 class="section-heading" id="whoHeading">Who Benefits Most from MediaShrink Studio?</h2>
+        <p class="section-sub" id="whoSub">Anyone who wants huge storage back without deleting their memories, lectures, or work files.</p>
+        <div class="brand-features-grid">
+          <article class="card">
+            <span class="card-badge" id="w1Badge">Memories &amp; Family</span>
+            <h3 id="w1Title">Keep Your Videos Without Deleting</h3>
+            <p id="w1Desc">Shrink years of heavy personal videos and travel photos so you free up space while keeping every memory sharp.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge" id="w2Badge">Students &amp; Learners</span>
+            <h3 id="w2Title">Lectures &amp; Courses in Small Size</h3>
+            <p id="w2Desc">Compress gigabytes of recorded lectures and study videos locally into compact files in minutes.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge" id="w3Badge">Stores &amp; Designers</span>
+            <h3 id="w3Title">Fast WebP/AVIF Product Photos</h3>
+            <p id="w3Desc">Prepare lightweight product catalogs and responsive images with HTML snippets ready for your store.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge" id="w4Badge">Creators &amp; Editors</span>
+            <h3 id="w4Title">4K Clips Ready to Share</h3>
+            <p id="w4Desc">Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Short FAQ Accordion -->
       <section class="section-block reveal" aria-labelledby="faqHeading">
         <h2 class="section-heading" id="faqHeading">Frequently Asked Questions</h2>
         <div class="faq-list">
@@ -1692,6 +1720,16 @@
         ts2: '<span class="icon">⚡</span><span>يعمل 100% بدون إنترنت</span>',
         ts3: '<span class="icon">💎</span><span>ملفاتك الأصلية سليمة دائماً</span>',
         ts4: '<span class="icon">🛠️</span><span>تطوير Mohamed El-Samahy | SMH</span>',
+        whoHeading: 'لمن صُمم MediaShrink Studio؟',
+        whoSub: 'لكل من يريد استرجاع مساحة جهازه دون الاستغناء عن ذكرياته أو محاضراته أو ملفات عمله.',
+        w1Badge: 'الذكريات والعائلة', w1Title: 'احتفظ بفيديوهاتك بدل مسحها',
+        w1Desc: 'اضغط فيديوهاتك وصورك القديمة التي تملأ جهازك لتسترجع المساحة وتحتفظ بكل ذكرياتك بوضوح.',
+        w2Badge: 'الطلاب والمذاكرة', w2Title: 'محاضرات وكورسات بمساحة صغيرة',
+        w2Desc: 'حوّل جيجابايتس الشروحات والفيديوهات الدراسية إلى ملفات خفيفة محلياً في دقائق بدون إنترنت.',
+        w3Badge: 'المتاجر والمصممون', w3Title: 'صور منتجات خفيفة وسريعة',
+        w3Desc: 'جهّز صور متجرك بصيغ WebP و AVIF ومقاسات متعددة مع كود HTML جاهز للموقع.',
+        w4Badge: 'صنّاع المحتوى', w4Title: 'مقاطع 4K خفيفة وجاهزة للنشر',
+        w4Desc: 'قلّص تسجيلات الشاشة والمقاطع الضخمة إلى MP4 خفيف مع إبقاء ملفاتك الأصلية سليمة 100%.',
         faqHeading: 'أسئلة شائعة',
         faqQ1: 'هل ملفاتي الأصلية تتغير؟',
         faqA1: 'لا. تُحفظ النتائج في مجلد إخراج منفصل وتبقى ملفاتك الأصلية سليمة تماماً دون أي تعديل، وإذا لم يحقق الضغط توفيراً حقيقياً يُبقي البرنامج على الأصل.',
@@ -1760,6 +1798,16 @@
         ts2: '<span class="icon">⚡</span><span>100% Offline · Zero Cloud Uploads</span>',
         ts3: '<span class="icon">💎</span><span>Originals Always Untouched</span>',
         ts4: '<span class="icon">🛠️</span><span>Mohamed El-Samahy | SMH</span>',
+        whoHeading: 'Who Benefits Most from MediaShrink Studio?',
+        whoSub: 'Anyone who wants huge storage back without deleting their memories, lectures, or work files.',
+        w1Badge: 'Memories & Family', w1Title: 'Keep Your Videos Without Deleting',
+        w1Desc: 'Shrink years of heavy personal videos and travel photos so you free up space while keeping every memory sharp.',
+        w2Badge: 'Students & Learners', w2Title: 'Lectures & Courses in Small Size',
+        w2Desc: 'Compress gigabytes of recorded lectures and study videos locally into compact files in minutes.',
+        w3Badge: 'Stores & Designers', w3Title: 'Fast WebP/AVIF Product Photos',
+        w3Desc: 'Prepare lightweight product catalogs and responsive images with HTML snippets ready for your store.',
+        w4Badge: 'Creators & Editors', w4Title: '4K Clips Ready to Share',
+        w4Desc: 'Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.',
         faqHeading: 'Frequently Asked Questions',
         faqQ1: 'Do my original files change?',
         faqA1: 'No. Optimized files are saved into a separate output folder, leaving your original files untouched. If compression would not save bytes, the app keeps the original.',
@@ -1843,6 +1891,21 @@
       document.getElementById('ts2').innerHTML = c.ts2;
       document.getElementById('ts3').innerHTML = c.ts3;
       document.getElementById('ts4').innerHTML = c.ts4;
+
+      document.getElementById('whoHeading').textContent = c.whoHeading;
+      document.getElementById('whoSub').textContent = c.whoSub;
+      document.getElementById('w1Badge').textContent = c.w1Badge;
+      document.getElementById('w1Title').textContent = c.w1Title;
+      document.getElementById('w1Desc').textContent = c.w1Desc;
+      document.getElementById('w2Badge').textContent = c.w2Badge;
+      document.getElementById('w2Title').textContent = c.w2Title;
+      document.getElementById('w2Desc').textContent = c.w2Desc;
+      document.getElementById('w3Badge').textContent = c.w3Badge;
+      document.getElementById('w3Title').textContent = c.w3Title;
+      document.getElementById('w3Desc').textContent = c.w3Desc;
+      document.getElementById('w4Badge').textContent = c.w4Badge;
+      document.getElementById('w4Title').textContent = c.w4Title;
+      document.getElementById('w4Desc').textContent = c.w4Desc;
 
       document.getElementById('faqHeading').textContent = c.faqHeading;
       document.getElementById('faqQ1Text').textContent = c.faqQ1;
