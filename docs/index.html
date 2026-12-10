@@ -1384,32 +1384,77 @@
     .mobile-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .mobile-notice-actions .btn { min-height: 40px; padding: 8px 14px; font-size: 13px; }
 
-    /* SMH Digital Solutions Business & Social CTA Card */
+    /* 10x SMH Digital Solutions Agency Showcase Card */
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.35); } }
     .smh-cta-card {
-      background: linear-gradient(155deg, rgba(14, 24, 50, 0.92), rgba(7, 12, 26, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      border-radius: 20px;
-      padding: clamp(20px, 3vw, 30px);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 60% at 15% 10%, rgba(37, 99, 235, 0.24), transparent 65%),
+        radial-gradient(ellipse 65% 55% at 90% 90%, rgba(16, 185, 129, 0.14), transparent 65%),
+        rgba(8, 13, 28, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 22px;
+      padding: clamp(22px, 3.5vw, 34px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 22px 54px -22px rgba(37, 99, 235, 0.45);
+      gap: 18px;
+      box-shadow: 0 28px 65px -24px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .smh-cta-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .smh-cta-card h2 { font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; color: #ffffff; }
-    .smh-cta-card p { font-size: 14.5px; color: var(--muted); max-width: 760px; line-height: 1.68; }
-    .smh-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .smh-cta-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .smh-status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #a7f3d0; font-size: 12px; font-weight: 700;
+    }
+    .smh-status-dot { width: 8px; height: 8px; border-radius: 999px; background: #34d399; animation: pulseDot 2s ease-in-out infinite; }
+    .smh-cta-card h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      line-height: 1.28;
+      background: linear-gradient(180deg, #ffffff 25%, #bae6fd 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .smh-cta-card > p { font-size: 15px; color: var(--muted); max-width: 780px; line-height: 1.68; }
+    .smh-services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .smh-services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .smh-services-grid { grid-template-columns: repeat(4, 1fr); } }
+    .smh-srv {
+      background: rgba(13, 21, 40, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .smh-srv:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.58); }
+    .smh-srv-icon { font-size: 22px; }
+    .smh-srv h3 { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .smh-srv p { font-size: 12.5px; color: #cbd5e1; line-height: 1.52; }
+    .smh-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
     .smh-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px; padding: 9px 16px; border-radius: 12px;
+      min-height: 46px; padding: 10px 18px; border-radius: 12px;
       font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none;
       border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.85); color: #f8fafc;
-      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      background: rgba(15, 23, 42, 0.88); color: #f8fafc;
+      cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
-    .smh-btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); background: rgba(30, 41, 59, 0.92); }
-    .smh-btn.wa { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.32)); border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0; }
-    .smh-btn.fb { background: rgba(37, 99, 235, 0.22); border-color: rgba(96, 165, 250, 0.55); color: #bae6fd; }
+    .smh-btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); background: rgba(30, 41, 59, 0.94); }
+    .smh-btn.wa {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: rgba(167, 243, 208, 0.6); color: #ffffff;
+      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.65);
+    }
+    .smh-btn.wa:hover { filter: brightness(1.08); }
+    .smh-btn.fb { background: rgba(37, 99, 235, 0.24); border-color: rgba(96, 165, 250, 0.58); color: #bae6fd; }
 
     /* Footer */
     footer {
@@ -2000,15 +2045,38 @@
         <div class="smh-cta-card">
           <div class="smh-cta-top">
             <span class="card-badge" id="smhBadge">SMH Digital Solutions</span>
+            <span class="smh-status-pill" id="smhStatusPill"><span class="smh-status-dot"></span><span>Available for Custom Projects</span></span>
           </div>
-          <h2 id="smhHeading">Need a Website, Store, or Custom Desktop/Web App?</h2>
+          <h2 id="smhHeading">Need a High-Converting Website, Store, or Custom Windows App?</h2>
           <p id="smhDesc">
-            SMH builds fast websites, e-commerce stores, and custom desktop &amp; automation tools like MediaShrink Studio. Reach out directly on WhatsApp or follow us on Facebook &amp; TikTok:
+            At SMH Digital Solutions, we engineer fast websites, e-commerce stores, and custom desktop &amp; automation tools like MediaShrink Studio. Let's build your next digital product:
           </p>
+          <div class="smh-services-grid">
+            <div class="smh-srv">
+              <span class="smh-srv-icon" aria-hidden="true">🌐</span>
+              <h3 id="srv1T">Web &amp; Landing Pages</h3>
+              <p id="srv1D">Fast, responsive SaaS &amp; business websites built for conversion.</p>
+            </div>
+            <div class="smh-srv">
+              <span class="smh-srv-icon" aria-hidden="true">🛒</span>
+              <h3 id="srv2T">E-Commerce Stores</h3>
+              <p id="srv2D">Modern online stores with optimized speed &amp; clean checkout.</p>
+            </div>
+            <div class="smh-srv">
+              <span class="smh-srv-icon" aria-hidden="true">🖥️</span>
+              <h3 id="srv3T">Desktop &amp; Automation</h3>
+              <p id="srv3D">Custom Windows apps &amp; media/data workflows like MediaShrink.</p>
+            </div>
+            <div class="smh-srv">
+              <span class="smh-srv-icon" aria-hidden="true">✨</span>
+              <h3 id="srv4T">3D Glass UI/UX</h3>
+              <p id="srv4D">Bilingual Arabic/English interfaces that leave a lasting impression.</p>
+            </div>
+          </div>
           <div class="smh-links">
-            <a href="https://wa.me/201211178381" target="_blank" rel="noopener" class="smh-btn wa" id="smhWaBtn">💬 WhatsApp (+20 12 1117 8381)</a>
+            <a href="https://wa.me/201211178381" target="_blank" rel="noopener" class="smh-btn wa" id="smhWaBtn">💬 WhatsApp Direct (+20 12 1117 8381)</a>
             <a href="https://web.facebook.com/smh.tec?locale=ar_AR" target="_blank" rel="noopener" class="smh-btn fb" id="smhFbCompanyBtn">📘 SMH Digital Solutions (Facebook)</a>
-            <a href="https://web.facebook.com/mohamed.elsamahy15/?locale=ar_AR" target="_blank" rel="noopener" class="smh-btn" id="smhFbPersonalBtn">👤 Mohamed El-Samahy (Facebook)</a>
+            <a href="https://web.facebook.com/mohamed.elsamahy15/?locale=ar_AR" target="_blank" rel="noopener" class="smh-btn" id="smhFbPersonalBtn">👤 Mohamed El-Samahy</a>
             <a href="https://www.tiktok.com/@src.elsmahi" target="_blank" rel="noopener" class="smh-btn" id="smhTiktokBtn">🎵 TikTok (@src.elsmahi)</a>
           </div>
         </div>
@@ -2040,6 +2108,48 @@
   </footer>
 
   <script>
+    // Analytics Setup (paste your real GA4 & Microsoft Clarity IDs to activate live tracking!)
+    const ANALYTICS_CONFIG = {
+      ga4Id: '',     // e.g. 'G-XXXXXXXXXX'
+      clarityId: '', // e.g. 'xxxxxxxxxx'
+    };
+
+    function trackEvent(name, params = {}) {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params);
+        if (typeof window.clarity === 'function') window.clarity('event', name);
+      } catch {}
+    }
+
+    (function initAnalytics() {
+      if (ANALYTICS_CONFIG.ga4Id) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_CONFIG.ga4Id);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', ANALYTICS_CONFIG.ga4Id);
+      }
+      if (ANALYTICS_CONFIG.clarityId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', ANALYTICS_CONFIG.clarityId);
+      }
+      const bindClick = (id, ev) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => trackEvent(ev));
+      };
+      bindClick('downloadSetupBtn', 'download_setup_exe');
+      bindClick('downloadZipBtn', 'download_portable_zip');
+      bindClick('smhWaBtn', 'contact_smh_whatsapp');
+      bindClick('smhFbCompanyBtn', 'contact_smh_facebook');
+      bindClick('smhTiktokBtn', 'contact_smh_tiktok');
+    })();
+
     // Official v1.0.0 Release SHA256 Digests from GitHub Releases
     const SHA256_VALUES = {
       setup: '3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a',
@@ -2133,9 +2243,14 @@
         copyPageLinkBtn: '📋 نسخ رابط التحميل للكمبيوتر',
         shareWaPcBtn: '📲 حفظ على واتساب',
         smhBadge: 'SMH Digital Solutions',
-        smhHeading: 'هل تحتاج موقعاً، متجراً إلكترونياً، أو برنامجاً خاصاً بك؟',
-        smhDesc: 'تقدم شركة SMH تصميم وتطوير المواقع، المتاجر الإلكترونية، وبرامج سطح المكتب والأتمتة مثل MediaShrink Studio. تواصل معنا مباشرة عبر واتساب أو تابعنا على فيسبوك وتيك توك:',
-        smhWaBtn: '💬 واتساب مباشر (+20 12 1117 8381)',
+        smhStatusPill: '<span class="smh-status-dot"></span><span>متاح لاستقبال مشاريع جديدة</span>',
+        smhHeading: 'هل تبحث عن موقع احترافي، متجر إلكتروني، أو برنامج ويندوز خاص؟',
+        smhDesc: 'في شركة SMH Digital Solutions نصمّم ونطوّر مواقع سريعة، متاجر إلكترونية، وبرامج سطح مكتب وأتمتة مثل MediaShrink Studio. تواصل معنا الآن لنبدأ مشروعك:',
+        srv1T: 'مواقع وصفحات هبوط', srv1D: 'تصميم مواقع عصرية سريعة تبرز علامتك وتزيد المبيعات.',
+        srv2T: 'متاجر إلكترونية', srv2D: 'متاجر متكاملة بأسرع أداء وعرض احترافي للمنتجات.',
+        srv3T: 'برامج ويندوز وأتمتة', srv3D: 'تطبيقات سطح مكتب مخصصة وأدوات ذكية لإنجاز المهام.',
+        srv4T: 'واجهات 3D وتجربة مستخدم', srv4D: 'تصميم زجاجي تفاعلي ثنائي اللغة (عربي/إنجليزي) يرسخ في الذهن.',
+        smhWaBtn: '💬 تواصل واتساب الآن (+20 12 1117 8381)',
         smhFbCompanyBtn: '📘 صفحة SMH على فيسبوك',
         smhFbPersonalBtn: '👤 حساب محمد السماحي',
         smhTiktokBtn: '🎵 تيك توك (@src.elsmahi)',
@@ -2226,9 +2341,14 @@
         copyPageLinkBtn: '📋 Copy Link for PC',
         shareWaPcBtn: '📲 Save via WhatsApp',
         smhBadge: 'SMH Digital Solutions',
-        smhHeading: 'Need a Website, Store, or Custom Desktop/Web App?',
-        smhDesc: 'SMH builds fast websites, e-commerce stores, and custom desktop & automation tools like MediaShrink Studio. Reach out directly on WhatsApp or follow us on Facebook & TikTok:',
-        smhWaBtn: '💬 WhatsApp (+20 12 1117 8381)',
+        smhStatusPill: '<span class="smh-status-dot"></span><span>Available for Custom Projects</span>',
+        smhHeading: 'Need a High-Converting Website, Store, or Custom Windows App?',
+        smhDesc: 'At SMH Digital Solutions, we engineer fast websites, e-commerce stores, and custom desktop & automation tools like MediaShrink Studio. Let us build your next digital product:',
+        srv1T: 'Web & Landing Pages', srv1D: 'Fast, responsive SaaS & business websites built for conversion.',
+        srv2T: 'E-Commerce Stores', srv2D: 'Modern online stores with optimized speed & clean checkout.',
+        srv3T: 'Desktop & Automation', srv3D: 'Custom Windows apps & media/data workflows like MediaShrink.',
+        srv4T: '3D Glass UI/UX', srv4D: 'Bilingual Arabic/English interfaces that leave a lasting impression.',
+        smhWaBtn: '💬 WhatsApp Direct (+20 12 1117 8381)',
         smhFbCompanyBtn: '📘 SMH Digital Solutions (Facebook)',
         smhFbPersonalBtn: '👤 Mohamed El-Samahy (Facebook)',
         smhTiktokBtn: '🎵 TikTok (@src.elsmahi)',
@@ -2349,8 +2469,17 @@
       const cplBtn = document.getElementById('copyPageLinkBtn'); if (cplBtn) cplBtn.textContent = c.copyPageLinkBtn;
       const swaBtn = document.getElementById('shareWaPcBtn'); if (swaBtn) swaBtn.textContent = c.shareWaPcBtn;
       const sb = document.getElementById('smhBadge'); if (sb) sb.textContent = c.smhBadge;
+      const ssp = document.getElementById('smhStatusPill'); if (ssp) ssp.innerHTML = c.smhStatusPill;
       const sh = document.getElementById('smhHeading'); if (sh) sh.textContent = c.smhHeading;
       const sd = document.getElementById('smhDesc'); if (sd) sd.textContent = c.smhDesc;
+      const s1t = document.getElementById('srv1T'); if (s1t) s1t.textContent = c.srv1T;
+      const s1d = document.getElementById('srv1D'); if (s1d) s1d.textContent = c.srv1D;
+      const s2t = document.getElementById('srv2T'); if (s2t) s2t.textContent = c.srv2T;
+      const s2d = document.getElementById('srv2D'); if (s2d) s2d.textContent = c.srv2D;
+      const s3t = document.getElementById('srv3T'); if (s3t) s3t.textContent = c.srv3T;
+      const s3d = document.getElementById('srv3D'); if (s3d) s3d.textContent = c.srv3D;
+      const s4t = document.getElementById('srv4T'); if (s4t) s4t.textContent = c.srv4T;
+      const s4d = document.getElementById('srv4D'); if (s4d) s4d.textContent = c.srv4D;
       const sw = document.getElementById('smhWaBtn'); if (sw) sw.textContent = c.smhWaBtn;
       const sfc = document.getElementById('smhFbCompanyBtn'); if (sfc) sfc.textContent = c.smhFbCompanyBtn;
       const sfp = document.getElementById('smhFbPersonalBtn'); if (sfp) sfp.textContent = c.smhFbPersonalBtn;
