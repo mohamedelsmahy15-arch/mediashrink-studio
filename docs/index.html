@@ -473,8 +473,57 @@
       min-width: 0;
     }
 
-    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .meta-line strong { color: var(--emerald); }
+
+    /* Sleek Infinite Marquee Ticker directly below #versionMeta */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .hero-ticker {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(13, 22, 42, 0.88), rgba(17, 32, 64, 0.92), rgba(13, 22, 42, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 0;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      box-shadow: 0 10px 28px -16px rgba(37, 99, 235, 0.65);
+    }
+    .hero-ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      animation: tickerScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .hero-ticker:hover .hero-ticker-track { animation-play-state: paused; }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-shrink: 0;
+      padding-inline-end: 28px;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .ticker-item strong { color: #34d399; }
+    .ticker-sep { color: rgba(56, 189, 248, 0.55); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ticker-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; padding: 0 12px; }
+      .ticker-group[aria-hidden="true"] { display: none; }
+    }
 
     /* Calm Sky/Teal Reassurance Install + SmartScreen Card */
     .smartscreen-card {
@@ -1456,9 +1505,23 @@
       </details>
 
       <div id="versionMeta" class="meta-line">
-        Current release: <strong id="versionTag">v1.0.0</strong> · Works 100% offline · Developed by Mohamed El-Samahy | SMH
+        Current release: <strong id="versionTag">v1.0.0</strong> · Works 100% offline · 100% Free
       </div>
 
+      <div class="hero-ticker" id="heroTicker" dir="ltr" aria-label="MediaShrink Studio live highlights">
+        <div class="hero-ticker-track">
+          <div class="ticker-group" id="tickerGroupA">
+            <span class="ticker-item">⚡ 92 Files: <strong>8,221.7 MB → 417.9 MB (-94.9%)</strong></span><span class="ticker-sep">•</span>
+            <span class="ticker-item">🎬 4K Video: <strong>1,553.9 MB → 32.6 MB (-98%)</strong></span><span class="ticker-sep">•</span>
+            <span class="ticker-item">🔒 100% Offline · Zero Cloud</span><span class="ticker-sep">•</span>
+            <span class="ticker-item">🖼️ JPEG · PNG · WebP · AVIF · TIFF</span><span class="ticker-sep">•</span>
+            <span class="ticker-item">🎥 MP4 · MOV · MKV · WebM</span><span class="ticker-sep">•</span>
+            <span class="ticker-item">🛡️ Originals Untouched</span><span class="ticker-sep">•</span>
+            <span class="ticker-item">📊 HTML &amp; CSV Reports</span>
+          </div>
+          <div class="ticker-group" id="tickerGroupB" aria-hidden="true"></div>
+        </div>
+      </div>
 
     </section>
 
@@ -1936,6 +1999,7 @@
         certutilHelp: 'للتحقق من البصمة عبر موجه أوامر ويندوز (CMD أو PowerShell):',
         versionMetaPrefix: 'الإصدار الحالي:',
         versionMetaSuffix: '· يعمل دون إنترنت · مجاني بالكامل',
+        tickerHtml: '<span class="ticker-item">⚡ 92 ملفاً: <strong><bdi dir="ltr">8,221.7 MB → 417.9 MB (-94.9%)</bdi></strong></span><span class="ticker-sep">•</span><span class="ticker-item">🎬 فيديو 4K: <strong><bdi dir="ltr">1,553.9 MB → 32.6 MB (-98%)</bdi></strong></span><span class="ticker-sep">•</span><span class="ticker-item">🔒 100% بدون إنترنت · ملفاتك على جهازك</span><span class="ticker-sep">•</span><span class="ticker-item">🖼️ صور <bdi dir="ltr">JPEG · PNG · WebP · AVIF</bdi></span><span class="ticker-sep">•</span><span class="ticker-item">🎥 فيديو <bdi dir="ltr">MP4 · MOV · MKV · WebM</bdi></span><span class="ticker-sep">•</span><span class="ticker-item">🛡️ ملفاتك الأصلية سليمة دائماً</span><span class="ticker-sep">•</span><span class="ticker-item">📊 تقارير <bdi dir="ltr">HTML &amp; CSV</bdi></span>',
         smartscreenTitle: 'دليل التثبيت السريع (رسالة ويندوز طبيعية تماماً)',
         smartscreenDesc: 'لأن البرنامج مجاني ومستقل ولا يحمل شهادة تجارية مدفوعة بعد، يعرض ويندوز رسالة SmartScreen أول مرة فقط. اتبع هذه الخطوات الأربع السهلة (اضغط على أي صورة للتكبير):',
         vs1Title: '1) افتح مجلد التنزيلات واضغط مرتين على ملف التثبيت',
@@ -2018,6 +2082,7 @@
         certutilHelp: 'Verify in Windows Terminal / CMD:',
         versionMetaPrefix: 'Current release:',
         versionMetaSuffix: '· Works 100% offline · 100% Free',
+        tickerHtml: '<span class="ticker-item">⚡ 92 Files: <strong>8,221.7 MB → 417.9 MB (-94.9%)</strong></span><span class="ticker-sep">•</span><span class="ticker-item">🎬 4K Video: <strong>1,553.9 MB → 32.6 MB (-98%)</strong></span><span class="ticker-sep">•</span><span class="ticker-item">🔒 100% Offline · Zero Cloud</span><span class="ticker-sep">•</span><span class="ticker-item">🖼️ JPEG · PNG · WebP · AVIF · TIFF</span><span class="ticker-sep">•</span><span class="ticker-item">🎥 MP4 · MOV · MKV · WebM</span><span class="ticker-sep">•</span><span class="ticker-item">🛡️ Originals Untouched</span><span class="ticker-sep">•</span><span class="ticker-item">📊 HTML &amp; CSV Reports</span>',
         smartscreenTitle: 'Quick Install Guide (Windows SmartScreen is Normal)',
         smartscreenDesc: 'Because this free independent release has no paid corporate certificate yet, Windows shows a standard SmartScreen prompt on first launch only. Scroll left or right through the 4 steps (click any image to enlarge):',
         vs1Title: '1) Open Downloads and double-click MediaShrink-Setup-1.0.0.exe',
@@ -2113,6 +2178,13 @@
 
       document.getElementById('versionMeta').innerHTML =
         c.versionMetaPrefix + ' <strong id="versionTag">' + currentTag + '</strong> ' + c.versionMetaSuffix;
+
+      const tA = document.getElementById('tickerGroupA');
+      const tB = document.getElementById('tickerGroupB');
+      if (tA && tB) {
+        tA.innerHTML = c.tickerHtml;
+        tB.innerHTML = c.tickerHtml;
+      }
 
       document.getElementById('smartscreenTitle').textContent = c.smartscreenTitle;
       document.getElementById('smartscreenDesc').textContent = c.smartscreenDesc;
