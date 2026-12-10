@@ -1365,6 +1365,51 @@
     .faq-a { padding: 13px 18px 17px; font-size: 14px; color: var(--muted); line-height: 1.68; border-top: 1px solid rgba(148, 163, 184, 0.12); }
     .faq-a[hidden] { display: none; }
 
+    /* Smart Mobile Notice (only shown on phones so users know it's for Windows PC) */
+    .mobile-notice {
+      display: none;
+      max-width: 880px;
+      margin: 0 auto 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      text-align: start;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .mobile-notice.show { display: flex; }
+    .mobile-notice p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+    .mobile-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mobile-notice-actions .btn { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+
+    /* SMH Digital Solutions Business & Social CTA Card */
+    .smh-cta-card {
+      background: linear-gradient(155deg, rgba(14, 24, 50, 0.92), rgba(7, 12, 26, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 20px;
+      padding: clamp(20px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 22px 54px -22px rgba(37, 99, 235, 0.45);
+    }
+    .smh-cta-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .smh-cta-card h2 { font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; color: #ffffff; }
+    .smh-cta-card p { font-size: 14.5px; color: var(--muted); max-width: 760px; line-height: 1.68; }
+    .smh-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .smh-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 9px 16px; border-radius: 12px;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .smh-btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); background: rgba(30, 41, 59, 0.92); }
+    .smh-btn.wa { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.32)); border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0; }
+    .smh-btn.fb { background: rgba(37, 99, 235, 0.22); border-color: rgba(96, 165, 250, 0.55); color: #bae6fd; }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1463,6 +1508,15 @@
           </div>
           <div class="dl-subnote" id="zipSubnote">No installation needed: unzip anywhere (or on USB) and run directly.</div>
           <div class="dl-meta-tag" id="zipMetaTag">Zero-install · Great for USB or work PCs</div>
+        </div>
+      </div>
+
+      <!-- Smart Mobile Helper (shown on phones since app runs on Windows PC) -->
+      <div class="mobile-notice" id="mobileNotice" role="note">
+        <p id="mobileNoticeText">📱 You're browsing from a phone — MediaShrink Studio runs on Windows 10/11 (64-bit) PCs. Copy the link to open on your computer:</p>
+        <div class="mobile-notice-actions">
+          <button type="button" class="btn btn-ghost" id="copyPageLinkBtn">📋 Copy Link for PC</button>
+          <a href="https://wa.me/?text=MediaShrink%20Studio%20(Windows)%3A%20https%3A%2F%2Fmohamedelsmahy15-arch.github.io%2Fmediashrink-studio%2F" target="_blank" rel="noopener" class="btn btn-ghost" id="shareWaPcBtn">📲 Save via WhatsApp</a>
         </div>
       </div>
 
@@ -1940,6 +1994,24 @@
           </div>
         </div>
       </section>
+      <!-- 6. SMH Digital Solutions Business & Social Contact Card -->
+      <section class="section-block reveal" id="smhSection" aria-labelledby="smhHeading">
+        <div class="smh-cta-card">
+          <div class="smh-cta-top">
+            <span class="card-badge" id="smhBadge">SMH Digital Solutions</span>
+          </div>
+          <h2 id="smhHeading">Need a Website, Store, or Custom Desktop/Web App?</h2>
+          <p id="smhDesc">
+            SMH builds fast websites, e-commerce stores, and custom desktop &amp; automation tools like MediaShrink Studio. Reach out directly on WhatsApp or follow us on Facebook &amp; TikTok:
+          </p>
+          <div class="smh-links">
+            <a href="https://wa.me/201211178381" target="_blank" rel="noopener" class="smh-btn wa" id="smhWaBtn">💬 WhatsApp (+20 12 1117 8381)</a>
+            <a href="https://web.facebook.com/smh.tec?locale=ar_AR" target="_blank" rel="noopener" class="smh-btn fb" id="smhFbCompanyBtn">📘 SMH Digital Solutions (Facebook)</a>
+            <a href="https://web.facebook.com/mohamed.elsamahy15/?locale=ar_AR" target="_blank" rel="noopener" class="smh-btn" id="smhFbPersonalBtn">👤 Mohamed El-Samahy (Facebook)</a>
+            <a href="https://www.tiktok.com/@src.elsmahi" target="_blank" rel="noopener" class="smh-btn" id="smhTiktokBtn">🎵 TikTok (@src.elsmahi)</a>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -2056,6 +2128,16 @@
         faqA3: 'Setup EXE يثبت البرنامج على ويندوز ويضع أيقونة على سطح المكتب مع دعم التحديثات التلقائية. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
         faqQ4: 'لماذا يظهر تحذير ويندوز SmartScreen؟',
         faqA4: 'لأن النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً. حمّل الملف من الرابط الرسمي هنا فقط، واضغط More info ثم Run anyway في المرة الأولى فقط.',
+        mobileNoticeText: '📱 أنت تتصفح من هاتف — برنامج MediaShrink Studio يعمل على أجهزة Windows 10/11 (64-bit). انسخ الرابط أو احفظه على واتساب لفتحه على الكمبيوتر:',
+        copyPageLinkBtn: '📋 نسخ رابط التحميل للكمبيوتر',
+        shareWaPcBtn: '📲 حفظ على واتساب',
+        smhBadge: 'SMH Digital Solutions',
+        smhHeading: 'هل تحتاج موقعاً، متجراً إلكترونياً، أو برنامجاً خاصاً بك؟',
+        smhDesc: 'تقدم شركة SMH تصميم وتطوير المواقع، المتاجر الإلكترونية، وبرامج سطح المكتب والأتمتة مثل MediaShrink Studio. تواصل معنا مباشرة عبر واتساب أو تابعنا على فيسبوك وتيك توك:',
+        smhWaBtn: '💬 واتساب مباشر (+20 12 1117 8381)',
+        smhFbCompanyBtn: '📘 صفحة SMH على فيسبوك',
+        smhFbPersonalBtn: '👤 حساب محمد السماحي',
+        smhTiktokBtn: '🎵 تيك توك (@src.elsmahi)',
         footer: 'Developed by <strong>Mohamed El-Samahy | SMH</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">الإصدارات (All Releases)</a> · <a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub</a>',
       },
       en: {
@@ -2139,6 +2221,16 @@
         faqA3: 'Setup EXE installs MediaShrink Studio on Windows with Desktop shortcuts and auto-updates. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.',
         faqQ4: 'Why does Windows SmartScreen warning appear?',
         faqA4: 'Because this free independent version is unsigned. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.',
+        mobileNoticeText: '📱 You are browsing from a phone — MediaShrink Studio runs on Windows 10/11 (64-bit) PCs. Copy or save this link to open on your computer:',
+        copyPageLinkBtn: '📋 Copy Link for PC',
+        shareWaPcBtn: '📲 Save via WhatsApp',
+        smhBadge: 'SMH Digital Solutions',
+        smhHeading: 'Need a Website, Store, or Custom Desktop/Web App?',
+        smhDesc: 'SMH builds fast websites, e-commerce stores, and custom desktop & automation tools like MediaShrink Studio. Reach out directly on WhatsApp or follow us on Facebook & TikTok:',
+        smhWaBtn: '💬 WhatsApp (+20 12 1117 8381)',
+        smhFbCompanyBtn: '📘 SMH Digital Solutions (Facebook)',
+        smhFbPersonalBtn: '👤 Mohamed El-Samahy (Facebook)',
+        smhTiktokBtn: '🎵 TikTok (@src.elsmahi)',
         footer: 'Developed by <strong>Mohamed El-Samahy | SMH</strong> · <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">All Releases</a> · <a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub Source</a>',
       },
     };
@@ -2252,6 +2344,17 @@
 
       document.getElementById('footerText').innerHTML = c.footer;
 
+      const mnTxt = document.getElementById('mobileNoticeText'); if (mnTxt) mnTxt.textContent = c.mobileNoticeText;
+      const cplBtn = document.getElementById('copyPageLinkBtn'); if (cplBtn) cplBtn.textContent = c.copyPageLinkBtn;
+      const swaBtn = document.getElementById('shareWaPcBtn'); if (swaBtn) swaBtn.textContent = c.shareWaPcBtn;
+      const sb = document.getElementById('smhBadge'); if (sb) sb.textContent = c.smhBadge;
+      const sh = document.getElementById('smhHeading'); if (sh) sh.textContent = c.smhHeading;
+      const sd = document.getElementById('smhDesc'); if (sd) sd.textContent = c.smhDesc;
+      const sw = document.getElementById('smhWaBtn'); if (sw) sw.textContent = c.smhWaBtn;
+      const sfc = document.getElementById('smhFbCompanyBtn'); if (sfc) sfc.textContent = c.smhFbCompanyBtn;
+      const sfp = document.getElementById('smhFbPersonalBtn'); if (sfp) sfp.textContent = c.smhFbPersonalBtn;
+      const stk = document.getElementById('smhTiktokBtn'); if (stk) stk.textContent = c.smhTiktokBtn;
+
       document.querySelectorAll('.copy-btn').forEach((btn) => {
         if (!btn.classList.contains('copied')) btn.textContent = c.copyLabel;
       });
@@ -2262,6 +2365,22 @@
     document.getElementById('langToggle').addEventListener('click', () => {
       renderLang(activeLang === 'ar' ? 'en' : 'ar');
     });
+
+    // Smart Mobile Detection + Copy Link for PC
+    (function initMobileNotice() {
+      const notice = document.getElementById('mobileNotice');
+      const copyBtn = document.getElementById('copyPageLinkBtn');
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || window.innerWidth < 640;
+      if (notice && isMobile) notice.classList.add('show');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const url = 'https://mohamedelsmahy15-arch.github.io/mediashrink-studio/';
+          try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url); } catch {}
+          copyBtn.textContent = activeLang === 'ar' ? '✓ تم نسخ الرابط' : '✓ Link Copied';
+          setTimeout(() => { copyBtn.textContent = COPY[activeLang].copyPageLinkBtn; }, 1800);
+        });
+      }
+    })();
 
     // Smart Horizontal Carousel (Auto-Glide + Drag + Wheel + Clickable Step Dots)
     const stepsTrack = document.getElementById('visualStepsTrack');
