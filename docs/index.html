@@ -1150,6 +1150,61 @@
       transform: translateY(-9px) scale(1.1) rotate(-4deg);
     }
 
+    /* Micro-animations inside Who Benefits 3D Glass Badges */
+    .who-char .slab-back { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center; }
+    .who-card:hover .who-char .slab-back { transform: translate(-7px, -7px) rotate(-15deg); }
+    .who-char .cam-flash { opacity: 0; transform-origin: 66px 44px; }
+    .who-card:hover .cam-flash { animation: camFlash 0.85s ease-in-out infinite; }
+    .who-card:hover .cam-lens { transform: scale(1.12); transform-origin: 52px 53px; transition: transform 0.35s ease; }
+    .who-card:hover .grad-cap { animation: capBob 0.9s ease-in-out infinite; transform-origin: 52px 40px; }
+    .who-card:hover .bag-text { animation: webpPop 0.95s ease-in-out infinite; transform-origin: 52px 57px; }
+    .who-card:hover .clap-top { animation: clapAction 0.8s ease-in-out infinite; transform-origin: 31px 43px; }
+    .who-card:hover .clap-play { transform: scale(1.18); transform-origin: 53px 55px; transition: transform 0.3s ease; }
+
+    @keyframes camFlash { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 45% { opacity: 1; transform: scale(1.8); } }
+    @keyframes capBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-5deg); } }
+    @keyframes webpPop { 0%, 100% { transform: scale(1); letter-spacing: 0px; } 45% { transform: scale(1.14) translateY(-2px); letter-spacing: 2px; } }
+    @keyframes clapAction { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-18deg) translateY(-3px); } 70% { transform: rotate(3deg); } }
+
+    /* Quick-Start Presets: Pop-Out Swaying Tech Icons + Welcoming Hover Tag */
+    @keyframes swayLR {
+      0%, 100% { transform: translateX(-4px) rotate(-2deg); }
+      50% { transform: translateX(4px) rotate(2deg); }
+    }
+    .grid-3.presets-grid { gap: 40px 16px; margin-top: 34px; }
+    @media (min-width: 900px) { .grid-3.presets-grid { gap: 16px; } }
+    .preset-card { overflow: visible; padding-top: 46px !important; }
+    .preset-float-icon {
+      position: absolute;
+      top: -32px;
+      inset-inline-end: 18px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 20px rgba(2, 6, 23, 0.85));
+      animation: swayLR 3.4s ease-in-out infinite;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preset-card:hover .preset-float-icon {
+      animation: none;
+      transform: translateY(-8px) scale(1.12) rotate(4deg);
+    }
+    .preset-hover-greet {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+      opacity: 0.72;
+      transform: translateY(2px);
+      transition: opacity 0.28s ease, transform 0.28s ease, color 0.28s ease;
+    }
+    .preset-card:hover .preset-hover-greet {
+      opacity: 1;
+      transform: translateY(0);
+      color: #34d399;
+    }
+
     .who-prop-tag {
       position: absolute;
       top: -12px;
@@ -1510,21 +1565,41 @@
       <section class="section-block reveal" aria-labelledby="presetsHeading">
         <h2 class="section-heading" id="presetsHeading">Quick-Start Presets</h2>
         <p class="section-sub" id="presetsSub">Choose an optimization preset inside MediaShrink Studio — photos &amp; videos run locally and export HTML/CSV reports.</p>
-        <div class="grid-3">
-          <article class="card">
+        <div class="grid-3 presets-grid">
+          <article class="card preset-card">
+            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+              <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg1)" stroke="#bae6fd" stroke-width="2"/>
+              <path d="M40 20l4.5 13.5L58 38l-13.5 4.5L40 56l-4.5-13.5L22 38l13.5-4.5z" fill="#ffffff"/>
+            </svg>
             <span class="card-badge" id="p1Badge">Recommended</span>
             <h3 id="p1Title">Smart Auto</h3>
             <p id="p1Desc">Inspects each image, picks the best format &amp; quality, and explains why.</p>
+            <div class="preset-hover-greet" id="p1Greet">✨ Ready: AI picks WebP/AVIF &amp; best quality</div>
           </article>
-          <article class="card">
+          <article class="card preset-card">
+            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+              <defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg2)" stroke="#c7d2fe" stroke-width="2"/>
+              <rect x="21" y="24" width="38" height="30" rx="6" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="40" y="43" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">&lt;/&gt;</text>
+            </svg>
             <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
             <h3 id="p2Title">Website Ready</h3>
             <p id="p2Desc">Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.</p>
+            <div class="preset-hover-greet" id="p2Greet">🌐 Ready: Responsive widths + HTML snippet</div>
           </article>
-          <article class="card">
+          <article class="card preset-card">
+            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+              <defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg3)" stroke="#a7f3d0" stroke-width="2"/>
+              <path d="M40 20l18 7v12c0 11-7.5 19.5-18 23-10.5-3.5-18-12-18-23V27l18-7z" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
+              <polyline points="32,40 38,46 49,34" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <span class="card-badge" id="p3Badge">Best Quality</span>
             <h3 id="p3Title">Best Quality Safe</h3>
             <p id="p3Desc">Maximizes visual fidelity and automatically keeps the original if gain is negligible.</p>
+            <div class="preset-hover-greet" id="p3Greet">🛡️ Ready: Zero visible loss · Safe guardrails</div>
           </article>
         </div>
       </section>
@@ -1636,11 +1711,11 @@
                 <linearGradient id="wb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
                 <linearGradient id="wf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.82"/></linearGradient>
               </defs>
-              <rect x="10" y="14" width="66" height="62" rx="18" fill="url(#wb1)" opacity="0.72" transform="rotate(-8 43 45)"/>
+              <rect class="slab-back" x="10" y="14" width="66" height="62" rx="18" fill="url(#wb1)" opacity="0.72" transform="rotate(-8 43 45)"/>
               <rect x="18" y="20" width="68" height="64" rx="18" fill="url(#wf1)" stroke="#ffffff" stroke-width="1.8"/>
               <rect x="30" y="38" width="44" height="30" rx="8" fill="#0f172a" stroke="#2563eb" stroke-width="2"/>
-              <circle cx="52" cy="53" r="9.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
-              <circle cx="66" cy="44" r="2.4" fill="#34d399"/>
+              <circle class="cam-lens" cx="52" cy="53" r="9.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <circle class="cam-flash" cx="66" cy="44" r="4" fill="#fde047"/>
               <rect x="42" y="32" width="20" height="7" rx="3" fill="#1d4ed8"/>
             </svg>
             <h3 id="w1Title">Keep Your Videos Without Deleting</h3>
@@ -1655,10 +1730,12 @@
                 <linearGradient id="wb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
                 <linearGradient id="wf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.82"/></linearGradient>
               </defs>
-              <rect x="10" y="14" width="66" height="62" rx="18" fill="url(#wb2)" opacity="0.75" transform="rotate(-7 43 45)"/>
+              <rect class="slab-back" x="10" y="14" width="66" height="62" rx="18" fill="url(#wb2)" opacity="0.75" transform="rotate(-7 43 45)"/>
               <rect x="18" y="20" width="68" height="64" rx="18" fill="url(#wf2)" stroke="#ffffff" stroke-width="1.8"/>
-              <polygon points="52,29 76,39 52,49 28,39" fill="#0f172a" stroke="#2563eb" stroke-width="1.8"/>
-              <path d="M38 44v10c0 5 28 5 28 0V44" fill="#1d4ed8"/>
+              <g class="grad-cap">
+                <polygon points="52,29 76,39 52,49 28,39" fill="#0f172a" stroke="#2563eb" stroke-width="1.8"/>
+                <path d="M38 44v10c0 5 28 5 28 0V44" fill="#1d4ed8"/>
+              </g>
               <rect x="30" y="61" width="44" height="15" rx="5" fill="#0f172a"/>
               <text x="52" y="72" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="900">GB → MB</text>
             </svg>
@@ -1674,11 +1751,11 @@
                 <linearGradient id="wb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
                 <linearGradient id="wf3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/><stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.82"/></linearGradient>
               </defs>
-              <rect x="10" y="14" width="66" height="62" rx="18" fill="url(#wb3)" opacity="0.75" transform="rotate(-7 43 45)"/>
+              <rect class="slab-back" x="10" y="14" width="66" height="62" rx="18" fill="url(#wb3)" opacity="0.75" transform="rotate(-7 43 45)"/>
               <rect x="18" y="20" width="68" height="64" rx="18" fill="url(#wf3)" stroke="#ffffff" stroke-width="1.8"/>
               <path d="M41 42c0-9 22-9 22 0" stroke="#1d4ed8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
               <rect x="33" y="42" width="38" height="31" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-              <text x="52" y="61" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="900">WebP</text>
+              <text class="bag-text" x="52" y="61" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="900">WebP</text>
             </svg>
             <h3 id="w3Title">Fast WebP/AVIF Product Photos</h3>
             <p id="w3Desc">Prepare lightweight product catalogs and responsive images with HTML snippets ready for your store.</p>
@@ -1692,11 +1769,11 @@
                 <linearGradient id="wb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
                 <linearGradient id="wf4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/><stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.82"/></linearGradient>
               </defs>
-              <rect x="10" y="14" width="66" height="62" rx="18" fill="url(#wb4)" opacity="0.75" transform="rotate(-7 43 45)"/>
+              <rect class="slab-back" x="10" y="14" width="66" height="62" rx="18" fill="url(#wb4)" opacity="0.75" transform="rotate(-7 43 45)"/>
               <rect x="18" y="20" width="68" height="64" rx="18" fill="url(#wf4)" stroke="#ffffff" stroke-width="1.8"/>
               <rect x="31" y="34" width="42" height="34" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
-              <path d="M31 43h42" stroke="#34d399" stroke-width="2"/>
-              <polygon points="48,49 48,61 59,55" fill="#34d399"/>
+              <path class="clap-top" d="M31 43h42" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon class="clap-play" points="48,49 48,61 59,55" fill="#34d399"/>
             </svg>
             <h3 id="w4Title">4K Clips Ready to Share</h3>
             <p id="w4Desc">Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.</p>
@@ -1823,10 +1900,13 @@
         presetsSub: 'اختر أسلوب التحسين المناسب داخل البرنامج — وتعمل الصور والفيديوهات محلياً مع تقارير HTML/CSV.',
         p1Badge: 'موصى به', p1Title: 'Smart Auto',
         p1Desc: 'يفحص كل صورة ويختار الصيغة والجودة الأنسب تلقائيًا مع شرح السبب.',
+        p1Greet: '✨ جاهز: يفحص تلقائياً ويختار أنسب جودة',
         p2Badge: 'للمتاجر والويب', p2Title: 'Website Ready',
         p2Desc: 'ينتج WebP/AVIF بأحجام Responsive متعددة مع مقتطف HTML جاهز.',
+        p2Greet: '🌐 جاهز: مقاسات للموقع + كود HTML جاهز',
         p3Badge: 'حفظ الجودة القصوى', p3Title: 'Best Quality Safe',
         p3Desc: 'تقليل ذكي للحجم مع الحفاظ البصري التام أو إبقاء الأصل عند انعدام الفائدة.',
+        p3Greet: '🛡️ جاهز: حماية بصرية كاملة دون فقدان تفاصيل',
         featuresHeading: 'كل ما تحتاجه في MediaShrink Studio',
         featuresSub: 'مصمم للسرعة والوضوح والتحكم الكامل في صورك وفيديوهاتك — مباشرة على جهازك.',
         f1Title: 'سحب وإفلات سهل',
@@ -1901,10 +1981,13 @@
         presetsSub: 'Choose an optimization preset inside MediaShrink Studio — photos & videos run locally and export HTML/CSV reports.',
         p1Badge: 'Recommended', p1Title: 'Smart Auto',
         p1Desc: 'Inspects each image, picks the best format & quality, and explains why.',
+        p1Greet: '✨ Ready: AI picks WebP/AVIF & best quality',
         p2Badge: 'E-Commerce & Web', p2Title: 'Website Ready',
         p2Desc: 'Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.',
+        p2Greet: '🌐 Ready: Responsive widths + HTML snippet',
         p3Badge: 'Best Quality', p3Title: 'Best Quality Safe',
         p3Desc: 'Maximizes visual fidelity and automatically keeps the original if gain is negligible.',
+        p3Greet: '🛡️ Ready: Zero visible loss · Safe guardrails',
         featuresHeading: 'Everything Built Into MediaShrink Studio',
         featuresSub: 'Designed for speed, clarity, and total control over your photos and videos — right on your Windows desktop.',
         f1Title: 'Easy Drag & Drop',
@@ -1991,12 +2074,15 @@
       document.getElementById('p1Badge').textContent = c.p1Badge;
       document.getElementById('p1Title').textContent = c.p1Title;
       document.getElementById('p1Desc').textContent = c.p1Desc;
+      document.getElementById('p1Greet').textContent = c.p1Greet;
       document.getElementById('p2Badge').textContent = c.p2Badge;
       document.getElementById('p2Title').textContent = c.p2Title;
       document.getElementById('p2Desc').textContent = c.p2Desc;
+      document.getElementById('p2Greet').textContent = c.p2Greet;
       document.getElementById('p3Badge').textContent = c.p3Badge;
       document.getElementById('p3Title').textContent = c.p3Title;
       document.getElementById('p3Desc').textContent = c.p3Desc;
+      document.getElementById('p3Greet').textContent = c.p3Greet;
 
       document.getElementById('featuresHeading').textContent = c.featuresHeading;
       document.getElementById('featuresSub').textContent = c.featuresSub;
@@ -2578,6 +2664,7 @@
 
     const stage = document.getElementById('studioStage');
     let isHoveringStage = false;
+    let lastPointerMoveTs = 0;
     function updateFromClientX(clientX) {
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
@@ -2589,6 +2676,7 @@
       stage.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'touch') {
           isHoveringStage = true;
+          lastPointerMoveTs = performance.now();
           updateFromClientX(e.clientX);
         }
       });
@@ -2598,12 +2686,14 @@
       });
       stage.addEventListener('pointerdown', (e) => {
         isDragging = true;
+        lastPointerMoveTs = performance.now();
         stage.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       });
       stage.addEventListener('pointermove', (e) => {
         if (isDragging || e.pointerType !== 'touch') {
           if (e.pointerType !== 'touch') isHoveringStage = true;
+          lastPointerMoveTs = performance.now();
           updateFromClientX(e.clientX);
         }
       });
@@ -2613,6 +2703,12 @@
 
     let sweepStart = performance.now();
     function tickSweep(now) {
+      if (isHoveringStage && !isDragging && now - lastPointerMoveTs > 1300) {
+        isHoveringStage = false;
+        // Align phase cleanly to current splitPct so Auto-Sweep resumes smoothly without jumping
+        const norm = Math.max(-1, Math.min(1, (splitPct - 50) / 30));
+        sweepStart = now - (Math.asin(norm) / 1.05) * 1000;
+      }
       if (autoSweep && !isDragging && !isHoveringStage) {
         setSplit(50 + Math.sin(((now - sweepStart) / 1000) * 1.05) * 30);
       }
