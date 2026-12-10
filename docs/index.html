@@ -1104,6 +1104,74 @@
 
     .trust-strip-item span.icon { font-size: 17px; flex-shrink: 0; }
 
+    /* Who Benefits Most: Pop-Out Interactive Character Cards */
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px 16px;
+      margin-top: 46px;
+    }
+    @media (min-width: 640px) { .who-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .who-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+    .who-card {
+      position: relative;
+      overflow: visible;
+      background: linear-gradient(165deg, rgba(15, 24, 48, 0.88), rgba(8, 13, 26, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius);
+      padding: 58px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 18px 40px -22px rgba(2, 6, 23, 0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .who-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(125, 211, 252, 0.62);
+      box-shadow: 0 24px 50px -20px rgba(37, 99, 235, 0.45);
+    }
+
+    .who-char {
+      position: absolute;
+      top: -42px;
+      inset-inline-end: 14px;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 22px rgba(2, 6, 23, 0.8));
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+
+    .who-card:hover .who-char {
+      transform: translateY(-10px) scale(1.1) rotate(-4deg);
+    }
+
+    .who-prop-tag {
+      position: absolute;
+      top: -12px;
+      inset-inline-start: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(2, 132, 199, 0.92));
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(2, 6, 23, 0.65);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .who-card:hover .who-prop-tag {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .who-card h3 { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .who-card p { font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+
     .lightbox-actions { display: inline-flex; align-items: center; gap: 6px; }
     .lightbox-nav {
       min-width: 36px; height: 36px; border-radius: 10px;
@@ -1555,28 +1623,97 @@
         </div>
       </section>
 
-      <!-- 4. Who Benefits Most (Inclusive Real-Life Use Cases) -->
+      <!-- 4. Who Benefits Most (Pop-Out Interactive Characters) -->
       <section class="section-block reveal" aria-labelledby="whoHeading">
         <h2 class="section-heading" id="whoHeading">Who Benefits Most from MediaShrink Studio?</h2>
         <p class="section-sub" id="whoSub">Anyone who wants huge storage back without deleting their memories, lectures, or work files.</p>
-        <div class="brand-features-grid">
-          <article class="card">
-            <span class="card-badge" id="w1Badge">Memories &amp; Family</span>
+        <div class="who-grid">
+          <!-- Card 1: Memories & Camera Character -->
+          <article class="who-card">
+            <span class="who-prop-tag" id="w1Badge">Memories &amp; Family</span>
+            <svg class="who-char" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gBlue1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                <linearGradient id="gFace1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+              </defs>
+              <circle cx="60" cy="68" r="36" fill="url(#gBlue1)" stroke="#bae6fd" stroke-width="2.5"/>
+              <circle cx="60" cy="44" r="22" fill="url(#gFace1)"/>
+              <path d="M40 38c4-14 36-14 40 0c-6-6-34-6-40 0z" fill="#1e293b"/>
+              <circle cx="52" cy="44" r="2.8" fill="#0f172a"/><circle cx="68" cy="44" r="2.8" fill="#0f172a"/>
+              <path d="M53 52c4 4 10 4 14 0" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <!-- Camera held in front -->
+              <rect x="34" y="64" width="52" height="32" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+              <circle cx="60" cy="80" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <circle cx="76" cy="71" r="2.5" fill="#34d399"/>
+            </svg>
             <h3 id="w1Title">Keep Your Videos Without Deleting</h3>
             <p id="w1Desc">Shrink years of heavy personal videos and travel photos so you free up space while keeping every memory sharp.</p>
           </article>
-          <article class="card">
-            <span class="card-badge" id="w2Badge">Students &amp; Learners</span>
+
+          <!-- Card 2: Student Graduation Cap + Laptop Character -->
+          <article class="who-card">
+            <span class="who-prop-tag" id="w2Badge">Students &amp; Learners</span>
+            <svg class="who-char" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gTeal2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+              </defs>
+              <circle cx="60" cy="70" r="34" fill="url(#gTeal2)" stroke="#bae6fd" stroke-width="2.5"/>
+              <circle cx="60" cy="48" r="21" fill="#fde68a"/>
+              <!-- Graduation Cap -->
+              <polygon points="60,16 92,28 60,40 28,28" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="44" y="33" width="32" height="8" rx="3" fill="#1e293b"/>
+              <line x1="88" y1="29" x2="88" y2="46" stroke="#fbbf24" stroke-width="2.5"/>
+              <circle cx="52" cy="48" r="2.6" fill="#0f172a"/><circle cx="68" cy="48" r="2.6" fill="#0f172a"/>
+              <path d="M54 55c3 3.5 9 3.5 12 0" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Laptop -->
+              <rect x="33" y="68" width="54" height="30" rx="6" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
+              <text x="60" y="87" text-anchor="middle" fill="#34d399" font-size="11" font-weight="900">GB→MB</text>
+            </svg>
             <h3 id="w2Title">Lectures &amp; Courses in Small Size</h3>
             <p id="w2Desc">Compress gigabytes of recorded lectures and study videos locally into compact files in minutes.</p>
           </article>
-          <article class="card">
-            <span class="card-badge" id="w3Badge">Stores &amp; Designers</span>
+
+          <!-- Card 3: Store Owner Shopping Bag + WebP Tag Character -->
+          <article class="who-card">
+            <span class="who-prop-tag" id="w3Badge">Stores &amp; Designers</span>
+            <svg class="who-char" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gInd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+              </defs>
+              <circle cx="60" cy="70" r="34" fill="url(#gInd3)" stroke="#c7d2fe" stroke-width="2.5"/>
+              <circle cx="60" cy="45" r="21" fill="#fed7aa"/>
+              <path d="M40 40c5-15 35-15 40 0c-8-5-32-5-40 0z" fill="#312e81"/>
+              <circle cx="52" cy="46" r="2.6" fill="#0f172a"/><circle cx="68" cy="46" r="2.6" fill="#0f172a"/>
+              <path d="M53 53c4 4 10 4 14 0" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Shopping Bag -->
+              <path d="M48 68c0-9 24-9 24 0" stroke="#bae6fd" stroke-width="3" fill="none"/>
+              <rect x="38" y="68" width="44" height="32" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="60" y="88" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="900">WebP</text>
+            </svg>
             <h3 id="w3Title">Fast WebP/AVIF Product Photos</h3>
             <p id="w3Desc">Prepare lightweight product catalogs and responsive images with HTML snippets ready for your store.</p>
           </article>
-          <article class="card">
-            <span class="card-badge" id="w4Badge">Creators &amp; Editors</span>
+
+          <!-- Card 4: Content Creator Headphones + Clapperboard Character -->
+          <article class="who-card">
+            <span class="who-prop-tag" id="w4Badge">Creators &amp; Editors</span>
+            <svg class="who-char" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gEm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+              </defs>
+              <circle cx="60" cy="70" r="34" fill="url(#gEm4)" stroke="#a7f3d0" stroke-width="2.5"/>
+              <!-- Headphones -->
+              <path d="M36 48c0-17 48-17 48 0" stroke="#0f172a" stroke-width="5" fill="none"/>
+              <rect x="32" y="42" width="9" height="16" rx="4" fill="#38bdf8"/>
+              <rect x="79" y="42" width="9" height="16" rx="4" fill="#38bdf8"/>
+              <circle cx="60" cy="46" r="20" fill="#fde68a"/>
+              <circle cx="53" cy="46" r="2.6" fill="#0f172a"/><circle cx="67" cy="46" r="2.6" fill="#0f172a"/>
+              <path d="M53 53c4 4 10 4 14 0" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Clapperboard -->
+              <rect x="35" y="67" width="50" height="32" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="2.2"/>
+              <path d="M35 74h50" stroke="#34d399" stroke-width="2"/>
+              <text x="60" y="91" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="900">4K MP4</text>
+            </svg>
             <h3 id="w4Title">4K Clips Ready to Share</h3>
             <p id="w4Desc">Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.</p>
           </article>
@@ -1593,7 +1730,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA1" hidden>
-              No. Optimized files are saved into a separate output folder, leaving your original files untouched. If compression would not save bytes, the app keeps the original.
+              No, your original files stay untouched. Compressed files are saved in a separate folder.
             </div>
           </div>
 
@@ -1732,7 +1869,7 @@
         w4Desc: 'قلّص تسجيلات الشاشة والمقاطع الضخمة إلى MP4 خفيف مع إبقاء ملفاتك الأصلية سليمة 100%.',
         faqHeading: 'أسئلة شائعة',
         faqQ1: 'هل ملفاتي الأصلية تتغير؟',
-        faqA1: 'لا. تُحفظ النتائج في مجلد إخراج منفصل وتبقى ملفاتك الأصلية سليمة تماماً دون أي تعديل، وإذا لم يحقق الضغط توفيراً حقيقياً يُبقي البرنامج على الأصل.',
+        faqA1: 'لا، ملفاتك الأصلية تبقى سليمة كما هي. تُحفظ النسخ المضغوطة في مجلد منفصل تماماً.',
         faqQ2: 'هل يعمل بدون إنترنت؟',
         faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة.',
         faqQ3: 'ما الفرق بين Setup EXE و النسخة المحمولة Portable ZIP؟',
@@ -1810,7 +1947,7 @@
         w4Desc: 'Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.',
         faqHeading: 'Frequently Asked Questions',
         faqQ1: 'Do my original files change?',
-        faqA1: 'No. Optimized files are saved into a separate output folder, leaving your original files untouched. If compression would not save bytes, the app keeps the original.',
+        faqA1: 'No, your original files stay untouched. Compressed files are saved in a separate folder.',
         faqQ2: 'Does it work offline without internet?',
         faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.',
         faqQ3: 'What is the difference between Setup EXE and Portable ZIP?',
