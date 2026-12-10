@@ -57,6 +57,25 @@
       overflow-x: clip;
       max-width: 100%;
       -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+    }
+
+    .hash-code, .faq-a {
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+    }
+
+    /* Interactive mouse-following 3D ambient aura */
+    #bgMouseAura {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(620px circle at var(--mx, 50%) var(--my, 28%), rgba(56, 189, 248, 0.13), rgba(37, 99, 235, 0.06) 40%, transparent 72%);
+      transition: opacity 0.35s ease;
     }
 
     /* Subtle architectural studio grid backdrop */
@@ -1166,44 +1185,50 @@
     @keyframes webpPop { 0%, 100% { transform: scale(1); letter-spacing: 0px; } 45% { transform: scale(1.14) translateY(-2px); letter-spacing: 2px; } }
     @keyframes clapAction { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-18deg) translateY(-3px); } 70% { transform: rotate(3deg); } }
 
-    /* Quick-Start Presets: Pop-Out Swaying Tech Icons + Welcoming Hover Tag */
-    @keyframes swayLR {
-      0%, 100% { transform: translateX(-4px) rotate(-2deg); }
-      50% { transform: translateX(4px) rotate(2deg); }
-    }
-    .grid-3.presets-grid { gap: 40px 16px; margin-top: 34px; }
-    @media (min-width: 900px) { .grid-3.presets-grid { gap: 16px; } }
-    .preset-card { overflow: visible; padding-top: 46px !important; }
+    /* Quick-Start Presets: Compact Inline 3D Glass Tech Icons + Welcoming Hover Tag */
+    .grid-3.presets-grid { gap: 16px; margin-top: 12px; }
+    .preset-card { padding: 18px 20px; gap: 10px; }
+    .preset-head { display: flex; align-items: center; gap: 12px; }
     .preset-float-icon {
-      position: absolute;
-      top: -32px;
-      inset-inline-end: 18px;
-      width: 68px;
-      height: 68px;
-      pointer-events: none;
-      filter: drop-shadow(0 14px 20px rgba(2, 6, 23, 0.85));
-      animation: swayLR 3.4s ease-in-out infinite;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 16px rgba(2, 6, 23, 0.75));
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .preset-card:hover .preset-float-icon {
-      animation: none;
-      transform: translateY(-8px) scale(1.12) rotate(4deg);
+      transform: translateY(-3px) scale(1.12) rotate(5deg);
     }
+    .preset-head-meta { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
     .preset-hover-greet {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 6px;
       font-size: 12px;
       font-weight: 700;
       color: #7dd3fc;
-      opacity: 0.72;
-      transform: translateY(2px);
-      transition: opacity 0.28s ease, transform 0.28s ease, color 0.28s ease;
+      opacity: 0.78;
+      transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
     .preset-card:hover .preset-hover-greet {
       opacity: 1;
-      transform: translateY(0);
       color: #34d399;
+      transform: translateX(2px);
     }
+
+    .studio-real-proof-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.12));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .studio-real-proof-bar strong { color: #34d399; }
 
     .who-prop-tag {
       position: absolute;
@@ -1302,8 +1327,17 @@
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    .reveal { opacity: 1; transform: none; transition: opacity 0.45s ease, transform 0.45s ease; }
-    .reveal.is-hidden { opacity: 0; transform: translateY(12px); }
+    .reveal {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      transform-origin: top center;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-hidden {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(9deg) translateY(34px) scale(0.96);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .brand-mark-idle, .btn-download-soft { animation: none; }
@@ -1312,6 +1346,7 @@
   </style>
 </head>
 <body>
+  <div id="bgMouseAura" aria-hidden="true"></div>
   <header>
     <div class="container nav">
       <div class="brand" id="brandLogo">
@@ -1423,72 +1458,7 @@
         Current release: <strong id="versionTag">v1.0.0</strong> · Works 100% offline · Developed by Mohamed El-Samahy | SMH
       </div>
 
-      <!-- Calm Sky/Teal SmartScreen + Horizontal Scrollable Visual Install Steps Carousel -->
-      <aside class="smartscreen-card" id="smartscreenSection" aria-labelledby="smartscreenTitle">
-        <div class="smartscreen-head-row">
-          <div class="smartscreen-head">
-            <span class="smartscreen-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </span>
-            <h2 id="smartscreenTitle">Quick Install Guide (Windows SmartScreen is Normal)</h2>
-          </div>
-          <div class="carousel-controls" aria-label="Scroll installation steps">
-            <button type="button" class="carousel-arrow-btn" id="stepsPrevBtn" aria-label="Previous step">‹</button>
-            <button type="button" class="carousel-arrow-btn" id="stepsNextBtn" aria-label="Next step">›</button>
-          </div>
-        </div>
-        <p class="smartscreen-desc" id="smartscreenDesc">
-          Because this free independent release has no paid corporate certificate yet, Windows shows a standard SmartScreen prompt on first launch only. Scroll left or right through the 4 steps (click any image to enlarge):
-        </p>
 
-        <div class="visual-steps-grid" id="visualStepsTrack" tabindex="0" aria-label="Installation steps carousel">
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp?v=3" data-lightbox-title-key="vs1Title">
-            <div class="visual-step-thumb">
-              <span class="step-num-pill">1</span>
-              <img src="./assets/step-downloads.webp?v=3" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
-            </div>
-            <span class="visual-step-caption" id="vs1Cap"><strong>Open Downloads</strong> and double-click the Setup file.</span>
-          </button>
-
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp?v=3" data-lightbox-title-key="vs2Title">
-            <div class="visual-step-thumb">
-              <span class="step-num-pill">2</span>
-              <img src="./assets/step-smartscreen.webp?v=3" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
-            </div>
-            <span class="visual-step-caption" id="vs2Cap"><strong>SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
-          </button>
-
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp?v=3" data-lightbox-title-key="vs3Title">
-            <div class="visual-step-thumb">
-              <span class="step-num-pill">3</span>
-              <img src="./assets/step-wizard.webp?v=3" alt="Setup wizard Next then Install then Finish" loading="lazy" />
-            </div>
-            <span class="visual-step-caption" id="vs3Cap"><strong>Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
-          </button>
-
-          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp?v=3" data-lightbox-title-key="vs4Title">
-            <div class="visual-step-thumb">
-              <span class="step-num-pill">4</span>
-              <img src="./assets/step-ready.webp?v=3" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
-            </div>
-            <span class="visual-step-caption" id="vs4Cap"><strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
-          </button>
-        </div>
-
-        <div class="steps-dots" id="stepsDots" aria-label="Jump to install step">
-          <button type="button" class="step-dot active" data-step-dot="0" aria-label="Step 1"></button>
-          <button type="button" class="step-dot" data-step-dot="1" aria-label="Step 2"></button>
-          <button type="button" class="step-dot" data-step-dot="2" aria-label="Step 3"></button>
-          <button type="button" class="step-dot" data-step-dot="3" aria-label="Step 4"></button>
-        </div>
-
-        <p class="smartscreen-reassure" id="smartscreenReassure">
-          100% Safe &amp; Offline: Download only from this official link. MediaShrink Studio never uploads your photos or videos anywhere — everything runs locally on your PC.
-        </p>
-      </aside>
     </section>
 
     <!-- Eye-Level Interactive Before / After Compression Studio (Photos + Real Video!) -->
@@ -1496,6 +1466,7 @@
       <div class="hero-showcase-glow"></div>
       <div class="studio-frame">
         <div class="studio-shell">
+          <div class="studio-real-proof-bar" id="studioProofBar">📦 Real 92-File Batch: <strong>8,221.7 MB → 417.9 MB (-94.9%)</strong> · 🎬 4K Video Clip: <strong>1,553.9 MB → 32.6 MB (-98%)</strong></div>
           <div class="studio-toolbar">
             <div class="studio-tabs" role="tablist" aria-label="Demo Media">
               <button type="button" class="studio-pill active" data-sample="lake" id="tabLake">4K Landscape</button>
@@ -1567,37 +1538,49 @@
         <p class="section-sub" id="presetsSub">Choose an optimization preset inside MediaShrink Studio — photos &amp; videos run locally and export HTML/CSV reports.</p>
         <div class="grid-3 presets-grid">
           <article class="card preset-card">
-            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-              <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
-              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg1)" stroke="#bae6fd" stroke-width="2"/>
-              <path d="M40 20l4.5 13.5L58 38l-13.5 4.5L40 56l-4.5-13.5L22 38l13.5-4.5z" fill="#ffffff"/>
-            </svg>
-            <span class="card-badge" id="p1Badge">Recommended</span>
-            <h3 id="p1Title">Smart Auto</h3>
+            <div class="preset-head">
+              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg1)" stroke="#bae6fd" stroke-width="2"/>
+                <path d="M40 19l4.5 13.5L58 37l-13.5 4.5L40 55l-4.5-13.5L22 37l13.5-4.5z" fill="#ffffff"/>
+              </svg>
+              <div class="preset-head-meta">
+                <span class="card-badge" id="p1Badge">Recommended</span>
+                <h3 id="p1Title">Smart Auto</h3>
+              </div>
+            </div>
             <p id="p1Desc">Inspects each image, picks the best format &amp; quality, and explains why.</p>
             <div class="preset-hover-greet" id="p1Greet">✨ Ready: AI picks WebP/AVIF &amp; best quality</div>
           </article>
           <article class="card preset-card">
-            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-              <defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
-              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg2)" stroke="#c7d2fe" stroke-width="2"/>
-              <rect x="21" y="24" width="38" height="30" rx="6" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
-              <text x="40" y="43" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">&lt;/&gt;</text>
-            </svg>
-            <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
-            <h3 id="p2Title">Website Ready</h3>
+            <div class="preset-head">
+              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                <defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg2)" stroke="#c7d2fe" stroke-width="2"/>
+                <rect x="19" y="22" width="42" height="34" rx="7" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
+                <text x="40" y="44" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="900">&lt;/&gt;</text>
+              </svg>
+              <div class="preset-head-meta">
+                <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
+                <h3 id="p2Title">Website Ready</h3>
+              </div>
+            </div>
             <p id="p2Desc">Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.</p>
             <div class="preset-hover-greet" id="p2Greet">🌐 Ready: Responsive widths + HTML snippet</div>
           </article>
           <article class="card preset-card">
-            <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-              <defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
-              <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#pg3)" stroke="#a7f3d0" stroke-width="2"/>
-              <path d="M40 20l18 7v12c0 11-7.5 19.5-18 23-10.5-3.5-18-12-18-23V27l18-7z" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
-              <polyline points="32,40 38,46 49,34" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="card-badge" id="p3Badge">Best Quality</span>
-            <h3 id="p3Title">Best Quality Safe</h3>
+            <div class="preset-head">
+              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                <defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg3)" stroke="#a7f3d0" stroke-width="2"/>
+                <path d="M40 18l18 7v12c0 11-7.5 19.5-18 23-10.5-3.5-18-12-18-23V25l18-7z" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
+                <polyline points="32,39 38,45 49,33" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="preset-head-meta">
+                <span class="card-badge" id="p3Badge">Best Quality</span>
+                <h3 id="p3Title">Best Quality Safe</h3>
+              </div>
+            </div>
             <p id="p3Desc">Maximizes visual fidelity and automatically keeps the original if gain is negligible.</p>
             <div class="preset-hover-greet" id="p3Greet">🛡️ Ready: Zero visible loss · Safe guardrails</div>
           </article>
@@ -1781,6 +1764,73 @@
         </div>
       </section>
 
+      <!-- Calm Sky/Teal SmartScreen + Horizontal Scrollable Visual Install Steps Carousel -->
+      <aside class="smartscreen-card section-block reveal" id="smartscreenSection" aria-labelledby="smartscreenTitle">
+        <div class="smartscreen-head-row">
+          <div class="smartscreen-head">
+            <span class="smartscreen-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </span>
+            <h2 id="smartscreenTitle">Quick Install Guide (Windows SmartScreen is Normal)</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Scroll installation steps">
+            <button type="button" class="carousel-arrow-btn" id="stepsPrevBtn" aria-label="Previous step">‹</button>
+            <button type="button" class="carousel-arrow-btn" id="stepsNextBtn" aria-label="Next step">›</button>
+          </div>
+        </div>
+        <p class="smartscreen-desc" id="smartscreenDesc">
+          Because this free independent release has no paid corporate certificate yet, Windows shows a standard SmartScreen prompt on first launch only. Scroll left or right through the 4 steps (click any image to enlarge):
+        </p>
+
+        <div class="visual-steps-grid" id="visualStepsTrack" tabindex="0" aria-label="Installation steps carousel">
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-downloads.webp?v=3" data-lightbox-title-key="vs1Title">
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">1</span>
+              <img src="./assets/step-downloads.webp?v=3" alt="Open Downloads and double click MediaShrink-Setup-1.0.0.exe" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs1Cap"><strong>Open Downloads</strong> and double-click the Setup file.</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-smartscreen.webp?v=3" data-lightbox-title-key="vs2Title">
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">2</span>
+              <img src="./assets/step-smartscreen.webp?v=3" alt="Click More info then Run anyway on Windows SmartScreen" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs2Cap"><strong>SmartScreen:</strong> Click <bdi dir="ltr">More info</bdi> → <bdi dir="ltr">Run anyway</bdi> (once only).</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-wizard.webp?v=3" data-lightbox-title-key="vs3Title">
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">3</span>
+              <img src="./assets/step-wizard.webp?v=3" alt="Setup wizard Next then Install then Finish" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs3Cap"><strong>Install Wizard:</strong> Click <bdi dir="ltr">Next → Install → Finish</bdi>.</span>
+          </button>
+
+          <button type="button" class="visual-step-btn" data-lightbox-img="./assets/step-ready.webp?v=3" data-lightbox-title-key="vs4Title">
+            <div class="visual-step-thumb">
+              <span class="step-num-pill">4</span>
+              <img src="./assets/step-ready.webp?v=3" alt="MediaShrink Studio open and ready to compress locally" loading="lazy" />
+            </div>
+            <span class="visual-step-caption" id="vs4Cap"><strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.</span>
+          </button>
+        </div>
+
+        <div class="steps-dots" id="stepsDots" aria-label="Jump to install step">
+          <button type="button" class="step-dot active" data-step-dot="0" aria-label="Step 1"></button>
+          <button type="button" class="step-dot" data-step-dot="1" aria-label="Step 2"></button>
+          <button type="button" class="step-dot" data-step-dot="2" aria-label="Step 3"></button>
+          <button type="button" class="step-dot" data-step-dot="3" aria-label="Step 4"></button>
+        </div>
+
+        <p class="smartscreen-reassure" id="smartscreenReassure">
+          100% Safe &amp; Offline: Download only from this official link. MediaShrink Studio never uploads your photos or videos anywhere — everything runs locally on your PC.
+        </p>
+      </aside>
+
       <!-- 5. Short FAQ Accordion -->
       <section class="section-block reveal" aria-labelledby="faqHeading">
         <h2 class="section-heading" id="faqHeading">Frequently Asked Questions</h2>
@@ -1896,6 +1946,7 @@
         vs4Title: '4) مبروك! البرنامج جاهز للاستخدام بدون إنترنت',
         vs4Cap: '<strong>البرنامج جاهز:</strong> اسحب صورك وفيديوهاتك واضغطها محلياً.',
         smartscreenReassure: 'آمن 100% وبدون إنترنت: حمّل البرنامج من هذا الرابط الرسمي فقط. MediaShrink Studio لا يرفع أي صورة أو فيديو خارج جهازك.',
+        studioProofBar: '📦 تجربة حقيقية (92 ملفاً): <strong><bdi dir="ltr">8,221.7 MB → 417.9 MB (-94.9%)</bdi></strong> · 🎬 فيديو 4K حقيقي: <strong><bdi dir="ltr">1,553.9 MB → 32.6 MB (-98%)</bdi></strong>',
         presetsHeading: 'القوالب الثلاثة الجاهزة',
         presetsSub: 'اختر أسلوب التحسين المناسب داخل البرنامج — وتعمل الصور والفيديوهات محلياً مع تقارير HTML/CSV.',
         p1Badge: 'موصى به', p1Title: 'Smart Auto',
@@ -1977,6 +2028,7 @@
         vs4Title: '4) Ready! Launch MediaShrink Studio and compress locally',
         vs4Cap: '<strong>Ready!</strong> Drop photos or videos &amp; export HTML/CSV reports.',
         smartscreenReassure: '100% Safe & Offline: Download only from this official link. MediaShrink Studio never uploads your photos or videos anywhere — everything runs locally on your PC.',
+        studioProofBar: '📦 Real 92-File Batch: <strong>8,221.7 MB → 417.9 MB (-94.9%)</strong> · 🎬 Real 4K Video: <strong>1,553.9 MB → 32.6 MB (-98%)</strong>',
         presetsHeading: 'Quick-Start Presets',
         presetsSub: 'Choose an optimization preset inside MediaShrink Studio — photos & videos run locally and export HTML/CSV reports.',
         p1Badge: 'Recommended', p1Title: 'Smart Auto',
@@ -2069,6 +2121,7 @@
       document.getElementById('vs4Cap').innerHTML = c.vs4Cap;
       document.getElementById('smartscreenReassure').textContent = c.smartscreenReassure;
 
+      const spb = document.getElementById('studioProofBar'); if (spb) spb.innerHTML = c.studioProofBar;
       document.getElementById('presetsHeading').textContent = c.presetsHeading;
       document.getElementById('presetsSub').textContent = c.presetsSub;
       document.getElementById('p1Badge').textContent = c.p1Badge;
@@ -2355,7 +2408,29 @@
         animId = requestAnimationFrame(frame);
       }
 
-      if ('IntersectionObserver' in window) {
+      const auraEl = document.getElementById('bgMouseAura');
+        if (auraEl) {
+          window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            auraEl.style.setProperty('--mx', e.clientX + 'px');
+            auraEl.style.setProperty('--my', e.clientY + 'px');
+          }, { passive: true });
+        }
+
+        document.querySelectorAll('.card, .feature-glass-card, .who-card, .dl-box').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const r = el.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+            el.style.transform = `perspective(850px) rotateX(${(-dy * 4.5).toFixed(2)}deg) rotateY(${(dx * 4.5).toFixed(2)}deg) translateY(-4px)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
         let seen = false;
         const obs = new IntersectionObserver((entries) => {
           if (entries.some(e => e.isIntersecting) && !seen) {
