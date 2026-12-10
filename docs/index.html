@@ -230,8 +230,8 @@
 
     /* Hero */
     .hero {
-      padding-top: clamp(28px, 4.5vw, 52px);
-      padding-bottom: 20px;
+      padding-top: clamp(24px, 4vw, 44px);
+      padding-bottom: 6px;
       text-align: center;
     }
 
@@ -473,7 +473,7 @@
       min-width: 0;
     }
 
-    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     .meta-line strong { color: var(--emerald); }
 
     /* Calm Sky/Teal Reassurance Install + SmartScreen Card */
@@ -726,12 +726,12 @@
     /* Eye-level Interactive Before / After Compression Studio */
     .hero-showcase-wrap {
       width: 100%;
-      margin: 22px 0 38px;
+      margin: 4px 0 28px;
       position: relative;
       background: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(11, 17, 32, 0.92) 50%, rgba(6, 9, 19, 0.2) 100%);
       border-top: 1px solid rgba(56, 189, 248, 0.22);
       border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 20px 0 24px;
+      padding: 14px 0 20px;
       overflow: hidden;
     }
 
@@ -1185,13 +1185,14 @@
     @keyframes webpPop { 0%, 100% { transform: scale(1); letter-spacing: 0px; } 45% { transform: scale(1.14) translateY(-2px); letter-spacing: 2px; } }
     @keyframes clapAction { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-18deg) translateY(-3px); } 70% { transform: rotate(3deg); } }
 
-    /* Quick-Start Presets: Compact Inline 3D Glass Tech Icons + Welcoming Hover Tag */
+    /* Quick-Start Presets: Compact Inline 3D Glass Tech Icons + Clean Header Alignment */
     .grid-3.presets-grid { gap: 16px; margin-top: 12px; }
-    .preset-card { padding: 18px 20px; gap: 10px; }
-    .preset-head { display: flex; align-items: center; gap: 12px; }
+    .preset-card { padding: 20px; gap: 10px; }
+    .preset-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .preset-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .preset-float-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
       filter: drop-shadow(0 8px 16px rgba(2, 6, 23, 0.75));
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1199,7 +1200,7 @@
     .preset-card:hover .preset-float-icon {
       transform: translateY(-3px) scale(1.12) rotate(5deg);
     }
-    .preset-head-meta { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+    .preset-head .card-badge { margin: 0; align-self: center; }
     .preset-hover-greet {
       margin-top: auto;
       padding-top: 6px;
@@ -1539,47 +1540,47 @@
         <div class="grid-3 presets-grid">
           <article class="card preset-card">
             <div class="preset-head">
-              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-                <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
-                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg1)" stroke="#bae6fd" stroke-width="2"/>
-                <path d="M40 19l4.5 13.5L58 37l-13.5 4.5L40 55l-4.5-13.5L22 37l13.5-4.5z" fill="#ffffff"/>
-              </svg>
-              <div class="preset-head-meta">
-                <span class="card-badge" id="p1Badge">Recommended</span>
+              <div class="preset-head-left">
+                <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                  <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+                  <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg1)" stroke="#bae6fd" stroke-width="2"/>
+                  <path d="M40 19l4.5 13.5L58 37l-13.5 4.5L40 55l-4.5-13.5L22 37l13.5-4.5z" fill="#ffffff"/>
+                </svg>
                 <h3 id="p1Title">Smart Auto</h3>
               </div>
+              <span class="card-badge" id="p1Badge">Recommended</span>
             </div>
             <p id="p1Desc">Inspects each image, picks the best format &amp; quality, and explains why.</p>
             <div class="preset-hover-greet" id="p1Greet">✨ Ready: AI picks WebP/AVIF &amp; best quality</div>
           </article>
           <article class="card preset-card">
             <div class="preset-head">
-              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-                <defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
-                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg2)" stroke="#c7d2fe" stroke-width="2"/>
-                <rect x="19" y="22" width="42" height="34" rx="7" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
-                <text x="40" y="44" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="900">&lt;/&gt;</text>
-              </svg>
-              <div class="preset-head-meta">
-                <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
+              <div class="preset-head-left">
+                <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                  <defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+                  <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg2)" stroke="#c7d2fe" stroke-width="2"/>
+                  <rect x="19" y="22" width="42" height="34" rx="7" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
+                  <text x="40" y="44" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="900">&lt;/&gt;</text>
+                </svg>
                 <h3 id="p2Title">Website Ready</h3>
               </div>
+              <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
             </div>
             <p id="p2Desc">Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.</p>
             <div class="preset-hover-greet" id="p2Greet">🌐 Ready: Responsive widths + HTML snippet</div>
           </article>
           <article class="card preset-card">
             <div class="preset-head">
-              <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
-                <defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
-                <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg3)" stroke="#a7f3d0" stroke-width="2"/>
-                <path d="M40 18l18 7v12c0 11-7.5 19.5-18 23-10.5-3.5-18-12-18-23V25l18-7z" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
-                <polyline points="32,39 38,45 49,33" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="preset-head-meta">
-                <span class="card-badge" id="p3Badge">Best Quality</span>
+              <div class="preset-head-left">
+                <svg class="preset-float-icon" viewBox="0 0 80 80" aria-hidden="true">
+                  <defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+                  <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#pg3)" stroke="#a7f3d0" stroke-width="2"/>
+                  <path d="M40 18l18 7v12c0 11-7.5 19.5-18 23-10.5-3.5-18-12-18-23V25l18-7z" fill="#0f172a" stroke="#a7f3d0" stroke-width="2"/>
+                  <polyline points="32,39 38,45 49,33" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
                 <h3 id="p3Title">Best Quality Safe</h3>
               </div>
+              <span class="card-badge" id="p3Badge">Best Quality</span>
             </div>
             <p id="p3Desc">Maximizes visual fidelity and automatically keeps the original if gain is negligible.</p>
             <div class="preset-hover-greet" id="p3Greet">🛡️ Ready: Zero visible loss · Safe guardrails</div>
@@ -2541,14 +2542,14 @@
         isVideo: false,
         origSrc: './assets/demo-lake-orig.jpg',
         optSrc: './assets/demo-lake-opt.webp',
-        origVal: 1077,
-        unit: 'KB',
-        origFmt: 'JPEG · 1376×768',
-        origLoadSec: 2.4,
+        origVal: 8221.7,
+        unit: 'MB',
+        origFmt: '92 Files Batch',
+        origLoadSec: 1840,
         modes: {
-          smart:    { outVal: 226, fmt: 'WebP',    ssim: '99.2%' },
-          smallest: { outVal: 142, fmt: 'AVIF',    ssim: '98.1%' },
-          quality:  { outVal: 380, fmt: 'WebP HQ', ssim: '99.8%' },
+          smart:    { outVal: 417.9, fmt: 'WebP/AVIF/MP4', ssim: '99.2%' },
+          smallest: { outVal: 417.9, fmt: 'WebP/AVIF/MP4', ssim: '98.5%' },
+          quality:  { outVal: 417.9, fmt: 'WebP/AVIF/MP4', ssim: '99.6%' },
         },
       },
       product: {
@@ -2583,14 +2584,14 @@
         isVideo: true,
         origSrc: './assets/demo-video-orig.mp4',
         optSrc: './assets/demo-video-opt.mp4',
-        origVal: 606,
-        unit: 'KB',
-        origFmt: 'MP4 · 720p',
-        origLoadSec: 1.4,
+        origVal: 1553.9,
+        unit: 'MB',
+        origFmt: 'MP4 · 1080p',
+        origLoadSec: 345,
         modes: {
-          smart:    { outVal: 275, fmt: 'MP4 x264',      ssim: '99.1%' },
-          smallest: { outVal: 165, fmt: 'MP4 CRF 33',    ssim: '98.0%' },
-          quality:  { outVal: 390, fmt: 'MP4 CRF 20',    ssim: '99.7%' },
+          smart:    { outVal: 32.6, fmt: 'MP4 x264', ssim: '99.1%' },
+          smallest: { outVal: 32.6, fmt: 'MP4 x264', ssim: '98.4%' },
+          quality:  { outVal: 32.6, fmt: 'MP4 x264', ssim: '99.5%' },
         },
       },
     };
@@ -2661,10 +2662,10 @@
         }
       }
 
-      document.getElementById('tabLake').textContent = isAr ? 'طبيعة 4K' : '4K Landscape';
+      document.getElementById('tabLake').textContent = isAr ? 'تجميعة حقيقية (92 ملف)' : 'Real 92-File Batch';
       document.getElementById('tabProduct').textContent = isAr ? 'منتج متجر' : 'Product Photo';
       document.getElementById('tabVase').textContent = isAr ? 'تفاصيل دقيقة' : 'Fine Detail';
-      document.getElementById('tabVideo').textContent = isAr ? 'فيديو HD/720p' : 'Video HD/720p';
+      document.getElementById('tabVideo').textContent = isAr ? 'فيديو حقيقي (1.55 GB)' : 'Real Video (1.55 GB)';
 
       document.getElementById('modeSmart').textContent = isAr ? 'ذكي تلقائي (Smart Auto)' : 'Smart Auto';
       document.getElementById('modeSmallest').textContent = isAr ? 'أصغر مساحة (Smallest)' : 'Smallest Size';
