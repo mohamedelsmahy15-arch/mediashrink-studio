@@ -2557,8 +2557,8 @@
       document.getElementById('saveChipText').textContent = `-${savedPct}%`;
 
       hintEl.textContent = isAr
-        ? 'اسحب العمود المضيء يمينًا ويسارًا للمقارنة · أو جرّب أوضاع الضغط بالأعلى'
-        : 'Drag the glowing prism left & right to compare · Switch presets above';
+        ? 'حرّك الماوس يمينًا ويسارًا للمقارنة فورًا (بدون ضغط) · أو جرّب أوضاع الضغط بالأعلى'
+        : 'Move your cursor left & right to compare instantly (no click needed) · Switch presets above';
 
       document.getElementById('teleOrigLabel').textContent = isAr ? 'الحجم الأصلي' : 'Original Size';
       document.getElementById('teleOrigVal').innerHTML =
@@ -2607,6 +2607,7 @@
     });
 
     const stage = document.getElementById('studioStage');
+    let isHoveringStage = false;
     function updateFromClientX(clientX) {
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
@@ -2615,21 +2616,34 @@
     }
 
     if (stage) {
+      stage.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') {
+          isHoveringStage = true;
+          updateFromClientX(e.clientX);
+        }
+      });
+      stage.addEventListener('pointerleave', () => {
+        isHoveringStage = false;
+        isDragging = false;
+      });
       stage.addEventListener('pointerdown', (e) => {
         isDragging = true;
-        autoSweep = false;
-        renderStudioUI();
         stage.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       });
-      stage.addEventListener('pointermove', (e) => { if (isDragging) updateFromClientX(e.clientX); });
+      stage.addEventListener('pointermove', (e) => {
+        if (isDragging || e.pointerType !== 'touch') {
+          if (e.pointerType !== 'touch') isHoveringStage = true;
+          updateFromClientX(e.clientX);
+        }
+      });
       stage.addEventListener('pointerup', () => { isDragging = false; });
-      stage.addEventListener('pointercancel', () => { isDragging = false; });
+      stage.addEventListener('pointercancel', () => { isDragging = false; isHoveringStage = false; });
     }
 
     let sweepStart = performance.now();
     function tickSweep(now) {
-      if (autoSweep && !isDragging) {
+      if (autoSweep && !isDragging && !isHoveringStage) {
         setSplit(50 + Math.sin(((now - sweepStart) / 1000) * 1.05) * 30);
       }
       requestAnimationFrame(tickSweep);
