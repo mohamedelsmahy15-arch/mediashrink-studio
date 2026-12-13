@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MediaShrink Studio — Smart Local Photo &amp; Video Compression | Mohamed El-Samahy | SMH</title>
   <meta name="description" content="MediaShrink Studio — Free Windows 10/11 (64-bit) desktop app to compress photos and videos locally offline with live before/after preview and HTML/CSV reports." />
+  <link rel="canonical" href="https://mohamedelsmahy15-arch.github.io/mediashrink-studio/" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohamedelsmahy15-arch.github.io/mediashrink-studio/" />
   <meta property="og:title" content="MediaShrink Studio — Smart Local Photo &amp; Video Compression" />
   <meta property="og:description" content="Free offline Windows 10/11 desktop app to compress photos and videos locally while keeping originals untouched." />
-  <meta property="og:image" content="./assets/hero-banner.webp" />
+  <meta property="og:image" content="https://mohamedelsmahy15-arch.github.io/mediashrink-studio/assets/hero-banner.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mohamedelsmahy15-arch.github.io/mediashrink-studio/assets/hero-banner.webp" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -57,15 +60,11 @@
       overflow-x: clip;
       max-width: 100%;
       -webkit-font-smoothing: antialiased;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: default;
     }
 
-    .hash-code, .faq-a {
-      user-select: text;
-      -webkit-user-select: text;
-      cursor: text;
+    .btn, .studio-pill, .prism-divider, .visual-steps-track, .smh-srv {
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     /* Interactive mouse-following 3D ambient aura */
@@ -293,24 +292,24 @@
       border-radius: 999px;
       text-decoration: none;
       font-size: 12.5px;
-      font-weight: 800;
-      color: #042f2e;
-      background: linear-gradient(135deg, #34d399, #38bdf8);
-      box-shadow: 0 8px 22px -8px rgba(52, 211, 153, 0.68);
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.36);
       white-space: nowrap;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
     .nav-deal-btn::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(56, 189, 248, 0.22) 50%, transparent 75%);
       transform: translateX(-120%);
       transition: transform 0.55s ease;
     }
-    .nav-deal-btn:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.08); box-shadow: 0 14px 30px -6px rgba(52, 211, 153, 0.85), 0 0 0 3px rgba(56, 189, 248, 0.28); }
+    .nav-deal-btn:hover { transform: translateY(-1px); color: #ffffff; border-color: rgba(52, 211, 153, 0.72); background: rgba(15, 32, 54, 0.94); }
     .nav-deal-btn:hover::after { transform: translateX(120%); }
-    .nav-deal-dot { width: 7px; height: 7px; border-radius: 999px; background: #064e3b; animation: pulseDot 1.8s ease-in-out infinite; }
+    .nav-deal-dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; animation: pulseDot 1.8s ease-in-out infinite; }
     @media (max-width: 639px) {
       #navGithub { display: none; }
       .nav-actions .btn-ghost { padding: 6px 10px; min-height: 36px; font-size: 12.5px; }
@@ -2128,7 +2127,7 @@
               <span id="downloadSetupLabel">Download for Windows (Setup EXE)</span>
             </a>
           </div>
-          <div class="dl-subnote" id="setupSubnote">Recommended: normal 1-click installer with Desktop shortcut &amp; auto-updates.</div>
+          <div class="dl-subnote" id="setupSubnote">Standard Windows installer wizard (Next → Install → Finish) with Desktop shortcut.</div>
           <div class="dl-meta-tag" id="setupMetaTag">v1.0.0 · Windows 10/11 (64-bit) · Free</div>
         </div>
 
@@ -2321,8 +2320,8 @@
               </div>
               <span class="card-badge" id="p2Badge">E-Commerce &amp; Web</span>
             </div>
-            <p id="p2Desc">Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.</p>
-            <div class="preset-hover-greet" id="p2Greet">🌐 Ready: Responsive widths + HTML snippet</div>
+            <p id="p2Desc">Optimizes photos to WebP for fast web delivery and provides a ready-to-paste &lt;picture&gt; HTML snippet.</p>
+            <div class="preset-hover-greet" id="p2Greet">🌐 Ready: WebP optimization + &lt;picture&gt; snippet</div>
           </article>
           <article class="card preset-card">
             <div class="preset-head">
@@ -2377,8 +2376,8 @@
               <div class="mini-cmp-layer" id="miniBeforeLayer" style="clip-path: inset(0 50% 0 0);">
                 <img id="miniBeforeImg" src="./assets/demo-lake-orig.jpg" alt="Original preview" loading="lazy" />
               </div>
-              <span class="mini-cmp-pill orig" id="miniOrigPill">1,077 KB</span>
-              <span class="mini-cmp-pill opt" id="miniOptPill">226 KB (-79%)</span>
+              <span class="mini-cmp-pill orig" id="miniOrigPill">435 KB</span>
+              <span class="mini-cmp-pill opt" id="miniOptPill">226 KB (-48%)</span>
               <div class="mini-cmp-divider" id="miniDivider" style="left: 50%;">
                 <div class="mini-cmp-handle" aria-hidden="true">◀ ▶</div>
               </div>
@@ -2617,7 +2616,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA3" hidden>
-              Setup EXE installs the app normally on Windows with a Desktop shortcut and auto-updates. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.
+              Setup EXE installs the app normally on Windows (Next → Install → Finish) with a Desktop shortcut. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.
             </div>
           </div>
 
@@ -2889,7 +2888,7 @@
         hookChip2: '🛡️ ملفاتك الأصلية تبقى سليمة',
         hookChip3: '⚡ تجربة حقيقية: 92 ملفاً (<bdi dir="ltr">8,221.7 MB → 417.9 MB</bdi> · 94.9%)',
         setupBtn: 'حمّل الآن لويندوز (Setup EXE)',
-        setupSubnote: 'الأسهل لمعظم المستخدمين: تثبيت عادي بضغطة واحدة مع أيقونة سطح المكتب والتحديثات التلقائية.',
+        setupSubnote: 'الأسهل لمعظم المستخدمين: معالج تثبيت قياسي لويندوز (Next ← Install ← Finish) مع أيقونة على سطح المكتب.',
         setupMetaTag: 'v1.0.0 · Windows 10/11 (64-bit) · مجاني بالكامل',
         zipBtn: 'نسخة محمولة (Portable ZIP)',
         zipSubnote: 'بدون تثبيت: فك الضغط في أي مجلد أو فلاشة وشغّل البرنامج فوراً.',
@@ -2919,8 +2918,8 @@
         p1Desc: 'يفحص كل صورة ويختار الصيغة والجودة الأنسب تلقائيًا مع شرح السبب.',
         p1Greet: '✨ جاهز: يفحص تلقائياً ويختار أنسب جودة',
         p2Badge: 'للمتاجر والويب', p2Title: 'Website Ready',
-        p2Desc: 'ينتج WebP/AVIF بأحجام Responsive متعددة مع مقتطف HTML جاهز.',
-        p2Greet: '🌐 جاهز: مقاسات للموقع + كود HTML جاهز',
+        p2Desc: 'يحسّن الصور لصيغة WebP لتسريع الموقع ويوفر كود <picture> HTML جاهزاً للنسخ.',
+        p2Greet: '🌐 جاهز: WebP سريع + كود HTML للنسخ',
         p3Badge: 'حفظ الجودة القصوى', p3Title: 'Best Quality Safe',
         p3Desc: 'تقليل ذكي للحجم مع الحفاظ البصري التام أو إبقاء الأصل عند انعدام الفائدة.',
         p3Greet: '🛡️ جاهز: حماية بصرية كاملة دون فقدان تفاصيل',
@@ -2945,7 +2944,7 @@
         w2Badge: 'الطلاب والمذاكرة', w2Title: 'محاضرات وكورسات بمساحة صغيرة',
         w2Desc: 'حوّل جيجابايتس الشروحات والفيديوهات الدراسية إلى ملفات خفيفة محلياً في دقائق بدون إنترنت.',
         w3Badge: 'المتاجر والمصممون', w3Title: 'صور منتجات خفيفة وسريعة',
-        w3Desc: 'جهّز صور متجرك بصيغ WebP و AVIF ومقاسات متعددة مع كود HTML جاهز للموقع.',
+        w3Desc: 'جهّز صور متجرك بصيغة WebP الخفيفة مع كود <picture> HTML جاهز للموقع.',
         w4Badge: 'صنّاع المحتوى', w4Title: 'مقاطع 4K خفيفة وجاهزة للنشر',
         w4Desc: 'قلّص تسجيلات الشاشة والمقاطع الضخمة إلى MP4 خفيف مع إبقاء ملفاتك الأصلية سليمة 100%.',
         faqHeading: 'أسئلة شائعة',
@@ -2954,7 +2953,7 @@
         faqQ2: 'هل يعمل بدون إنترنت؟',
         faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة.',
         faqQ3: 'ما الفرق بين Setup EXE و النسخة المحمولة Portable ZIP؟',
-        faqA3: 'Setup EXE يثبت البرنامج على ويندوز ويضع أيقونة على سطح المكتب مع دعم التحديثات التلقائية. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
+        faqA3: 'Setup EXE يثبت البرنامج على ويندوز عبر معالج التثبيت القياسي ويضع أيقونة على سطح المكتب. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
         faqQ4: 'لماذا يظهر تحذير ويندوز SmartScreen؟',
         faqA4: 'لأن النسخة المجانية غير موقّعة رقمياً بشهادة مدفوعة حالياً. حمّل الملف من الرابط الرسمي هنا فقط، واضغط More info ثم Run anyway في المرة الأولى فقط.',
         mobileNoticeText: '📱 أنت تتصفح من هاتف — برنامج MediaShrink Studio يعمل على أجهزة Windows 10/11 (64-bit). انسخ الرابط أو احفظه على واتساب لفتحه على الكمبيوتر:',
@@ -2998,7 +2997,7 @@
         hookChip2: '🛡️ Originals Untouched',
         hookChip3: '⚡ Real Test: 92 files (8,221.7 MB → 417.9 MB · 94.9%)',
         setupBtn: 'Download for Windows (Setup EXE)',
-        setupSubnote: 'Recommended: normal 1-click installer with Desktop shortcut & auto-updates.',
+        setupSubnote: 'Recommended: Standard Windows installer wizard (Next → Install → Finish) with Desktop shortcut.',
         setupMetaTag: 'v1.0.0 · Windows 10/11 (64-bit) · Free',
         zipBtn: 'Portable Archive (ZIP)',
         zipSubnote: 'No installation needed: unzip anywhere (or on USB) and run directly.',
@@ -3028,8 +3027,8 @@
         p1Desc: 'Inspects each image, picks the best format & quality, and explains why.',
         p1Greet: '✨ Ready: AI picks WebP/AVIF & best quality',
         p2Badge: 'E-Commerce & Web', p2Title: 'Website Ready',
-        p2Desc: 'Generates WebP/AVIF, responsive widths, and ready-to-paste HTML snippets.',
-        p2Greet: '🌐 Ready: Responsive widths + HTML snippet',
+        p2Desc: 'Optimizes photos to WebP for fast web delivery and provides a ready-to-paste <picture> HTML snippet.',
+        p2Greet: '🌐 Ready: Fast WebP + HTML snippet',
         p3Badge: 'Best Quality', p3Title: 'Best Quality Safe',
         p3Desc: 'Maximizes visual fidelity and automatically keeps the original if gain is negligible.',
         p3Greet: '🛡️ Ready: Zero visible loss · Safe guardrails',
@@ -3054,7 +3053,7 @@
         w2Badge: 'Students & Learners', w2Title: 'Lectures & Courses in Small Size',
         w2Desc: 'Compress gigabytes of recorded lectures and study videos locally into compact files in minutes.',
         w3Badge: 'Stores & Designers', w3Title: 'Fast WebP/AVIF Product Photos',
-        w3Desc: 'Prepare lightweight product catalogs and responsive images with HTML snippets ready for your store.',
+        w3Desc: 'Prepare lightweight product catalogs in WebP with ready-to-paste <picture> HTML snippets for your store.',
         w4Badge: 'Creators & Editors', w4Title: '4K Clips Ready to Share',
         w4Desc: 'Turn bulky screen recordings and raw clips into light, crisp MP4s while keeping originals 100% untouched.',
         faqHeading: 'Frequently Asked Questions',
@@ -3063,7 +3062,7 @@
         faqQ2: 'Does it work offline without internet?',
         faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.',
         faqQ3: 'What is the difference between Setup EXE and Portable ZIP?',
-        faqA3: 'Setup EXE installs MediaShrink Studio on Windows with Desktop shortcuts and auto-updates. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.',
+        faqA3: 'Setup EXE installs MediaShrink Studio on Windows via a standard setup wizard with Desktop shortcuts. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.',
         faqQ4: 'Why does Windows SmartScreen warning appear?',
         faqA4: 'Because this free independent version is unsigned. Download only from this official link, verify the SHA256 hash above, and click More info → Run anyway on first run.',
         mobileNoticeText: '📱 You are browsing from a phone — MediaShrink Studio runs on Windows 10/11 (64-bit) PCs. Copy or save this link to open on your computer:',
@@ -3367,9 +3366,9 @@
       if (!stage || !beforeLayer || !divider) return;
 
       const PAIRS = [
-        { orig: './assets/demo-lake-orig.jpg', opt: './assets/demo-lake-opt.webp', origTxt: '1,077 KB', optTxt: '226 KB (-79%)' },
-        { orig: './assets/demo-product-orig.jpg', opt: './assets/demo-product-opt.webp', origTxt: '754 KB', optTxt: '112 KB (-85%)' },
-        { orig: './assets/demo-vase-orig.jpg', opt: './assets/demo-vase-opt.webp', origTxt: '601 KB', optTxt: '98 KB (-84%)' },
+        { orig: './assets/demo-lake-orig.jpg', opt: './assets/demo-lake-opt.webp', origTxt: '435 KB', optTxt: '226 KB (-48%)' },
+        { orig: './assets/demo-product-orig.jpg', opt: './assets/demo-product-opt.webp', origTxt: '254 KB', optTxt: '93 KB (-63%)' },
+        { orig: './assets/demo-vase-orig.jpg', opt: './assets/demo-vase-opt.webp', origTxt: '148 KB', optTxt: '35 KB (-76%)' },
       ];
       let pairIdx = 0;
       let pointerActive = false;
@@ -3620,7 +3619,7 @@
         optSrc: './assets/demo-lake-opt.webp',
         origVal: 8221.7,
         unit: 'MB',
-        origFmt: '92 Files Batch',
+        origFmt: '92 Files Batch (Sample Preview)',
         origLoadSec: 1840,
         modes: {
           smart:    { outVal: 417.9, fmt: 'WebP/AVIF/MP4', ssim: '99.2%' },
@@ -3662,7 +3661,7 @@
         optSrc: './assets/demo-video-opt.mp4',
         origVal: 1553.9,
         unit: 'MB',
-        origFmt: 'MP4 · 1080p',
+        origFmt: '1.55 GB 4K Clip Test (Preview Loop)',
         origLoadSec: 345,
         modes: {
           smart:    { outVal: 32.6, fmt: 'MP4 x264', ssim: '99.1%' },
