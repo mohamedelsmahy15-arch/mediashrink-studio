@@ -2038,6 +2038,49 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+    .footer-legal { margin-top: 8px; font-size: 12.5px; }
+    .footer-link-btn { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+    .footer-link-btn:hover { text-decoration: underline; }
+
+    /* v1.0.1 Consent banner + privacy notice */
+    .consent-bar {
+      position: fixed; inset-inline: 12px; bottom: 12px; z-index: 9999;
+      max-width: 760px; margin-inline: auto;
+      display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(6, 11, 24, 0.97); border: 1px solid var(--border-bright);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); color: var(--muted); font-size: 13.5px;
+    }
+    .consent-bar[hidden], .privacy-modal[hidden] { display: none; }
+    .consent-bar p { margin: 0; flex: 1 1 320px; line-height: 1.6; }
+    .consent-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .consent-btn {
+      border: 1px solid var(--accent); background: var(--accent); color: #04111f;
+      font: inherit; font-weight: 700; padding: 7px 16px; border-radius: 10px; cursor: pointer;
+    }
+    .consent-btn.ghost { background: transparent; color: var(--text, #e2e8f0); border-color: var(--border-bright); }
+    .consent-more { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+    .privacy-modal {
+      position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(2, 6, 16, 0.78);
+    }
+    .privacy-card {
+      position: relative; width: min(640px, 100%); max-height: 85vh; overflow: auto;
+      padding: 22px 22px 18px; border-radius: 16px; background: #060b18;
+      border: 1px solid var(--border-bright); color: var(--muted); font-size: 14px; line-height: 1.75;
+    }
+    .privacy-card h2 { margin: 0 0 10px; font-size: 20px; color: var(--text, #f1f5f9); }
+    .privacy-card h3 { margin: 14px 0 4px; font-size: 15px; color: #7dd3fc; }
+    .privacy-card ul { margin: 0; padding-inline-start: 20px; }
+    .privacy-card a { color: var(--accent); }
+    @media (max-width: 640px) {
+      .consent-bar { padding: 10px 12px; font-size: 12.5px; gap: 8px; }
+      .consent-bar p { flex-basis: 100%; line-height: 1.5; }
+    }
+    .privacy-close {
+      position: absolute; top: 10px; inset-inline-end: 12px; background: none; border: 0;
+      color: var(--muted); font-size: 24px; cursor: pointer; line-height: 1;
+    }
 
     .reveal {
       opacity: 1;
@@ -2096,7 +2139,7 @@
   <main>
     <!-- 1. Hero & Direct Downloads + Offline Hook + Collapsible SHA256 + Visual SmartScreen/Install Guide -->
     <section class="hero container">
-      <div id="heroBadge" class="badge">🔥 Real Batch: 8.2 GB → 417.9 MB in Minutes · 0 MB Internet Used</div>
+      <div id="heroBadge" class="badge">🔥 Real Batch: 8.2 GB → 417.9 MB in Minutes · 0 MB Uploaded</div>
       <h1 id="heroTitle">Shrink Any Gigabytes to Compact MBs<br /><span class="hero-accent">100% Offline · No Upload Wait</span></h1>
       <p id="heroLead" class="lead">
         Stop wasting data uploading 1 GB videos and waiting for online sites — compress heavy photos &amp; 4K clips on your PC in minutes, with originals untouched.
@@ -2168,14 +2211,14 @@
           </p>
           <div class="hash-grid">
             <div>
-              <div class="hash-label">Setup EXE (MediaShrink-Setup-1.0.0.exe)</div>
+              <div class="hash-label" id="setupHashLabel">Setup EXE (MediaShrink-Setup-1.0.0.exe)</div>
               <div class="hash-row">
                 <code class="hash-code" id="setupHashText" dir="ltr">SHA256: 3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a</code>
                 <button type="button" class="copy-btn" data-copy-target="setupHashText" id="copySetupHashBtn" aria-label="Copy Setup EXE SHA256">Copy</button>
               </div>
             </div>
             <div>
-              <div class="hash-label">Portable ZIP (MediaShrink-Portable-1.0.0.zip)</div>
+              <div class="hash-label" id="zipHashLabel">Portable ZIP (MediaShrink-Portable-1.0.0.zip)</div>
               <div class="hash-row">
                 <code class="hash-code" id="zipHashText" dir="ltr">SHA256: ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c</code>
                 <button type="button" class="copy-btn" data-copy-target="zipHashText" id="copyZipHashBtn" aria-label="Copy Portable ZIP SHA256">Copy</button>
@@ -2605,7 +2648,7 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-a" id="faqA2" hidden>
-              Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.
+              Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud. The only time the app uses the internet is a small check for new versions on GitHub, which never includes your files.
             </div>
           </div>
 
@@ -2816,7 +2859,31 @@
       <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/releases" target="_blank" rel="noopener">All Releases</a> ·
       <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio" target="_blank" rel="noopener">GitHub Source</a>
     </div>
+    <div class="container footer-legal">
+      <button type="button" class="footer-link-btn" id="openPrivacyBtn">Privacy</button> ·
+      <button type="button" class="footer-link-btn" id="cookieSettingsBtn">Cookie settings</button> ·
+      <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener" id="noticesLink">Open-source licenses</a>
+    </div>
   </footer>
+
+  <!-- Privacy notice (v1.0.1) -->
+  <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+    <div class="privacy-card">
+      <button type="button" class="privacy-close" id="privacyCloseBtn" aria-label="Close">×</button>
+      <h2 id="privacyTitle">Privacy</h2>
+      <div id="privacyBody"></div>
+    </div>
+  </div>
+
+  <!-- Analytics consent banner (v1.0.1): nothing is loaded until the visitor accepts -->
+  <div class="consent-bar" id="consentBar" role="region" aria-label="Cookie consent" hidden>
+    <p id="consentText">We use Google Analytics and Microsoft Clarity to understand how visitors use this page. They load only if you accept.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn ghost" id="consentRejectBtn">Decline</button>
+      <button type="button" class="consent-btn" id="consentAcceptBtn">Accept</button>
+      <button type="button" class="consent-more" id="consentMoreBtn">Privacy details</button>
+    </div>
+  </div>
 
   <script>
     // Analytics Setup (paste your real GA4 & Microsoft Clarity IDs to activate live tracking!)
@@ -2832,7 +2899,18 @@
       } catch {}
     }
 
-    (function initAnalytics() {
+    // v1.0.1: analytics load ONLY after explicit consent (stored locally, changeable via "Cookie settings").
+    const CONSENT_KEY = 'mediashrink_analytics_consent_v1';
+    function readConsent() {
+      try { return localStorage.getItem(CONSENT_KEY); } catch { return null; }
+    }
+    function writeConsent(value) {
+      try { localStorage.setItem(CONSENT_KEY, value); } catch {}
+    }
+    let analyticsLoaded = false;
+    function loadAnalytics() {
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
       if (ANALYTICS_CONFIG.ga4Id) {
         const s = document.createElement('script');
         s.async = true;
@@ -2850,6 +2928,10 @@
           y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, 'clarity', 'script', ANALYTICS_CONFIG.clarityId);
       }
+    }
+
+    (function initAnalytics() {
+      if (readConsent() === 'granted') loadAnalytics();
       const bindClick = (id, ev) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => trackEvent(ev));
@@ -2861,7 +2943,46 @@
       bindClick('smhTiktokBtn', 'contact_smh_tiktok');
     })();
 
-    // Official v1.0.0 Release SHA256 Digests from GitHub Releases
+    // v1.0.1: consent banner + privacy dialog wiring
+    (function initConsentUI() {
+      const bar = document.getElementById('consentBar');
+      const modal = document.getElementById('privacyModal');
+      const showBar = () => { if (bar) bar.hidden = false; };
+      const hideBar = () => { if (bar) bar.hidden = true; };
+      let lastFocus = null;
+      const openPrivacy = () => {
+        if (!modal) return;
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        const closeBtn = document.getElementById('privacyCloseBtn');
+        if (closeBtn) closeBtn.focus();
+      };
+      const closePrivacy = () => {
+        if (!modal) return;
+        modal.hidden = true;
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      };
+      if (readConsent() === null) showBar();
+      const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      on('consentAcceptBtn', () => { writeConsent('granted'); hideBar(); loadAnalytics(); });
+      on('consentRejectBtn', () => {
+        const wasLoaded = analyticsLoaded;
+        writeConsent('denied');
+        hideBar();
+        if (wasLoaded) window.location.reload(); // fully unload trackers that were already running
+      });
+      on('consentMoreBtn', openPrivacy);
+      on('openPrivacyBtn', openPrivacy);
+      on('cookieSettingsBtn', showBar);
+      on('privacyCloseBtn', closePrivacy);
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closePrivacy(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.hidden) closePrivacy(); });
+    })();
+
+    // Official v1.0.0 Release SHA256 Digests from GitHub Releases.
+    // v1.0.1: when a newer release is detected, hashes are taken from GitHub's asset digests
+    // (or hidden with a link to the release page) so they never mismatch the linked files.
+    const SHA256_TAG = 'v1.0.0';
     const SHA256_VALUES = {
       setup: '3805b2eee0196204008765269f6c4595747367340be25d844b7163e3b351c87a',
       zip: 'ddd7345a5d88b2cb0c0759842742fb8bc5719ab0ece0ae9d4654a531447a064c',
@@ -2880,7 +3001,7 @@
         navDealLabel: '💼 اطلب مشروعك · SMH',
         copyLabel: 'نسخ',
         copiedLabel: 'تم النسخ',
-        heroBadge: '🔥 تجربة حقيقية: 8.2 جيجا ← 417.9 ميجا في دقائق · 0 ميجا نت مستهلكة',
+        heroBadge: '🔥 تجربة حقيقية: 8.2 جيجا ← 417.9 ميجا في دقائق · 0 ميجا اترفعت للنت',
         heroTitle: 'حوّل أي جيجابايتس ضخمة إلى ميجابايتس خفيفة<br/><span class="hero-accent">100% بدون إنترنت ولا انتظار الرفع</span>',
         heroLead: 'تخلّص من عُقدة رفع الفيديوهات الضخمة واستهلاك الباقة والانتظار الممل — اضغط صورك وفيديوهات 4K محلياً على جهازك في دقائق مع إبقاء الأصل سليماً.',
         hookChip1: '🔒 100% بدون إنترنت — لا رفع للسحابة',
@@ -2950,7 +3071,7 @@
         faqQ1: 'هل ملفاتي الأصلية تتغير؟',
         faqA1: 'لا، ملفاتك الأصلية تبقى سليمة كما هي. تُحفظ النسخ المضغوطة في مجلد منفصل تماماً.',
         faqQ2: 'هل يعمل بدون إنترنت؟',
-        faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة.',
+        faqA2: 'نعم. جميع عمليات ضغط الصور والفيديو تتم محلياً 100% على جهازك دون رفع أي ملف للسحابة. الاستخدام الوحيد للإنترنت هو فحص صغير لوجود إصدار جديد على GitHub، ولا يتضمن أي ملف من ملفاتك.',
         faqQ3: 'ما الفرق بين Setup EXE و النسخة المحمولة Portable ZIP؟',
         faqA3: 'Setup EXE يثبت البرنامج على ويندوز عبر معالج التثبيت القياسي ويضع أيقونة على سطح المكتب. أما النسخة المحمولة Portable ZIP فهي ملف مضغوط تفك ضغطه في أي مجلد أو فلاشة وتفتحه فوراً بدون تثبيت.',
         faqQ4: 'لماذا يظهر تحذير ويندوز SmartScreen؟',
@@ -2989,7 +3110,7 @@
         navDealLabel: '💼 Build With SMH',
         copyLabel: 'Copy',
         copiedLabel: 'Copied',
-        heroBadge: '🔥 Real Batch: 8.2 GB → 417.9 MB in Minutes · 0 MB Internet Used',
+        heroBadge: '🔥 Real Batch: 8.2 GB → 417.9 MB in Minutes · 0 MB Uploaded',
         heroTitle: 'Shrink Any Gigabytes to Compact MBs<br/><span class="hero-accent">100% Offline · No Upload Wait</span>',
         heroLead: 'Stop wasting data uploading 1 GB videos and waiting for online sites — compress heavy photos & 4K clips on your PC in minutes, with originals untouched.',
         hookChip1: '🔒 100% Offline — Zero Upload',
@@ -3059,7 +3180,7 @@
         faqQ1: 'Do my original files change?',
         faqA1: 'No, your original files stay untouched. Compressed files are saved in a separate folder.',
         faqQ2: 'Does it work offline without internet?',
-        faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud.',
+        faqA2: 'Yes. All image and video processing runs 100% locally on your Windows PC without uploading any files to the cloud. The only time the app uses the internet is a small check for new versions on GitHub, which never includes your files.',
         faqQ3: 'What is the difference between Setup EXE and Portable ZIP?',
         faqA3: 'Setup EXE installs MediaShrink Studio on Windows via a standard setup wizard with Desktop shortcuts. Portable ZIP is a zip folder you extract and run directly without installing — great for USB drives or work PCs.',
         faqQ4: 'Why does Windows SmartScreen warning appear?',
@@ -3094,8 +3215,63 @@
 
     let activeLang = 'en';
     let currentTag = 'v1.0.0';
+    let lastReleaseData = null; // v1.0.1: latest GitHub release info (links + digests)
     let activeHoloKey = null;
     let holoPinned = false;
+
+    // v1.0.1: Privacy notice + consent banner copy (AR/EN)
+    function privacyCopy(lang) {
+      const COPY_PRIVACY = {
+        en: {
+          consentText: 'We use Google Analytics and Microsoft Clarity to understand how visitors use this page (visits, clicks, scrolling). They load only if you accept. The MediaShrink Studio app itself never uploads your files.',
+          accept: 'Accept', reject: 'Decline', more: 'Privacy details',
+          footerPrivacy: 'Privacy', footerCookies: 'Cookie settings', footerNotices: 'Open-source licenses',
+          title: 'Privacy',
+          body: '<h3>The MediaShrink Studio app</h3><ul>'
+            + '<li>Your photos and videos are processed only on your PC. They are never uploaded anywhere.</li>'
+            + '<li>No account, no ads, no usage tracking inside the app.</li>'
+            + '<li>The app uses the internet only to check GitHub for a newer version. That request contains the app version and normal connection data (such as your IP address), never your files.</li></ul>'
+            + '<h3>This web page</h3><ul>'
+            + '<li>Hosted on GitHub Pages; GitHub may log visitor IP addresses for security (see the GitHub Privacy Statement).</li>'
+            + '<li>Fonts load from Google Fonts, and the page asks the GitHub API for the latest release links. A small cache of that, and your cookie choice, are saved in your browser only.</li>'
+            + '<li><strong>Only if you accept:</strong> Google Analytics (page views, download clicks) and Microsoft Clarity (clicks, scrolling and anonymised session replays) are loaded. That data is processed by Google and Microsoft under their own privacy policies.</li>'
+            + '<li>You can change your choice at any time from “Cookie settings” at the bottom of the page.</li></ul>'
+            + '<h3>Contact</h3><p>Questions or requests: open an issue at <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>',
+        },
+        ar: {
+          consentText: 'نستخدم Google Analytics و Microsoft Clarity لفهم طريقة استخدام الزوار لهذه الصفحة (الزيارات والنقرات والتمرير). لا يتم تحميلهما إلا بعد موافقتك. برنامج MediaShrink Studio نفسه لا يرفع أي ملف من ملفاتك.',
+          accept: 'موافق', reject: 'رفض', more: 'تفاصيل الخصوصية',
+          footerPrivacy: 'الخصوصية', footerCookies: 'إعدادات ملفات تعريف الارتباط', footerNotices: 'تراخيص المكوّنات مفتوحة المصدر',
+          title: 'الخصوصية',
+          body: '<h3>برنامج MediaShrink Studio</h3><ul>'
+            + '<li>صورك وفيديوهاتك تتم معالجتها على جهازك فقط، ولا يتم رفعها لأي مكان.</li>'
+            + '<li>لا حساب، لا إعلانات، ولا تتبع للاستخدام داخل البرنامج.</li>'
+            + '<li>البرنامج يستخدم الإنترنت فقط للتحقق من وجود إصدار أحدث على GitHub. هذا الطلب يحتوي على رقم إصدار البرنامج وبيانات الاتصال العادية (مثل عنوان IP)، ولا يحتوي أبداً على ملفاتك.</li></ul>'
+            + '<h3>هذه الصفحة</h3><ul>'
+            + '<li>مستضافة على GitHub Pages، وقد يسجّل GitHub عناوين IP للزوار لأغراض الأمان (راجع سياسة خصوصية GitHub).</li>'
+            + '<li>الخطوط يتم تحميلها من Google Fonts، والصفحة تسأل GitHub API عن روابط أحدث إصدار. يتم حفظ نسخة صغيرة من ذلك واختيارك للكوكيز في متصفحك فقط.</li>'
+            + '<li><strong>فقط إذا وافقت:</strong> يتم تحميل Google Analytics (المشاهدات ونقرات التحميل) و Microsoft Clarity (النقرات والتمرير وتسجيلات جلسات مجهّلة الهوية). تتم معالجة هذه البيانات لدى Google و Microsoft وفق سياسات الخصوصية الخاصة بهما.</li>'
+            + '<li>يمكنك تغيير اختيارك في أي وقت من «إعدادات ملفات تعريف الارتباط» أسفل الصفحة.</li></ul>'
+            + '<h3>التواصل</h3><p>لأي سؤال أو طلب: افتح Issue على <a href="https://github.com/mohamedelsmahy15-arch/mediashrink-studio/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>',
+        },
+      };
+      return COPY_PRIVACY[lang] || COPY_PRIVACY.en;
+    }
+
+    function renderPrivacyLang(lang) {
+      const p = privacyCopy(lang);
+      const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      set('consentText', p.consentText);
+      set('consentAcceptBtn', p.accept);
+      set('consentRejectBtn', p.reject);
+      set('consentMoreBtn', p.more);
+      set('openPrivacyBtn', p.footerPrivacy);
+      set('cookieSettingsBtn', p.footerCookies);
+      set('noticesLink', p.footerNotices);
+      set('privacyTitle', p.title);
+      const body = document.getElementById('privacyBody');
+      if (body) body.innerHTML = p.body;
+    }
 
     function renderLang(lang) {
       activeLang = lang;
@@ -3243,6 +3419,8 @@
       if (typeof renderStudioUI === 'function') renderStudioUI();
       if (typeof refreshHoloLang === 'function') refreshHoloLang();
       if (typeof refreshNavProcessPill === 'function') refreshNavProcessPill();
+      if (lastReleaseData) applyReleaseHashes(lastReleaseData);
+      renderPrivacyLang(lang);
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
@@ -3868,9 +4046,30 @@
     requestAnimationFrame(tickSweep);
 
     // Release URL sync (keeps exact MediaShrink-Setup-1.0.0.exe / Portable ZIP links)
-    const CACHE_KEY = 'mediashrink_latest_release_v1';
+    const CACHE_KEY = 'mediashrink_latest_release_v2';
+    function applyReleaseHashes(data) {
+      if (!data || !data.tag || data.tag === SHA256_TAG) return;
+      const isAr = activeLang === 'ar';
+      const setupName = data.setupName || 'Setup EXE';
+      const zipName = data.zipName || 'Portable ZIP';
+      const clean = (d) => (typeof d === 'string' && /^sha256:[0-9a-f]{64}$/i.test(d) ? d.slice(7).toLowerCase() : '');
+      const setupHash = clean(data.setupDigest);
+      const zipHash = clean(data.zipDigest);
+      const fallback = isAr ? 'راجع صفحة الإصدار على GitHub لبصمة هذا الإصدار' : 'See this version on the GitHub release page';
+      const setT2 = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setT2('setupHashLabel', 'Setup EXE (' + setupName + ')');
+      setT2('zipHashLabel', 'Portable ZIP (' + zipName + ')');
+      setT2('setupHashText', setupHash ? 'SHA256: ' + setupHash : fallback);
+      setT2('zipHashText', zipHash ? 'SHA256: ' + zipHash : fallback);
+      if (data.setupName) setT2('certutilCmd', 'certutil -hashfile ' + data.setupName + ' SHA256');
+      const metaTag = document.getElementById('setupMetaTag');
+      if (metaTag) metaTag.textContent = metaTag.textContent.replace(SHA256_TAG, data.tag);
+    }
+
     function applyReleaseData(data) {
       if (!data) return;
+      lastReleaseData = data;
+      applyReleaseHashes(data);
       if (data.tag) {
         currentTag = data.tag;
         const tagEl = document.getElementById('versionTag');
@@ -3906,6 +4105,8 @@
               setupName: setupAsset?.name || '',
               zipUrl: zipAsset?.browser_download_url || '',
               zipName: zipAsset?.name || '',
+              setupDigest: setupAsset?.digest || '',
+              zipDigest: zipAsset?.digest || '',
             };
             try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch {}
             applyReleaseData(payload);

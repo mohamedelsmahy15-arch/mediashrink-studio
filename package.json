@@ -1,9 +1,10 @@
 {
   "name": "mediashrink-studio",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local-first smart image and video optimizer for Windows",
   "author": "Mohamed El-Samahy",
+  "license": "MIT",
   "type": "module",
   "main": "dist-electron/electron/main.js",
   "scripts": {
@@ -22,7 +23,10 @@
     "test:s03": "tsx --test tests/s03.test.ts",
     "test:s04": "tsx --test tests/s04.test.ts",
     "test:s05": "tsx --test tests/s05-security.test.ts tests/s05-worker.test.ts",
-    "rebuild:electron": "electron-rebuild -f -w better-sqlite3"
+    "rebuild:electron": "electron-rebuild -f -w better-sqlite3",
+    "verify:release": "node scripts/verify-release-binaries.cjs",
+    "test:v101": "tsx --test tests/v101-ffprobe-fallback.test.ts tests/a02-2-gpu-detection.test.ts",
+    "dist:win": "npm run verify:release && npm run build && npx electron-builder --win --x64 --publish never"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",

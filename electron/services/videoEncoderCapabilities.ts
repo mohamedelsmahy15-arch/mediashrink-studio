@@ -6,6 +6,7 @@
  *   An encoder listed by FFmpeg or a GPU present in OS metadata does NOT prove
  *   FFmpeg can actually encode with it at runtime.
  *   Every candidate GPU encoder MUST pass a real synthetic encode + ffprobe check
+ *   (or, when ffprobe.exe is missing, an equivalent FFmpeg stream re-read check)
  *   before it is eligible for selection. CPU encoding remains the guaranteed fallback.
  */
 
@@ -206,6 +207,42 @@ export function sanitizeEncoderFailureReason(raw: string): string {
 }
 
 /**
+ * True when ffprobe could not be launched at all (binary missing / not on PATH),
+ * as opposed to ffprobe running and rejecting the file.
+ * v1.0.1 fix: release builds shipped ffmpeg.exe without ffprobe.exe, which silently
+ * disabled every GPU encoder on end-user PCs that have no FFmpeg installed.
+ */
+export function isSpawnNotFoundError(res: SpawnResult): boolean {
+  if (res.exitCode !== null || !res.error) return false;
+  return /ENOENT|not found|cannot find|is not recognized/i.test(res.error);
+}
+
+/**
+ * Parses the stream banner FFmpeg prints for `ffmpeg -i <file> -map 0:v:0 -f null -` (full decode).
+ * Used only as a fallback verifier when ffprobe is unavailable.
+ */
+export function parseFfmpegStreamBanner(stderr: string): {
+  codecName: string;
+  width: number;
+  height: number;
+  frames: number;
+} | null {
+  const videoLine = stderr.split(/\r?\n/).find((l) => /Stream #\d+:\d+.*Video:/.test(l));
+  if (!videoLine) return null;
+  const codecMatch = videoLine.match(/Video:\s*([A-Za-z0-9_]+)/);
+  const dimMatch = videoLine.match(/\b(\d{2,5})x(\d{2,5})\b/);
+  const frameMatches = [...stderr.matchAll(/frame=\s*(\d+)/g)];
+  const frames = frameMatches.length > 0 ? Number(frameMatches[frameMatches.length - 1][1]) : 0;
+  if (!codecMatch || !dimMatch) return null;
+  return {
+    codecName: codecMatch[1],
+    width: Number(dimMatch[1]),
+    height: Number(dimMatch[2]),
+    frames,
+  };
+}
+
+/**
  * Executes a real synthetic smoke test for a single GPU encoder and verifies
  * the output via ffprobe (valid stream, non-zero dimensions & duration).
  */
@@ -282,6 +319,35 @@ export async function smokeTestGpuEncoder(
       ],
       5000
     );
+
+    if (isSpawnNotFoundError(probeRes)) {
+      // ffprobe is not installed next to ffmpeg nor on PATH: verify the output with ffmpeg itself.
+      const verifyRes = await deps.runCommand(
+        ffmpegPath,
+        ['-hide_banner', '-i', testOut, '-map', '0:v:0', '-f', 'null', '-'],
+        5000
+      );
+      const info = verifyRes.exitCode === 0 ? parseFfmpegStreamBanner(verifyRes.stderr) : null;
+      if (!info || info.width <= 0 || info.height <= 0 || info.frames <= 0) {
+        return {
+          encoder,
+          listed: true,
+          smokeTested: true,
+          usable: false,
+          exitCode: encodeRes.exitCode,
+          probeVerified: false,
+          failureReason: 'ffprobe unavailable and FFmpeg fallback verification failed.',
+        };
+      }
+      return {
+        encoder,
+        listed: true,
+        smokeTested: true,
+        usable: true,
+        exitCode: 0,
+        probeVerified: true,
+      };
+    }
 
     if (probeRes.error || probeRes.exitCode !== 0) {
       return {

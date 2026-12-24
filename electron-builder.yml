@@ -16,10 +16,16 @@ files:
   - package.json
 
 extraResources:
+  # ffmpeg.exe AND ffprobe.exe (same build). Guarded by scripts/verify-release-binaries.cjs.
   - from: build-resources/bin
     to: bin
     filter:
       - "*.exe"
+  # GPL/LGPL texts + third-party notices that must accompany the bundled FFmpeg/libvips.
+  - from: build-resources/licenses
+    to: licenses
+  - from: LICENSE
+    to: licenses/LICENSE-MediaShrink.txt
 
 asar: true
 asarUnpack:
