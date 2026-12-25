@@ -117,6 +117,40 @@
   background-position: 0 0, 0 9px, 9px -9px, -9px 0;
 }
 
+/* Calm, non-distracting motion graphics for SMH Welcome Modal */
+@keyframes smhBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes smhModalEnter {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes smhEmblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes smhRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes smhHaloBreathe {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.8; transform: scale(1.04); }
+}
+@keyframes smhFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.smh-backdrop-enter { animation: smhBackdropFade 0.25s ease-out both; }
+.smh-modal-enter { animation: smhModalEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.smh-emblem-float { animation: smhEmblemFloat 6s ease-in-out infinite; }
+.smh-ring-spin { animation: smhRingSpin 28s linear infinite; }
+.smh-halo-breathe { animation: smhHaloBreathe 5.5s ease-in-out infinite; }
+.smh-stagger-1 { animation: smhFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.smh-stagger-2 { animation: smhFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+.smh-stagger-3 { animation: smhFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -16,6 +16,8 @@ test('v1.0.2: isAllowedExternalUrl permits only official SMH channels', () => {
   for (const url of SMH_ALLOWED_EXTERNAL_URLS) {
     assert.equal(isAllowedExternalUrl(url), true);
   }
+  assert.equal(isAllowedExternalUrl('https://wa.me/201024235205'), true);
+  assert.equal(isAllowedExternalUrl('https://wa.me/201211178381'), false);
   assert.equal(isAllowedExternalUrl('https://evil.example.com'), false);
   assert.equal(isAllowedExternalUrl('javascript:alert(1)'), false);
   assert.equal(isAllowedExternalUrl('file:///C:/Windows/win.ini'), false);

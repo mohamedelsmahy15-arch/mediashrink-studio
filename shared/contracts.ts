@@ -607,7 +607,7 @@ export interface MediaShrinkBridge {
 // ============================================================================
 
 export const SMH_ALLOWED_EXTERNAL_URLS: ReadonlySet<string> = new Set([
-  'https://wa.me/201211178381',
+  'https://wa.me/201024235205',
   'https://web.facebook.com/smh.tec?locale=ar_AR',
   'https://www.tiktok.com/@src.elsmahi',
 ]);

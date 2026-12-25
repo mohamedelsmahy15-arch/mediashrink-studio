@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ExternalLink, MessageCircle, Share2, Sparkles, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, MessageCircle, Share2, ShieldCheck, Sparkles, X } from 'lucide-react';
 import type { Locale } from '../types';
 import smhEmblemUrl from '../../src/assets/smh-brand-emblem.jpg';
 
@@ -14,9 +14,9 @@ interface SmhWelcomeModalProps {
 const SMH_LINKS = [
   {
     id: 'whatsapp',
-    url: 'https://wa.me/201211178381',
-    labelAr: 'تواصل واتساب',
-    labelEn: 'WhatsApp',
+    url: 'https://wa.me/201024235205',
+    labelAr: 'واتساب · 01024235205',
+    labelEn: 'WhatsApp · 01024235205',
     style:
       'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 hover:border-emerald-400/70',
     icon: <MessageCircle className="w-4 h-4 shrink-0" />,
@@ -62,13 +62,13 @@ export const SmhWelcomeModal: React.FC<SmhWelcomeModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 smh-backdrop-enter"
       role="dialog"
       aria-modal="true"
       aria-labelledby="smh-welcome-title"
       dir={isAr ? 'rtl' : 'ltr'}
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-amber-400/35 bg-gradient-to-b from-[#08152B] via-[#0B172A] to-[#060E1E] shadow-[0_24px_60px_-12px_rgba(2,6,23,0.92)] overflow-hidden">
+      <div className="w-full max-w-2xl rounded-2xl border border-amber-400/35 bg-gradient-to-b from-[#08152B] via-[#0B172A] to-[#060E1E] shadow-[0_24px_60px_-12px_rgba(2,6,23,0.92)] overflow-hidden smh-modal-enter">
         <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80">
           <div className="flex items-center gap-2 text-[12.5px] font-semibold text-amber-300">
             <Sparkles className="w-4 h-4 shrink-0" />
@@ -82,53 +82,71 @@ export const SmhWelcomeModal: React.FC<SmhWelcomeModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isAr ? 'إغلاق' : 'Close'}
-            className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-center">
+        <div className="p-6 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-6 items-center">
           <div className="flex justify-center">
-            <div className="w-44 h-44 rounded-full p-1 bg-gradient-to-br from-amber-300/60 via-amber-500/20 to-sky-400/40 shadow-[0_0_32px_-6px_rgba(219,164,52,0.45)]">
-              <img
-                src={smhEmblemUrl}
-                alt="SMH Digital Solutions"
-                className="w-full h-full rounded-full object-cover"
+            <div className="relative w-48 h-48 flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="absolute inset-1 rounded-full bg-gradient-to-tr from-amber-400/25 via-sky-400/10 to-amber-300/25 blur-xl smh-halo-breathe"
               />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-dashed border-amber-300/35 smh-ring-spin"
+              />
+              <div className="relative w-40 h-40 rounded-full p-1 bg-gradient-to-br from-amber-300/70 via-amber-500/25 to-sky-400/50 shadow-[0_0_28px_-6px_rgba(219,164,52,0.45)] smh-emblem-float">
+                <img
+                  src={smhEmblemUrl}
+                  alt="SMH Digital Solutions"
+                  className="w-full h-full rounded-full object-cover"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="space-y-3.5 text-start">
+          <div className="space-y-3 text-start">
             <h2
               id="smh-welcome-title"
-              className="text-[20px] font-bold text-slate-50 leading-snug"
+              className="text-[20px] font-bold text-slate-50 leading-snug smh-stagger-1"
             >
               {isAr
                 ? 'أهلاً بك في MediaShrink Studio!'
                 : 'Welcome to MediaShrink Studio!'}
             </h2>
-            <p className="text-[13.5px] text-slate-300 leading-relaxed">
+            <p className="text-[13.5px] text-slate-300 leading-relaxed smh-stagger-1">
               {isAr
                 ? 'هدية مجانية بالكامل من شركة SMH Digital Solutions (محمد السماحي) — ضغط الصور والفيديوهات محلياً 100% بدون إنترنت وبدون ما يلمس ملفاتك الأصلية.'
                 : 'A 100% free desktop gift from SMH Digital Solutions (Mohamed El-Samahy) — local offline photo & video compression with originals kept completely untouched.'}
             </p>
-            <p className="text-[12.5px] text-amber-200/90 leading-relaxed">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11.5px] font-medium text-emerald-300 smh-stagger-2">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {isAr
+                  ? 'خصوصية كاملة: ملفاتك على جهازك فقط ولا يراها أي مستخدم آخر.'
+                  : 'Private by design: your files stay strictly on your PC.'}
+              </span>
+            </div>
+            <p className="text-[12.5px] text-amber-200/90 leading-relaxed smh-stagger-2">
               {isAr
                 ? 'نُصمّم ونطوّر المواقع، المتاجر الإلكترونية، برامج ويندوز، وأنظمة الذكاء الاصطناعي. تابعنا أو تواصل معنا مباشرة:'
                 : 'We build websites, e-commerce stores, Windows desktop apps, and AI automation systems. Follow or reach us directly:'}
             </p>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1 smh-stagger-3">
               {SMH_LINKS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleOpenLink(item.url)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-[12.5px] font-semibold transition-colors cursor-pointer ${item.style}`}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-[12.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${item.style}`}
                 >
                   {item.icon}
-                  <span>{isAr ? item.labelAr : item.labelEn}</span>
+                  <span dir="auto">{isAr ? item.labelAr : item.labelEn}</span>
                 </button>
               ))}
             </div>
@@ -153,7 +171,7 @@ export const SmhWelcomeModal: React.FC<SmhWelcomeModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:brightness-110 text-white text-[13.5px] font-semibold shadow-lg shadow-blue-950/50 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:brightness-110 hover:-translate-y-0.5 text-white text-[13.5px] font-semibold shadow-lg shadow-blue-950/50 transition-all duration-200 cursor-pointer"
           >
             <span>
               {isAr ? 'ابدأ استخدام البرنامج' : 'Start Using MediaShrink'}
