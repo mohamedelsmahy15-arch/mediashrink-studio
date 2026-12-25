@@ -1,7 +1,7 @@
 {
   "name": "mediashrink-studio",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Local-first smart image and video optimizer for Windows",
   "author": "Mohamed El-Samahy",
   "license": "MIT",

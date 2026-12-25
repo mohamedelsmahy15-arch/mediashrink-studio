@@ -70,6 +70,7 @@ const IPC_CHANNELS = {
   // S-07-D: Windows Shell & Explorer
   SHELL_OPEN_PATH: 'shell:openPath',
   SHELL_SHOW_ITEM: 'shell:showItemInFolder',
+  SHELL_OPEN_EXTERNAL: 'shell:openExternal',
 
   // A-04: QueueManager & Session Recovery
   QUEUE_START: 'queue:start',
@@ -337,6 +338,9 @@ const mediashrinkAPI: MediaShrinkBridge = {
     },
     showItemInFolder(itemPath: string): Promise<IpcResult<boolean>> {
       return ipcRenderer.invoke(IPC_CHANNELS.SHELL_SHOW_ITEM, itemPath);
+    },
+    openExternal(targetUrl: string): Promise<IpcResult<boolean>> {
+      return ipcRenderer.invoke(IPC_CHANNELS.SHELL_OPEN_EXTERNAL, targetUrl);
     },
   },
 

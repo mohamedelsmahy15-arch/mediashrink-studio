@@ -16,6 +16,7 @@ import { getCopy } from './i18n/translations';
 import { WindowsTitlebar } from './components/WindowsTitlebar';
 import { Sidebar } from './components/Sidebar';
 import { ProModal } from './components/ProModal';
+import { SmhWelcomeModal } from './components/SmhWelcomeModal';
 import { DashboardScreen } from './screens/DashboardScreen';
 import { ImageOptimizerScreen } from './screens/ImageOptimizerScreen';
 import { ZipProcessorScreen } from './screens/ZipProcessorScreen';
@@ -59,6 +60,20 @@ export const PrototypeAppContent: React.FC = () => {
   );
   const [isMaximized, setIsMaximized] = useState(true);
   const [proModalOpen, setProModalOpen] = useState(false);
+  const [smhWelcomeStartup, setSmhWelcomeStartup] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('mediashrink_smh_welcome_startup') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const [smhWelcomeOpen, setSmhWelcomeOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('mediashrink_smh_welcome_startup') !== 'false';
+    } catch {
+      return true;
+    }
+  });
 
   // Optimizer state
   const [files, setFiles] = useState<SampleFileItem[]>(() =>
@@ -1553,6 +1568,20 @@ export const PrototypeAppContent: React.FC = () => {
           </main>
         </div>
       </div>
+
+      {/* SMH Welcome & Brand Modal */}
+      <SmhWelcomeModal
+        open={smhWelcomeOpen}
+        locale={locale}
+        showOnStartup={smhWelcomeStartup}
+        onToggleStartup={(show) => {
+          setSmhWelcomeStartup(show);
+          try {
+            localStorage.setItem('mediashrink_smh_welcome_startup', show ? 'true' : 'false');
+          } catch {}
+        }}
+        onClose={() => setSmhWelcomeOpen(false)}
+      />
 
       {/* Pro Version / License Modal */}
       <ProModal

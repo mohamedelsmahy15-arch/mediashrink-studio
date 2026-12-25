@@ -26,7 +26,8 @@ import {
 const ROOT_DIR = process.cwd();
 
 test('S-01 Contracts: IPC channel whitelist & runtime validators', () => {
-  assert.equal(ALLOWED_INVOKE_CHANNELS.size, 34);
+  assert.equal(ALLOWED_INVOKE_CHANNELS.size, 35);
+  assert.ok(ALLOWED_INVOKE_CHANNELS.has(IPC_CHANNELS.SHELL_OPEN_EXTERNAL));
   assert.ok(ALLOWED_INVOKE_CHANNELS.has(IPC_CHANNELS.APP_GET_INFO));
   assert.ok(ALLOWED_INVOKE_CHANNELS.has(IPC_CHANNELS.WINDOW_ACTION));
   assert.ok(ALLOWED_INVOKE_CHANNELS.has(IPC_CHANNELS.WINDOW_GET_STATE));

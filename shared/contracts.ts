@@ -47,6 +47,7 @@ export const IPC_CHANNELS = {
   // S-07-D: Windows Shell & Explorer Integration
   SHELL_OPEN_PATH: 'shell:openPath',
   SHELL_SHOW_ITEM: 'shell:showItemInFolder',
+  SHELL_OPEN_EXTERNAL: 'shell:openExternal',
 
   // A-04: QueueManager & SQLite Session Recovery
   QUEUE_START: 'queue:start',
@@ -96,6 +97,7 @@ export const ALLOWED_INVOKE_CHANNELS: ReadonlySet<string> = new Set([
   IPC_CHANNELS.MEDIA_CANCEL_VIDEO,
   IPC_CHANNELS.SHELL_OPEN_PATH,
   IPC_CHANNELS.SHELL_SHOW_ITEM,
+  IPC_CHANNELS.SHELL_OPEN_EXTERNAL,
   IPC_CHANNELS.QUEUE_START,
   IPC_CHANNELS.QUEUE_PAUSE,
   IPC_CHANNELS.QUEUE_RESUME,
@@ -557,6 +559,7 @@ export interface QueueBridge {
 export interface ShellBridge {
   openPath: (targetPath: string) => Promise<IpcResult<boolean>>;
   showItemInFolder: (itemPath: string) => Promise<IpcResult<boolean>>;
+  openExternal: (url: string) => Promise<IpcResult<boolean>>;
 }
 
 export type UpdateStatusState =
@@ -602,6 +605,16 @@ export interface MediaShrinkBridge {
 // ============================================================================
 // 7. Runtime Type Guards & Validators
 // ============================================================================
+
+export const SMH_ALLOWED_EXTERNAL_URLS: ReadonlySet<string> = new Set([
+  'https://wa.me/201211178381',
+  'https://web.facebook.com/smh.tec?locale=ar_AR',
+  'https://www.tiktok.com/@src.elsmahi',
+]);
+
+export function isAllowedExternalUrl(value: unknown): value is string {
+  return typeof value === 'string' && SMH_ALLOWED_EXTERNAL_URLS.has(value);
+}
 
 export function isValidWindowAction(value: unknown): value is WindowAction {
   return value === 'minimize' || value === 'maximize' || value === 'close';

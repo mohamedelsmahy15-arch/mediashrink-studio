@@ -1,6 +1,7 @@
-import { app, BrowserWindow, ipcMain, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, ipcMain, shell, type IpcMainInvokeEvent } from 'electron';
 import {
   IPC_CHANNELS,
+  isAllowedExternalUrl,
   isValidWindowAction,
   type AppRuntimeInfo,
   type IpcResult,
@@ -26,6 +27,34 @@ export function registerS01IpcHandlers(trustOptions: RendererTrustOptions): void
   ipcMain.removeHandler(IPC_CHANNELS.APP_GET_INFO);
   ipcMain.removeHandler(IPC_CHANNELS.WINDOW_GET_STATE);
   ipcMain.removeHandler(IPC_CHANNELS.WINDOW_ACTION);
+  ipcMain.removeHandler(IPC_CHANNELS.SHELL_OPEN_EXTERNAL);
+
+  ipcMain.handle(
+    IPC_CHANNELS.SHELL_OPEN_EXTERNAL,
+    async (event, targetUrl: unknown): Promise<IpcResult<boolean>> => {
+      if (!assertTrustedIpcSender(event, trustOptions)) {
+        return {
+          ok: false,
+          error: { code: 'UNTRUSTED_SENDER', message: 'Rejected IPC call from untrusted origin.' },
+        };
+      }
+      if (!isAllowedExternalUrl(targetUrl)) {
+        return {
+          ok: false,
+          error: { code: 'INVALID_PAYLOAD', message: 'External URL is not in the SMH allowlist.' },
+        };
+      }
+      try {
+        await shell.openExternal(targetUrl);
+        return { ok: true, data: true };
+      } catch (err) {
+        return {
+          ok: false,
+          error: { code: 'INTERNAL_ERROR', message: err instanceof Error ? err.message : 'Failed to open URL.' },
+        };
+      }
+    }
+  );
 
   ipcMain.handle(
     IPC_CHANNELS.APP_GET_INFO,
